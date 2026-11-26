@@ -149,7 +149,7 @@
         </button>
     </div>
 
-    <!-- Header Navigation (Courses button removed; pic2.jpg fixed) -->
+    <!-- Header Navigation -->
     <header class="fixed top-3 left-0 right-0 z-50 px-3 sm:px-4 max-w-7xl mx-auto">
         <nav class="glass-nav rounded-2xl-custom px-4 sm:px-6 py-3 flex items-center justify-between shadow-2xl gap-2">
             <a href="#home" class="flex items-center gap-2.5 shrink-0">
@@ -182,7 +182,7 @@
     </header>
 
     <main>
-        <!-- Hero Section (pic2.jpg fixed) -->
+        <!-- Hero Section -->
         <section id="home" class="relative pt-32 md:pt-44 pb-20 px-4 max-w-7xl mx-auto">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div class="space-y-6 text-center lg:text-left reveal">
@@ -264,7 +264,7 @@
             </div>
         </section>
 
-        <!-- 2. About Tutor Section (aboutpropic.jpg fixed) -->
+        <!-- 2. About Tutor Section -->
         <section id="about" class="py-20 px-4 max-w-7xl mx-auto">
             <div class="glass-card p-7 sm:p-10 md:p-14 rounded-2xl-custom shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
                 <div class="lg:col-span-4 flex flex-col items-center text-center">
@@ -392,6 +392,11 @@
             <p>© <span id="footerYear">2026</span> ආද❤️ණීය ගණිතය පන්තිය. All rights reserved.</p>
             <div id="footerLinks" class="flex flex-wrap items-center justify-center gap-4 text-xs"></div>
         </div>
+        <div class="max-w-7xl mx-auto mt-6 pt-3 border-t border-slate-900/80 flex justify-center">
+            <a href="admin1.html" class="text-[10px] text-slate-600 hover:text-slate-400 transition tracking-wide">
+                Admin Panel
+            </a>
+        </div>
     </footer>
 
     <!-- Mobile Bottom Navigation Bar -->
@@ -420,7 +425,7 @@
         </div>
     </div>
 
-    <!-- STUDENT LOGIN MODAL (Preserves existing Firebase users/ logic) -->
+    <!-- STUDENT LOGIN MODAL -->
     <div id="loginModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
         <div class="glass-card w-full max-w-md rounded-2xl-custom p-6 sm:p-8 border border-slate-700 shadow-2xl relative">
             <button type="button" id="closeLoginModal" aria-label="Close Login Modal" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center absolute top-5 right-5">
@@ -1095,7 +1100,7 @@
         document.getElementById("closePwaModal").addEventListener("click", () => toggleModal(pwaModal, false));
         pwaModal.addEventListener("click", (e) => { if (e.target === pwaModal) toggleModal(pwaModal, false); });
 
-        // Student Firebase Login (unchanged logic)
+        // Student Firebase Login
         const loginForm = document.getElementById("firebaseLoginForm");
         const loginErrorMsg = document.getElementById("loginErrorMsg");
         const loginSubmitBtn = document.getElementById("loginSubmitBtn");
