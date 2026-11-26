@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Live Activity Monitor - CMD Stream</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+    <style>
+        body { font-family: 'Consolas', 'Courier New', monospace; }
+        .custom-scroll::-webkit-scrollbar { width: 8px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #020617; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #22c55e; }
+    </style>
+</head>
+<body class="bg-black text-green-500 min-h-screen p-2 sm:p-4 selection:bg-green-500 selection:text-black">
+
+    <div class="max-w-7xl mx-auto flex flex-col h-[95vh] space-y-3">
+        
+        <!-- Terminal Title Bar -->
+        <div class="border border-green-800 bg-slate-950 p-3 rounded-t-lg flex justify-between items-center shadow-[0_0_15px_rgba(34,197,94,0.15)]">
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 bg-red-500 rounded-full inline-block"></span>
+                <span class="w-3 h-3 bg-yellow-500 rounded-full inline-block"></span>
+                <span class="w-3 h-3 bg-green-500 rounded-full inline-block"></span>
+                <span class="text-xs sm:text-sm text-green-400 font-bold ml-2">C:\Windows\System32\cmd.exe - System_Audit_Stream.exe</span>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+                <span class="hidden sm:inline text-slate-500">Node: asia-southeast1</span>
+                <span id="liveStatus" class="text-emerald-400 font-bold animate-pulse">[STREAM LIVE]</span>
+            </div>
+        </div>
+
+        <!-- CMD Terminal Screen -->
+        <div id="cmdConsole" class="flex-1 bg-black border border-green-800/80 p-4 rounded-b-lg custom-scroll overflow-y-auto space-y-2 text-xs sm:text-sm leading-relaxed">
+            <div class="text-slate-500">[SYSTEM START] Initializing Smart Deep Listener...</div>
+            <div class="text-slate-500">[DATABASE CONNECTED] Monitoring '/users', '/grades', '/notifications' nodes...</div>
+            <div class="text-green-800">------------------------------------------------------------------------------------------------</div>
+        </div>
+
+        <!-- Terminal Command Line & Filter Bar -->
+        <div class="border border-green-800 bg-slate-950 p-2.5 rounded-lg flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+            <div class="flex items-center gap-2 w-full sm:w-2/3">
+                <span class="text-green-400 font-bold text-sm">C:\SERVER_LOGS&gt;</span>
+                <input 
+                    type="text" 
+                    id="logFilterInput" 
+                    oninput="filterLogs()" 
+                    placeholder="Filter by Student ID, EVENT (BLOCK, PAYMENT, PASSWORD, ACTIVITY)..." 
+                    class="bg-transparent border-none text-green-300 focus:outline-none flex-1 text-xs font-mono placeholder-green-900"
+                >
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                <button onclick="clearLogs()" class="bg-red-950/60 border border-red-800 text-red-400 px-3 py-1 rounded hover:bg-red-900/50 transition text-xs">
+                    <i class="fa-solid fa-trash-can mr-1"></i> Clear Terminal
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBkC75ZGm1iXXYdKR8lDNIP_l27RR5b8fM",
+            authDomain: "mathswithmalindasirweb.firebaseapp.com",
+            databaseURL: "https://mathswithmalindasirweb-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "mathswithmalindasirweb",
+            storageBucket: "mathswithmalindasirweb.firebasestorage.app",
+            messagingSenderId: "806771086827",
+            appId: "1:806771086827:web:55978c72cac010a3d935ae"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const db = firebase.database();
+        const consoleDiv = document.getElementById("cmdConsole");
+
+        function getTimeStamp() {
+            return new Date().toLocaleTimeString();
+        }
+
+        function pushLog(type, colorClass, text, searchKey = "") {
+            const time = getTimeStamp();
+            const logRow = document.createElement("div");
+            logRow.className = "log-row transition-colors hover:bg-slate-900/60 p-0.5 rounded";
+            logRow.setAttribute("data-search", `${text} ${type} ${searchKey}`.toLowerCase());
+
+            logRow.innerHTML = `
+                <span class="text-slate-600">[${time}]</span> 
+                <span class="${colorClass} font-bold">[${type}]</span> 
+                <span class="text-slate-200">${text}</span>
+            `;
+
+            consoleDiv.appendChild(logRow);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+
+        // --- DEEP MONITORING LOGIC ---
+        const usersRef = db.ref("users");
+        const previousUserData = {};
+
+        // Helper function to safely read status/payment values regardless of field names
+        function getPaymentVal(user) {
+            if (!user) return undefined;
+            return user.paymentStatus !== undefined ? user.paymentStatus :
+                   user.payment !== undefined ? user.payment :
+                   user.paid !== undefined ? user.paid : undefined;
+        }
+
+        function getBlockVal(user) {
+            if (!user) return undefined;
+            return user.isBlocked !== undefined ? user.isBlocked :
+                   user.blocked !== undefined ? user.blocked :
+                   user.status !== undefined ? user.status : undefined;
+        }
+
+        // Initial fetch + Child Add Event
+        usersRef.on("child_added", (snapshot) => {
+            const user = snapshot.val();
+            const id = snapshot.key;
+            if (!user) return;
+            
+            // Clone deep state to memory
+            previousUserData[id] = JSON.parse(JSON.stringify(user));
+
+            pushLog(
+                "USER_REGISTERED", 
+                "text-cyan-400", 
+                `Account Loaded/Created! ID: <span class="text-cyan-300 font-bold">${id}</span> | Name: <span class="text-yellow-300">${user.name || 'N/A'}</span>`,
+                `${id} user_registered`
+            );
+        });
+
+        // Smart Child Changed Event with Flexible Field Matching
+        usersRef.on("child_changed", (snapshot) => {
+            const current = snapshot.val();
+            const id = snapshot.key;
+            const prev = previousUserData[id] || {};
+
+            if (!current) return;
+
+            // 1. DETECT BLOCK / UNBLOCK
+            const prevBlock = getBlockVal(prev);
+            const currBlock = getBlockVal(current);
+
+            if (currBlock !== undefined && currBlock !== prevBlock) {
+                const isBlockedNow = (currBlock === true || currBlock === "blocked" || currBlock === "true" || currBlock === "Block");
+                if (isBlockedNow) {
+                    pushLog(
+                        "USER_BLOCKED", 
+                        "text-red-500 font-extrabold animate-pulse", 
+                        `🚫 USER BLOCKED! ID: <span class="text-yellow-300 font-bold">${id}</span> (${current.name || 'N/A'}) was blocked by Admin.`,
+                        `${id} block user_blocked`
+                    );
+                } else {
+                    pushLog(
+                        "USER_UNBLOCKED", 
+                        "text-emerald-400", 
+                        `🟢 USER UNBLOCKED! ID: <span class="text-yellow-300 font-bold">${id}</span> access restored.`,
+                        `${id} unblock user_unblocked`
+                    );
+                }
+            }
+
+            // 2. DETECT PAYMENT CHANGES
+            const prevPay = getPaymentVal(prev);
+            const currPay = getPaymentVal(current);
+
+            if (currPay !== undefined && JSON.stringify(currPay) !== JSON.stringify(prevPay)) {
+                const displayPay = typeof currPay === 'object' ? JSON.stringify(currPay) : currPay;
+                pushLog(
+                    "PAYMENT_UPDATE", 
+                    "text-yellow-400 font-bold", 
+                    `💳 PAYMENT UPDATED! ID: <span class="text-yellow-300 font-bold">${id}</span> $\\rightarrow$ Status/Data: <span class="text-emerald-400 font-bold">${displayPay}</span>`,
+                    `${id} payment payment_update`
+                );
+            }
+
+            // 3. DETECT PASSWORD CHANGE
+            if (prev.password !== undefined && current.password !== prev.password) {
+                pushLog(
+                    "PASSWORD_CHANGED", 
+                    "text-orange-400", 
+                    `🔑 PASSWORD UPDATED for ID: <span class="text-yellow-300 font-bold">${id}</span> (${current.name || 'N/A'})`,
+                    `${id} password`
+                );
+            }
+
+            // 4. DETECT STUDENT ONLINE ACTIVITY / PAGE NAV
+            if (current.last_active !== prev.last_active || current.page !== prev.page) {
+                const page = current.page || "index.html";
+                const lastActive = current.last_active || getTimeStamp();
+
+                pushLog(
+                    "USER_ACTIVITY", 
+                    "text-emerald-400", 
+                    `🌐 Student Active! ID: <span class="text-yellow-400 font-bold">${id}</span> (${current.name || 'N/A'}) opened page: <span class="text-green-300 font-bold">${page}</span>`,
+                    `${id} ${page} user_activity`
+                );
+            }
+
+            // Update stored state
+            previousUserData[id] = JSON.parse(JSON.stringify(current));
+        });
+
+        // 3. LISTEN FOR CLASS LINK UPDATES
+        const gradesRef = db.ref("grades");
+        gradesRef.on("child_changed", (snapshot) => {
+            const gradeName = snapshot.key;
+            pushLog(
+                "LINK_UPDATE", 
+                "text-purple-400", 
+                `🔗 Class Video/Live Link updated for <span class="text-purple-300 font-bold">${gradeName.toUpperCase()}</span>`,
+                gradeName
+            );
+        });
+
+        // 4. LISTEN FOR NOTIFICATIONS
+        const notifRef = db.ref("notifications");
+        notifRef.on("child_added", (snapshot) => {
+            pushLog(
+                "NOTIFICATION", 
+                "text-amber-400", 
+                `📢 New Notification Broadcasted to Category: <span class="text-amber-300 font-bold">${snapshot.key}</span>`,
+                snapshot.key
+            );
+        });
+
+        // Filter Terminal Logs
+        function filterLogs() {
+            const query = document.getElementById("logFilterInput").value.toLowerCase().trim();
+            const rows = document.querySelectorAll(".log-row");
+
+            rows.forEach(row => {
+                const searchText = row.getAttribute("data-search") || "";
+                if (searchText.includes(query)) {
+                    row.style.display = "block";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+
+        // Clear Console
+        function clearLogs() {
+            consoleDiv.innerHTML = `
+                <div class="text-slate-500">[CONSOLE CLEARED] Listening for new database events...</div>
+                <div class="text-green-800">------------------------------------------------------------------------------------------------</div>
+            `;
+        }
+    </script>
+</body>
+</html>

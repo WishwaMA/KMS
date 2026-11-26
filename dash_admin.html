@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Admin Panel - Maths with Malinda Sir</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+    <style>
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #0f172a; border-radius: 8px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 8px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen pb-20">
+
+    <!-- Navbar -->
+    <nav class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50 px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-3 shadow-lg">
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-graduation-cap text-2xl text-cyan-400"></i>
+            <h1 class="text-lg sm:text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Maths with Malinda Sir - Admin</h1>
+        </div>
+        <div class="flex gap-2 w-full sm:w-auto justify-center">
+            <button onclick="switchTab('students')" id="btn-tab-students" class="px-3 sm:px-4 py-2 rounded-lg font-medium text-xs sm:text-sm transition bg-cyan-600 text-white flex-1 sm:flex-initial">
+                <i class="fa-solid fa-users sm:mr-2"></i><span class="hidden sm:inline">Students</span>
+            </button>
+            <button onclick="switchTab('payments')" id="btn-tab-payments" class="px-3 sm:px-4 py-2 rounded-lg font-medium text-xs sm:text-sm transition bg-slate-700 text-slate-300 hover:bg-slate-600 flex-1 sm:flex-initial">
+                <i class="fa-solid fa-credit-card sm:mr-2"></i><span class="hidden sm:inline">Payments</span>
+            </button>
+            <button onclick="switchTab('notifications')" id="btn-tab-notifications" class="px-3 sm:px-4 py-2 rounded-lg font-medium text-xs sm:text-sm transition bg-slate-700 text-slate-300 hover:bg-slate-600 flex-1 sm:flex-initial">
+                <i class="fa-solid fa-bell sm:mr-2"></i><span class="hidden sm:inline">Send Notif</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 mt-6">
+
+        <!-- SECTION 1: STUDENT MANAGEMENT PAGE -->
+        <div id="section-students" class="space-y-6">
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Student Management</h2>
+                    <p class="text-slate-400 text-sm">Add students and manage user accounts.</p>
+                </div>
+                <div class="flex gap-3 w-full md:w-auto">
+                    <button onclick="openModal('addStudentModal')" class="flex-1 md:flex-none px-5 py-3 bg-cyan-500 hover:bg-cyan-600 text-slate-950 font-semibold rounded-xl flex items-center justify-center gap-2 transition shadow-lg shadow-cyan-500/20">
+                        <i class="fa-solid fa-user-plus"></i> Add Student
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 rounded-2xl border border-slate-700 shadow-xl p-4 sm:p-6">
+                <div class="flex flex-col md:flex-row gap-4 mb-6">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+                        <input type="text" id="studentSearch" oninput="filterStudents()" placeholder="Search by ID or Name..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-11 pr-4 py-2.5 text-slate-200 focus:outline-none focus:border-cyan-500">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-slate-300">
+                        <thead class="bg-slate-900/50 text-slate-400 uppercase text-xs border-b border-slate-700">
+                            <tr>
+                                <th class="p-4">Class ID</th>
+                                <th class="p-4">Name</th>
+                                <th class="p-4">Passcode</th>
+                                <th class="p-4">Grade & Page</th>
+                                <th class="p-4">Institute</th>
+                                <th class="p-4">Status</th>
+                                <th class="p-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-red-950/30 border border-red-800/50 p-6 rounded-2xl shadow-2xl">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-red-400 flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Academic Year Roll-Over
+                        </h3>
+                        <p class="text-slate-400 text-xs mt-1">Promotes Grade 6-10 to the next Grade page.</p>
+                    </div>
+                    <button onclick="triggerYearPast()" class="w-full md:w-auto px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition">
+                        Execute 1 Year Promotion
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: PAYMENT MANAGEMENT -->
+        <div id="section-payments" class="space-y-6 hidden">
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Payment Management Panel</h2>
+                    <p class="text-slate-400 text-sm"> Tick කළ සැනින් Payment Confirmed වේ. Toggle Button එක මගින් 7 Days Pass එකක් ලබාදීමට හෝ ඉවත් කිරීමට හැක.</p>
+                </div>
+                <select id="instituteFilter" onchange="filterPayments()" class="w-full md:w-auto bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-xl px-4 py-2.5">
+                    <option value="ALL">All Institutes</option>
+                    <option value="The Tutor">The Tutor</option>
+                    <option value="Nimthera">Nimthera</option>
+                    <option value="Hope">Hope</option>
+                    <option value="Aps">Aps</option>
+                    <option value="Online">Online</option>
+                </select>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+                    <input type="text" id="paymentSearch" oninput="filterPayments()" placeholder="Search Student ID or Name..." class="w-full bg-slate-800 border border-slate-700 rounded-xl pl-11 pr-4 py-2.5">
+                </div>
+                <select id="gradeFilter" onchange="filterPayments()" class="bg-slate-800 border border-slate-700 text-slate-200 text-sm rounded-xl px-4 py-2.5">
+                    <option value="ALL">All Grades</option>
+                    <option value="6">Grade 6</option>
+                    <option value="7">Grade 7</option>
+                    <option value="8">Grade 8</option>
+                    <option value="9">Grade 9</option>
+                    <option value="10">Grade 10</option>
+                    <option value="11">Grade 11</option>
+                </select>
+            </div>
+
+            <!-- Desktop View Table -->
+            <div class="hidden md:block bg-slate-800 rounded-2xl border border-slate-700 shadow-xl overflow-hidden">
+                <table class="w-full text-left text-sm text-slate-300">
+                    <thead class="bg-slate-900/50 text-slate-400 uppercase text-xs border-b border-slate-700">
+                        <tr>
+                            <th class="p-4">Student ID</th>
+                            <th class="p-4">Name</th>
+                            <th class="p-4">Grade & Institute</th>
+                            <th class="p-4">Courses</th>
+                            <th class="p-4">Lock State</th>
+                            <th class="p-4">Payment</th>
+                            <th class="p-4 text-center">Toggle Pay & Auto Notif</th>
+                            <th class="p-4 text-center">Temp Access Toggle</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Mobile View Cards -->
+            <div id="paymentMobileCards" class="grid grid-cols-1 gap-4 md:hidden"></div>
+        </div>
+
+        <!-- SECTION 3: NOTIFICATION BROADCAST & MANAGEMENT -->
+        <div id="section-notifications" class="space-y-6 hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl">
+                    <h2 class="text-xl font-bold text-white mb-4"><i class="fa-solid fa-paper-plane text-cyan-400 mr-2"></i>Send Custom Notification</h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">TARGET AUDIENCE</label>
+                            <select id="notifTargetGrade" onchange="toggleStudentIdInput()" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white">
+                                <option value="global">All Grades (Global)</option>
+                                <option value="grade11" selected>Grade 11 Only</option>
+                                <option value="grade10">Grade 10 Only</option>
+                                <option value="grade9">Grade 9 Only</option>
+                                <option value="grade8">Grade 8 Only</option>
+                                <option value="grade7">Grade 7 Only</option>
+                                <option value="grade6">Grade 6 Only</option>
+                                <option value="SINGLE_STUDENT" class="text-yellow-400 font-bold">👤 Specific Student Only</option>
+                            </select>
+                        </div>
+
+                        <div id="singleStudentBox" class="hidden bg-slate-900/60 p-3 rounded-xl border border-yellow-500/30">
+                            <label class="block text-xs font-semibold text-yellow-400 mb-1">ENTER STUDENT CLASS ID</label>
+                            <input type="text" id="notifStudentId" placeholder="e.g. ST1024" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">NOTIFICATION TITLE</label>
+                            <input type="text" id="notifTitle" placeholder="e.g. Today Class Link" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">MESSAGE CONTENT</label>
+                            <textarea id="notifMessage" rows="3" placeholder="Enter message text..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">ZOOM / VIDEO LINK (OPTIONAL)</label>
+                            <input type="text" id="notifLink" placeholder="https://zoom.us/j/123456..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white">
+                        </div>
+
+                        <button id="sendNotifBtn" onclick="sendQuickNotification()" class="w-full py-3 bg-cyan-500 hover:bg-cyan-600 text-slate-950 font-bold rounded-xl transition shadow-lg shadow-cyan-500/20 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-bullhorn mr-2"></i> Send Notification
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl flex flex-col max-h-[600px]">
+                    <h2 class="text-xl font-bold text-white mb-2"><i class="fa-solid fa-list-check text-cyan-400 mr-2"></i>Active Notifications</h2>
+                    <p class="text-slate-400 text-xs mb-4">මෙහි ඇති Delete බටන් එකෙන් Notification එකක් මකා දැමූ විට සියලුම සිසුන්ගෙන් සෘජුවම ඉවත් වේ. පැය 24 පහු වූ ඒවා auto-delete වේ.</p>
+                    
+                    <div id="adminNotifList" class="space-y-3 overflow-y-auto custom-scroll pr-2 touch-pan-y overscroll-contain flex-1">
+                        <p class="text-slate-500 text-sm text-center py-4">Loading active notifications...</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODAL 1: ADD STUDENT -->
+    <div id="addStudentModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4">
+        <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4">
+            <h3 class="text-xl font-bold text-white">Add New Student</h3>
+            <form id="addStudentForm" onsubmit="saveStudent(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">FULL NAME</label>
+                    <input type="text" id="newStudentName" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">STUDENT ID (UNIQUE)</label>
+                    <input type="text" id="newClassId" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">PASSCODE (FOR LOGIN)</label>
+                    <input type="text" id="newPasscode" required placeholder="e.g. 1234" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">GRADE SELECT</label>
+                    <select id="newGrade" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white">
+                        <option value="6">Grade 6</option>
+                        <option value="7">Grade 7</option>
+                        <option value="8">Grade 8</option>
+                        <option value="9">Grade 9</option>
+                        <option value="10">Grade 10</option>
+                        <option value="11">Grade 11</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">INSTITUTE</label>
+                    <select id="newInstitute" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white">
+                        <option value="The Tutor">The Tutor</option>
+                        <option value="Nimthera">Nimthera</option>
+                        <option value="Hope">Hope</option>
+                        <option value="Aps">Aps</option>
+                        <option value="Online">Online</option>
+                    </select>
+                </div>
+                
+                <div class="border-t border-slate-700 pt-3">
+                    <label class="block text-xs font-semibold text-slate-400 mb-2">COURSE ACCESS TYPE</label>
+                    <div class="flex gap-4">
+                        <label class="flex items-center text-sm gap-2 text-slate-300">
+                            <input type="checkbox" id="subTheory" checked class="accent-cyan-500 w-4 h-4"> Theory
+                        </label>
+                        <label class="flex items-center text-sm gap-2 text-slate-300">
+                            <input type="checkbox" id="subPaper" checked class="accent-cyan-500 w-4 h-4"> Paper Class
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4">
+                    <button type="button" onclick="closeModal('addStudentModal')" class="px-4 py-2 bg-slate-700 text-slate-300 rounded-xl">Cancel</button>
+                    <button type="submit" id="btnSaveStudent" class="px-5 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl disabled:opacity-50">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: EDIT STUDENT -->
+    <div id="editStudentModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4">
+        <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4">
+            <h3 class="text-xl font-bold text-white">Edit Student Details</h3>
+            <form id="editStudentForm" onsubmit="updateStudent(event)" class="space-y-4">
+                <input type="hidden" id="editOriginalClassId">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">FULL NAME</label>
+                    <input type="text" id="editStudentName" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">STUDENT ID (READ-ONLY)</label>
+                    <input type="text" id="editClassId" readonly class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-slate-400 cursor-not-allowed">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">PASSCODE</label>
+                    <input type="text" id="editPasscode" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">GRADE SELECT</label>
+                    <select id="editGrade" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white">
+                        <option value="6">Grade 6</option>
+                        <option value="7">Grade 7</option>
+                        <option value="8">Grade 8</option>
+                        <option value="9">Grade 9</option>
+                        <option value="10">Grade 10</option>
+                        <option value="11">Grade 11</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">INSTITUTE</label>
+                    <select id="editInstitute" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white">
+                        <option value="The Tutor">The Tutor</option>
+                        <option value="Nimthera">Nimthera</option>
+                        <option value="Hope">Hope</option>
+                        <option value="Aps">Aps</option>
+                        <option value="Online">Online</option>
+                    </select>
+                </div>
+                
+                <div class="border-t border-slate-700 pt-3">
+                    <label class="block text-xs font-semibold text-slate-400 mb-2">COURSE ACCESS TYPE</label>
+                    <div class="flex gap-4">
+                        <label class="flex items-center text-sm gap-2 text-slate-300">
+                            <input type="checkbox" id="editSubTheory" class="accent-cyan-500 w-4 h-4"> Theory
+                        </label>
+                        <label class="flex items-center text-sm gap-2 text-slate-300">
+                            <input type="checkbox" id="editSubPaper" class="accent-cyan-500 w-4 h-4"> Paper Class
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4">
+                    <button type="button" onclick="closeModal('editStudentModal')" class="px-4 py-2 bg-slate-700 text-slate-300 rounded-xl">Cancel</button>
+                    <button type="submit" id="btnUpdateStudent" class="px-5 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl disabled:opacity-50">Update Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBkC75ZGm1iXXYdKR8lDNIP_l27RR5b8fM",
+            authDomain: "mathswithmalindasirweb.firebaseapp.com",
+            databaseURL: "https://mathswithmalindasirweb-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "mathswithmalindasirweb",
+            storageBucket: "mathswithmalindasirweb.firebasestorage.app",
+            messagingSenderId: "806771086827",
+            appId: "1:806771086827:web:55978c72cac010a3d935ae"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        const usersRef = db.ref('users');
+
+        let allStudents = {};
+
+        usersRef.on('value', (snapshot) => {
+            allStudents = snapshot.val() || {};
+            renderStudentsTable();
+            renderPaymentTable();
+        });
+
+        function getCurrentMonthKey() {
+            const date = new Date();
+            return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+        }
+
+        function isStudentLocked(student, isPaid) {
+            if (isPaid) return false;
+            if (new Date().getDate() <= 14) return false;
+            const now = Date.now();
+            if (student.tempAccessUntil && student.tempAccessUntil > now) return false;
+            return true;
+        }
+
+        function toggleTempAccess(classId, currentTempAccessUntil, btnElem) {
+            if (btnElem) btnElem.disabled = true;
+            const now = Date.now();
+            const hasActiveAccess = currentTempAccessUntil && currentTempAccessUntil > now;
+            
+            if (hasActiveAccess) {
+                if (confirm(`Remove temporary access for ${classId}?`)) {
+                    usersRef.child(`${classId}/tempAccessUntil`).remove().then(() => {
+                        alert(`Temporary access removed for ${classId}`);
+                    }).finally(() => { if (btnElem) btnElem.disabled = false; });
+                } else {
+                    if (btnElem) btnElem.disabled = false;
+                }
+            } else {
+                usersRef.child(`${classId}/tempAccessUntil`).set(now + (7 * 86400000)).then(() => {
+                    alert(`7 Days Pass granted for ${classId}`);
+                }).finally(() => { if (btnElem) btnElem.disabled = false; });
+            }
+        }
+
+        function saveStudent(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSaveStudent');
+            btn.disabled = true;
+
+            const classId = document.getElementById('newClassId').value.trim();
+            const name = document.getElementById('newStudentName').value.trim();
+            const passcode = document.getElementById('newPasscode').value.trim();
+            const grade = parseInt(document.getElementById('newGrade').value);
+            const institute = document.getElementById('newInstitute').value;
+            const subTheory = document.getElementById('subTheory').checked;
+            const subPaper = document.getElementById('subPaper').checked;
+
+            const newStudentObj = {
+                name, classId, passcode, grade,
+                page: `grade${grade}.html`,
+                institute, status: 'active',
+                subCourses: { theory: subTheory, paper: subPaper },
+                payments: { [getCurrentMonthKey()]: { status: 'unpaid', updatedBy: 'admin' } }
+            };
+
+            usersRef.child(classId).set(newStudentObj, (error) => {
+                btn.disabled = false;
+                if (!error) {
+                    closeModal('addStudentModal');
+                    alert(`Student added with Passcode: ${passcode}`);
+                    document.getElementById('addStudentForm').reset();
+                } else {
+                    alert(`Error: ${error.message}`);
+                }
+            });
+        }
+
+        function editStudent(classId) {
+            const student = allStudents[classId];
+            if (!student) return;
+
+            document.getElementById('editOriginalClassId').value = classId;
+            document.getElementById('editClassId').value = student.classId || classId;
+            document.getElementById('editStudentName').value = student.name || '';
+            document.getElementById('editPasscode').value = student.passcode || '';
+            document.getElementById('editGrade').value = student.grade || '6';
+            document.getElementById('editInstitute').value = student.institute || 'The Tutor';
+            document.getElementById('editSubTheory').checked = student.subCourses ? !!student.subCourses.theory : true;
+            document.getElementById('editSubPaper').checked = student.subCourses ? !!student.subCourses.paper : true;
+
+            openModal('editStudentModal');
+        }
+
+        function updateStudent(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnUpdateStudent');
+            btn.disabled = true;
+
+            const classId = document.getElementById('editOriginalClassId').value;
+            const name = document.getElementById('editStudentName').value.trim();
+            const passcode = document.getElementById('editPasscode').value.trim();
+            const grade = parseInt(document.getElementById('editGrade').value);
+            const institute = document.getElementById('editInstitute').value;
+            const subTheory = document.getElementById('editSubTheory').checked;
+            const subPaper = document.getElementById('editSubPaper').checked;
+
+            const updatedData = {
+                name, passcode, grade,
+                page: `grade${grade}.html`,
+                institute,
+                subCourses: { theory: subTheory, paper: subPaper }
+            };
+
+            usersRef.child(classId).update(updatedData, (error) => {
+                btn.disabled = false;
+                if (!error) {
+                    closeModal('editStudentModal');
+                    alert(`Student updated successfully!`);
+                } else {
+                    alert(`Failed to update student: ${error.message}`);
+                }
+            });
+        }
+
+        function toggleBlockStatus(classId, currentStatus) {
+            usersRef.child(classId).update({ status: currentStatus === 'blocked' ? 'active' : 'blocked' });
+        }
+
+        function removeStudent(classId) {
+            if (confirm(`Delete student ID: ${classId}?`)) usersRef.child(classId).remove();
+        }
+
+        function togglePayment(classId, isPaid, checkboxElem) {
+            if(checkboxElem) checkboxElem.disabled = true;
+            const monthKey = getCurrentMonthKey();
+            
+            usersRef.child(`${classId}/payments/${monthKey}`).set({
+                status: isPaid ? 'paid' : 'unpaid',
+                paidAt: new Date().toISOString().split('T')[0],
+                updatedBy: 'admin'
+            }).then(() => {
+                const notifRef = db.ref(`notifications/students/${classId}`);
+                if (isPaid) {
+                    notifRef.push({
+                        title: "Payment Confirmed! ✅",
+                        message: `${monthKey} මාසය සඳහා පන්ති ගාස්තු ගෙවීම තහවුරු කරන ලදී.`,
+                        createdAt: Date.now()
+                    });
+                    alert(`✅ Payment confirmed & notification sent to ${classId}!`);
+                } else {
+                    notifRef.remove();
+                    alert(`⚠️ Payment marked as UNPAID for ${classId}! Notifications cleared.`);
+                }
+            }).catch((err) => {
+                alert(`Error updating payment: ${err.message}`);
+                if(checkboxElem) checkboxElem.checked = !isPaid;
+            }).finally(() => {
+                if(checkboxElem) checkboxElem.disabled = false;
+            });
+        }
+
+        function renderStudentsTable() {
+            const tbody = document.getElementById('studentTableBody');
+            tbody.innerHTML = '';
+            const search = (document.getElementById('studentSearch')?.value || '').toLowerCase();
+
+            Object.keys(allStudents).forEach(key => {
+                const s = allStudents[key];
+                if (!s) return;
+                if ((s.name || '').toLowerCase().includes(search) || (s.classId || key).toLowerCase().includes(search)) {
+                    tbody.innerHTML += `
+                        <tr class="border-b border-slate-700/50 hover:bg-slate-700/30">
+                            <td class="p-4 font-mono text-cyan-400 font-bold">${s.classId || key}</td>
+                            <td class="p-4">${s.name || 'N/A'}</td>
+                            <td class="p-4 font-mono text-yellow-400">${s.passcode || 'N/A'}</td>
+                            <td class="p-4"><span class="bg-cyan-950 text-cyan-300 border border-cyan-800 px-2 py-1 rounded text-xs">Grade ${s.grade || '-'}</span></td>
+                            <td class="p-4">${s.institute || 'N/A'}</td>
+                            <td class="p-4">${s.status === 'blocked' ? `<span class="text-red-400">Blocked</span>` : `<span class="text-emerald-400">Active</span>`}</td>
+                            <td class="p-4 text-right flex justify-end gap-2">
+                                <button onclick="editStudent('${s.classId || key}')" class="px-3 py-1 bg-amber-600/80 hover:bg-amber-600 text-white text-xs rounded transition"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>
+                                <button onclick="toggleBlockStatus('${s.classId || key}', '${s.status}')" class="px-3 py-1 bg-slate-700 text-xs rounded">${s.status === 'blocked' ? 'Unblock' : 'Block'}</button>
+                                <button onclick="removeStudent('${s.classId || key}')" class="px-3 py-1 bg-red-900/40 text-red-300 text-xs rounded">Delete</button>
+                            </td>
+                        </tr>`;
+                }
+            });
+        }
+
+        function renderPaymentTable() {
+            const tbody = document.getElementById('paymentTableBody');
+            const mobileCards = document.getElementById('paymentMobileCards');
+            tbody.innerHTML = ''; 
+            mobileCards.innerHTML = '';
+
+            const monthKey = getCurrentMonthKey();
+            const instFilter = document.getElementById('instituteFilter').value;
+            const gradeFilter = document.getElementById('gradeFilter').value;
+            const search = (document.getElementById('paymentSearch')?.value || '').toLowerCase();
+            const now = Date.now();
+
+            Object.keys(allStudents).forEach(key => {
+                const s = allStudents[key];
+                if (!s) return;
+                if (instFilter !== 'ALL' && s.institute !== instFilter) return;
+                if (gradeFilter !== 'ALL' && String(s.grade) !== gradeFilter) return;
+                if (search && !(s.classId || key).toLowerCase().includes(search) && !(s.name || '').toLowerCase().includes(search)) return;
+
+                const targetId = s.classId || key;
+                const isPaid = s.payments && s.payments[monthKey] && s.payments[monthKey].status === 'paid';
+                const isLocked = isStudentLocked(s, isPaid);
+                const hasTempAccess = s.tempAccessUntil && s.tempAccessUntil > now;
+
+                let statusHTML = isLocked ? `<span class="text-red-400 text-xs"><i class="fa-solid fa-lock"></i> Locked</span>` :
+                    (hasTempAccess && !isPaid ? `<span class="text-amber-400 text-xs"><i class="fa-solid fa-clock"></i> Temp Access</span>` :
+                    `<span class="text-emerald-400 text-xs"><i class="fa-solid fa-lock-open"></i> Allowed</span>`);
+
+                const tempBtnClass = hasTempAccess ? "bg-red-500/20 text-red-300 border-red-500/40" : "bg-amber-500/20 text-amber-300 border-amber-500/40";
+                const tempBtnText = hasTempAccess ? `Remove Temp Access` : `Give 7 Days Pass`;
+
+                // Desktop Table View
+                tbody.innerHTML += `
+                    <tr class="border-b border-slate-700/50 hover:bg-slate-700/30">
+                        <td class="p-4 font-mono text-cyan-400">${targetId}</td>
+                        <td class="p-4">${s.name || 'N/A'}</td>
+                        <td class="p-4">${s.institute} (Gr. ${s.grade || '-'})</td>
+                        <td class="p-4 text-xs">Theory: ${s.subCourses?.theory ? 'Yes':'No'} | Paper: ${s.subCourses?.paper ? 'Yes':'No'}</td>
+                        <td class="p-4">${statusHTML}</td>
+                        <td class="p-4">${isPaid ? `<span class="text-emerald-400 font-bold">PAID</span>` : `<span class="text-red-400 font-bold">NOT PAID</span>`}</td>
+                        <td class="p-4 text-center"><input type="checkbox" ${isPaid ? 'checked' : ''} onchange="togglePayment('${targetId}', this.checked, this)" class="w-6 h-6 accent-cyan-500 cursor-pointer"></td>
+                        <td class="p-4 text-center">
+                            <button onclick="toggleTempAccess('${targetId}', ${s.tempAccessUntil || 0}, this)" class="px-3 py-1.5 border text-xs font-semibold rounded-lg ${tempBtnClass} disabled:opacity-50">
+                                ${tempBtnText}
+                            </button>
+                        </td>
+                    </tr>`;
+
+                // Mobile Card View Fix
+                mobileCards.innerHTML += `
+                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-3 shadow-md">
+                        <div class="flex justify-between items-start border-b border-slate-700/60 pb-2">
+                            <div>
+                                <span class="text-xs font-mono text-cyan-400 font-bold">${targetId}</span>
+                                <h3 class="text-base font-bold text-white">${s.name || 'N/A'}</h3>
+                                <p class="text-xs text-slate-400">${s.institute} - Grade ${s.grade || '-'}</p>
+                            </div>
+                            <div>${statusHTML}</div>
+                        </div>
+
+                        <div class="flex justify-between items-center text-xs text-slate-300">
+                            <span>Courses: Theory (${s.subCourses?.theory ? 'Yes':'No'}) | Paper (${s.subCourses?.paper ? 'Yes':'No'})</span>
+                        </div>
+
+                        <div class="flex justify-between items-center bg-slate-900/60 p-3 rounded-lg border border-slate-700">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-semibold text-slate-400">Payment:</span>
+                                ${isPaid ? `<span class="text-emerald-400 font-bold text-xs">PAID</span>` : `<span class="text-red-400 font-bold text-xs">NOT PAID</span>`}
+                            </div>
+                            <label class="flex items-center gap-2 cursor-pointer text-xs text-cyan-400 font-semibold">
+                                Toggle Pay
+                                <input type="checkbox" ${isPaid ? 'checked' : ''} onchange="togglePayment('${targetId}', this.checked, this)" class="w-5 h-5 accent-cyan-500">
+                            </label>
+                        </div>
+
+                        <div class="pt-1">
+                            <button onclick="toggleTempAccess('${targetId}', ${s.tempAccessUntil || 0}, this)" class="w-full py-2 border text-xs font-semibold rounded-lg ${tempBtnClass} disabled:opacity-50">
+                                ${tempBtnText}
+                            </button>
+                        </div>
+                    </div>`;
+            });
+
+            if (mobileCards.children.length === 0) {
+                mobileCards.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">No payment records found.</div>`;
+            }
+        }
+
+        function toggleStudentIdInput() {
+            document.getElementById('singleStudentBox').classList.toggle('hidden', document.getElementById('notifTargetGrade').value !== "SINGLE_STUDENT");
+        }
+
+        function sendQuickNotification() {
+            const btn = document.getElementById('sendNotifBtn');
+            const target = document.getElementById('notifTargetGrade').value;
+            const title = document.getElementById('notifTitle').value.trim();
+            const message = document.getElementById('notifMessage').value.trim();
+            const link = document.getElementById('notifLink').value.trim();
+
+            if (!title || !message) { alert("⚠️ Enter Title and Message"); return; }
+
+            btn.disabled = true;
+
+            let path = target === "SINGLE_STUDENT" ? `notifications/students/${document.getElementById('notifStudentId').value.trim()}` :
+                       (target === "global" ? "notifications/global" : `notifications/${target}`);
+
+            db.ref(path).push({ title, message, link: link || "", createdAt: Date.now() }, (err) => {
+                btn.disabled = false;
+                if (!err) {
+                    alert("🚀 Notification Sent!");
+                    document.getElementById('notifTitle').value = "";
+                    document.getElementById('notifMessage').value = "";
+                    document.getElementById('notifLink').value = "";
+                } else {
+                    alert(`Error sending notification: ${err.message}`);
+                }
+            });
+        }
+
+        function deleteNotification(path) {
+            if (confirm("Delete this Notification?")) db.ref(path).remove();
+        }
+
+        db.ref('notifications').on('value', (snapshot) => {
+            const data = snapshot.val();
+            const container = document.getElementById('adminNotifList');
+            if (!container) return;
+            container.innerHTML = "";
+            if (!data) {
+                container.innerHTML = `<p class="text-slate-500 text-sm text-center py-4">No active notifications</p>`;
+                return;
+            }
+
+            const now = Date.now();
+            const processGroup = (obj, path, name) => {
+                if (!obj) return;
+                Object.keys(obj).forEach(k => {
+                    const item = obj[k];
+                    if (now - (item.createdAt || 0) > 86400000) db.ref(`${path}/${k}`).remove();
+                    else {
+                        container.innerHTML += `
+                            <div class="bg-slate-900/80 border border-slate-700/60 p-3 rounded-xl flex justify-between items-center gap-2">
+                                <div class="overflow-hidden">
+                                    <span class="bg-cyan-950 text-cyan-400 text-[10px] px-2 py-0.5 rounded border border-cyan-800">${name}</span>
+                                    <h4 class="text-sm font-bold text-white truncate">${item.title}</h4>
+                                </div>
+                                <button onclick="deleteNotification('${path}/${k}')" class="px-3 py-1.5 bg-red-950/60 text-red-300 text-xs rounded shrink-0">Delete</button>
+                            </div>`;
+                    }
+                });
+            };
+
+            ['global','grade6','grade7','grade8','grade9','grade10','grade11'].forEach(g => data[g] && processGroup(data[g], `notifications/${g}`, g));
+            
+            if (data.students) {
+                Object.keys(data.students).forEach(stId => {
+                    processGroup(data.students[stId], `notifications/students/${stId}`, `Student: ${stId}`);
+                });
+            }
+        });
+
+        function triggerYearPast() {
+            const pass1 = prompt("Secret Admin Passcode:");
+            if (pass1 === null) return; // Cancelled
+            
+            if (pass1 !== "admin123#") {
+                alert("Incorrect Passcode!");
+                return;
+            }
+
+            const pass2 = prompt("Re-enter Secret Admin Passcode to confirm:");
+            if (pass2 === null) return; // Cancelled
+
+            if (pass2 !== pass1) {
+                alert("Passcodes do not match! Promotion cancelled.");
+                return;
+            }
+
+            if (confirm("Are you sure you want to promote all students to the next grade?")) {
+                const updates = {};
+                Object.keys(allStudents).forEach(k => {
+                    const g = parseInt(allStudents[k].grade);
+                    if (g < 11) { 
+                        updates[`/users/${k}/grade`] = g + 1; 
+                        updates[`/users/${k}/page`] = `grade${g+1}.html`; 
+                    }
+                });
+                db.ref().update(updates, () => alert("Promotion finished!"));
+            }
+        }
+
+        function switchTab(tab) {
+            ['students','payments','notifications'].forEach(t => {
+                document.getElementById(`section-${t}`).classList.toggle('hidden', tab !== t);
+                document.getElementById(`btn-tab-${t}`).className = tab === t ? 'px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm bg-cyan-600 text-white flex-1 sm:flex-initial' : 'px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm bg-slate-700 text-slate-300 hover:bg-slate-600 flex-1 sm:flex-initial';
+            });
+        }
+        function filterStudents() { renderStudentsTable(); }
+        function filterPayments() { renderPaymentTable(); }
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    </script>
+</body>
+</html>

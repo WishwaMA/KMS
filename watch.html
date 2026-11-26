@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no, maximum-scale=1.0, user-scalable=no">
+    <title>Video Player - ආදරණීය ගණිතය පන්තිය</title>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/x-icon" href="pic2.jpg" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #06070a;
+            --card-bg: #0f111a;
+            --accent-color: #7b2cbf;
+            --control-bg: rgba(0, 0, 0, 0.65);
+            --text-main: #ffffff;
+            --text-sub: #a0a5b5;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 4px 10px 4px;
+        }
+
+        .btn-back {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            padding: 6px 14px;
+            font-size: 13px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .player-container {
+            position: relative;
+            width: 100%;
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #000;
+        }
+
+        .video-wrapper iframe, .video-wrapper div#ytPlayer {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100% !important;
+            height: 100% !important;
+            border: 0;
+            pointer-events: none;
+        }
+
+        .controls-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.45);
+            transition: opacity 0.3s ease;
+            padding: 12px;
+            touch-action: manipulation;
+        }
+
+        .hide-controls .controls-overlay {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .center-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .btn-circle {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: var(--control-bg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff; display: flex; align-items: center; justify-content: center;
+            font-size: 20px; cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-circle.play-btn {
+            width: 62px; height: 62px; font-size: 26px;
+            background: rgba(123, 44, 191, 0.85);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .bottom-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .time-display { font-size: 11px; font-weight: 600; color: #fff; }
+
+        .seek-bar {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            appearance: none;
+            -webkit-appearance: none;
+            outline: none;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .seek-bar::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ff3b30;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(255, 59, 48, 0.8);
+        }
+
+        .speed-select, .control-btn, .quality-badge {
+            background: rgba(0, 0, 0, 0.6); color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 11px; border-radius: 15px; padding: 4px 10px;
+        }
+
+        .live-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255, 59, 48, 0.2); color: #ff3b30;
+            border: 1px solid rgba(255, 59, 48, 0.4); font-size: 11px;
+            font-weight: 700; padding: 2px 8px; border-radius: 12px;
+        }
+        .live-btn .dot { width: 6px; height: 6px; background-color: #ff0000; border-radius: 50%; box-shadow: 0 0 6px #ff0000; }
+
+        #watermark {
+            position: absolute;
+            z-index: 15;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 9px;
+            font-weight: 500;
+            pointer-events: none;
+            padding: 2px 6px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        :fullscreen .player-container,
+        :-webkit-full-screen .player-container {
+            width: 100vw !important; height: 100vh !important;
+            border-radius: 0 !important; max-width: 100% !important;
+        }
+        :fullscreen .video-wrapper,
+        :-webkit-full-screen .video-wrapper {
+            height: 100vh !important; padding-bottom: 0 !important;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div class="main-container">
+        <div class="player-header">
+            <button onclick="history.back()" class="btn btn-back">
+                <i class="bi bi-arrow-left me-1"></i> Back
+            </button>
+        </div>
+
+        <div id="videoSection" class="player-container">
+            <div class="video-wrapper" id="videoWrapper">
+                <div id="ytPlayer"></div>
+
+                <div id="watermark">Loading User...</div>
+
+                <div class="controls-overlay" id="controlsOverlay">
+                    <div class="top-bar">
+                        <span id="qualityLabel" class="quality-badge">AUTO</span>
+                        <div>
+                            <select id="speedSelect" class="speed-select" onchange="changeSpeed(this.value)">
+                                <option value="0.5">0.5x</option>
+                                <option value="1" selected>1.0x</option>
+                                <option value="1.5">1.5x</option>
+                                <option value="2">2.0x</option>
+                            </select>
+                            <button class="control-btn" onclick="toggleMute()"><i id="muteIcon" class="bi bi-volume-up-fill"></i></button>
+                            <button class="control-btn" onclick="toggleCustomFullScreen()"><i class="bi bi-fullscreen"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="center-controls">
+                        <button class="btn-circle" onclick="skipSeconds(-10)"><i class="bi bi-arrow-counterclockwise"></i></button>
+                        <button class="btn-circle play-btn" onclick="togglePlay()"><i id="playIcon" class="bi bi-play-fill"></i></button>
+                        <button class="btn-circle" onclick="skipSeconds(10)"><i class="bi bi-arrow-clockwise"></i></button>
+                    </div>
+
+                    <div class="bottom-bar">
+                        <div class="timeline-header">
+                            <div>
+                                <span id="currentTime" class="time-display">0:00</span>
+                                <span class="time-display text-muted" id="durationSeparator">/</span>
+                                <span id="durationTime" class="time-display text-muted">0:00</span>
+                            </div>
+                            <button id="liveBtn" class="live-btn d-none">
+                                <span class="dot"></span> LIVE
+                            </button>
+                        </div>
+                        <input type="range" id="seekBar" class="seek-bar" value="0" min="0" max="100" step="0.1" oninput="seekVideo(this.value)">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Security Protections
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (
+                e.keyCode === 123 || 
+                (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) || 
+                (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83))
+            ) { 
+                e.preventDefault();
+                return false;
+            }
+        });
+        document.addEventListener('copy', e => e.preventDefault());
+        document.addEventListener('dragstart', e => e.preventDefault());
+
+        function extractVideoID(url) {
+            if (!url) return null;
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : url;
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const rawVideoId = urlParams.get('v') || 'M7lc1UVf-VE';
+        const videoId = extractVideoID(rawVideoId);
+        const isLiveParam = urlParams.get('isLive') || urlParams.get('type');
+        const isLiveType = isLiveParam === 'true' || isLiveParam === '1' || isLiveParam === 'live';
+
+        let player, isMuted = false, hideControlsTimeout;
+
+        window.onYouTubeIframeAPIReady = function() {
+            if (!videoId) return;
+            player = new YT.Player('ytPlayer', {
+                videoId: videoId,
+                playerVars: { 
+                    'controls': 0, 
+                    'modestbranding': 1, 
+                    'rel': 0, 
+                    'playsinline': 1,
+                    'autoplay': 1,
+                    'showinfo': 0,
+                    'iv_load_policy': 3,
+                    'disablekb': 1,
+                    'cc_load_policy': 0,
+                    'enablejsapi': 1
+                },
+                events: { 
+                    'onReady': onPlayerReady, 
+                    'onStateChange': onPlayerStateChange 
+                }
+            });
+        };
+
+        function onPlayerReady(event) {
+            if (isLiveType) {
+                document.getElementById('durationTime').classList.add('d-none');
+                document.getElementById('durationSeparator').classList.add('d-none');
+                document.getElementById('seekBar').classList.add('d-none');
+                document.getElementById('liveBtn').classList.remove('d-none');
+            }
+            try {
+                event.target.playVideo();
+            } catch(e) {}
+
+            setInterval(updateTimer, 500);
+            resetHideControlsTimer();
+        }
+
+        function onPlayerStateChange(event) {
+            const playIcon = document.getElementById('playIcon');
+            if (event.data === YT.PlayerState.PLAYING) {
+                playIcon.className = 'bi bi-pause-fill';
+                resetHideControlsTimer();
+            } else {
+                playIcon.className = 'bi bi-play-fill';
+                showControls();
+            }
+        }
+
+        const playerContainer = document.getElementById('videoSection');
+
+        function showControls() {
+            playerContainer.classList.remove('hide-controls');
+            resetHideControlsTimer();
+        }
+
+        function resetHideControlsTimer() {
+            clearTimeout(hideControlsTimeout);
+            if (player && typeof player.getPlayerState === 'function' && player.getPlayerState() === YT.PlayerState.PLAYING) {
+                hideControlsTimeout = setTimeout(() => {
+                    playerContainer.classList.add('hide-controls');
+                }, 4000);
+            }
+        }
+
+        // Mobile & Desktop Tap/Click Handling
+        function handleContainerInteraction(e) {
+            // Check if user clicked/tapped directly on control buttons or inputs
+            if (e.target.closest('.btn-circle') || e.target.closest('.control-btn') || e.target.closest('.speed-select') || e.target.closest('.seek-bar')) {
+                resetHideControlsTimer();
+                return;
+            }
+
+            if (playerContainer.classList.contains('hide-controls')) {
+                showControls();
+            } else {
+                playerContainer.classList.add('hide-controls');
+            }
+        }
+
+        playerContainer.addEventListener('click', handleContainerInteraction);
+        playerContainer.addEventListener('touchend', function(e) {
+            // Prevent duplicate trigger on mobile devices
+            if (e.target.closest('.btn-circle') || e.target.closest('.control-btn') || e.target.closest('.speed-select') || e.target.closest('.seek-bar')) {
+                return;
+            }
+            e.preventDefault();
+            handleContainerInteraction(e);
+        });
+
+        function togglePlay() {
+            if (!player || typeof player.getPlayerState !== 'function') return;
+            const state = player.getPlayerState();
+            if (state === YT.PlayerState.PLAYING) {
+                player.pauseVideo();
+            } else {
+                player.playVideo();
+            }
+            showControls();
+        }
+
+        function skipSeconds(s) {
+            if (player && typeof player.getCurrentTime === 'function') {
+                player.seekTo(player.getCurrentTime() + s, true);
+                showControls();
+            }
+        }
+
+        function changeSpeed(s) {
+            if (player && typeof player.setPlaybackRate === 'function') {
+                player.setPlaybackRate(parseFloat(s));
+                showControls();
+            }
+        }
+
+        function toggleMute() {
+            if (!player || typeof player.isMuted !== 'function') return;
+            if (player.isMuted()) {
+                player.unMute();
+                isMuted = false;
+            } else {
+                player.mute();
+                isMuted = true;
+            }
+            document.getElementById('muteIcon').className = isMuted ? 'bi bi-volume-mute-fill' : 'bi bi-volume-up-fill';
+            showControls();
+        }
+
+        function seekVideo(val) {
+            if (!player || typeof player.getDuration !== 'function') return;
+            const targetTime = (val / 100) * player.getDuration();
+            player.seekTo(targetTime, true);
+            showControls();
+        }
+
+        function updateTimer() {
+            if (!player || typeof player.getCurrentTime !== 'function') return;
+            const current = player.getCurrentTime();
+            const duration = player.getDuration();
+
+            document.getElementById('currentTime').innerText = formatTime(current);
+            if (!isLiveType && duration > 0) {
+                document.getElementById('durationTime').innerText = formatTime(duration);
+                document.getElementById('seekBar').value = (current / duration) * 100;
+            }
+        }
+
+        function formatTime(s) {
+            const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+            return `${m}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        function toggleCustomFullScreen() {
+            const container = document.getElementById('videoSection');
+
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                if (container.requestFullscreen) container.requestFullscreen();
+                else if (container.webkitRequestFullscreen) container.webkitRequestFullscreen();
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            }
+            showControls();
+        }
+
+        // Watermark
+        const studentName = localStorage.getItem("studentName") || "Student";
+        const studentId = localStorage.getItem("studentId") || "ID-Pending";
+        const watermarkEl = document.getElementById("watermark");
+        watermarkEl.innerText = `${studentName} (${studentId})`;
+
+        function moveWatermark() {
+            const container = document.getElementById('videoWrapper');
+            if(!container) return;
+            const maxX = container.clientWidth - watermarkEl.clientWidth - 15;
+            const maxY = container.clientHeight - watermarkEl.clientHeight - 15;
+            watermarkEl.style.left = `${Math.max(10, Math.floor(Math.random() * maxX))}px`;
+            watermarkEl.style.top = `${Math.max(10, Math.floor(Math.random() * maxY))}px`;
+        }
+        setInterval(moveWatermark, 4000);
+        moveWatermark();
+    </script>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>

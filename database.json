@@ -1,0 +1,125 @@
+{
+  "grades": {
+    "grade06": {
+      "-OvQlJPGWvyuavDuQptL": {
+        "active": true,
+        "teacher": "Malinda Sir",
+        "title": "Paper Class",
+        "url": "https://mathswithmalinda.github.io/webmaths/log.html"
+      },
+      "link1": {
+        "active": true,
+        "expiresAt": "2026-12-31T23:59",
+        "teacher": "Malinda Sir",
+        "title": "Grade 06 - Theory Class",
+        "url": "https://youtu.be/cusD1hJqK-o?si=OCRAp_Ct6h0NCifU"
+      }
+    },
+    "grade07": {
+      "link1": {
+        "active": true,
+        "expiresAt": "2026-12-31T23:59",
+        "teacher": "Malinda Sir",
+        "title": "Grade 07 - Introduction",
+        "url": "https://youtube.com/sample_g7"
+      }
+    },
+    "grade08": {
+      "-Ou1wxGaOkHaoJGVUdvh": {
+        "active": true,
+        "teacher": "Malinda Sir",
+        "title": "Grade 08 - Discussion New",
+        "url": "https://youtu.be/cusD1hJqK-o?si=761J8a2_QFzAs13z"
+      },
+      "link1": {
+        "active": true,
+        "expiresAt": "2026-12-31T23:59",
+        "teacher": "Malinda Sir",
+        "title": "Grade 08 - Discussion",
+        "url": "https://youtube.com/sample_g8"
+      }
+    },
+    "grade09": {
+      "link1": {
+        "active": true,
+        "expiresAt": "2026-12-31T23:59",
+        "teacher": "Malinda Sir",
+        "title": "Grade 09 - Lesson 01",
+        "url": "https://youtube.com/sample_g9"
+      }
+    },
+    "grade10": {
+      "link1": {
+        "active": true,
+        "expiresAt": "2026-12-31T23:59",
+        "teacher": "Malinda Sir",
+        "title": "Grade 10 - Paper Class",
+        "url": "https://youtube.com/sample_g10"
+      }
+    },
+    "grade11": {
+      "link1": {
+        "active": true,
+        "expiresAt": "2026-12-31T23:59",
+        "teacher": "Malinda Sir",
+        "title": "Grade 11 - Final Revision",
+        "url": "https://youtube.com/sample_g11"
+      }
+    }
+  },
+  "users": {
+    "G06": {
+      "last_active": "6/18/2026, 10:57:18 PM",
+      "page": "grade6.html",
+      "passcode": "06"
+    },
+    "G07": {
+      "last_active": "6/1/2026, 4:54:05 PM",
+      "page": "grade7.html",
+      "passcode": "07"
+    },
+    "G08": {
+      "last_active": "6/1/2026, 5:00:59 PM",
+      "page": "grade8.html",
+      "passcode": "08"
+    },
+    "G09": {
+      "page": "grade9.html",
+      "passcode": "09"
+    },
+    "G10": {
+      "page": "grade10.html",
+      "passcode": "10"
+    },
+    "G11": {
+      "last_active": "6/18/2026, 10:53:20 PM",
+      "page": "grade11.html",
+      "passcode": "11"
+    },
+    "STU0001": {
+      "last_active": "6/10/2026, 4:30:15 PM",
+      "page": "grade6.html",
+      "passcode": "S0001"
+    },
+    "STU0002": {
+      "page": "grade6.html",
+      "passcode": "S0002"
+    },
+    "STU0003": {
+      "page": "grade6.html",
+      "passcode": "S0003"
+    },
+    "STU0004": {
+      "page": "grade6.html",
+      "passcode": "S0004"
+    },
+    "STU0005": {
+      "page": "grade6.html",
+      "passcode": "S0005"
+    },
+    "link ": {
+      "page": "my-admin.html",
+      "passcode": "1234"
+    }
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "_comment": "Firebase Realtime Database initial schema for 'users' node ONLY. Do NOT touch 'links' node.",
+  "grades": {
+    "grade06": {
+      "-OzRN6zwvb421_0rPGQX": {
+        "active": true,
+        "teacher": "Malinda Sir",
+        "title": "new",
+        "url": "https://www.youtube.com/live/NG5EIcI-m6g?si=pfumuHNzq3Z70xL7"
+      }
+    },
+    "grade07": {
+      "-Oz1mQxMYjmQLaYKiF-i": {
+        "active": true,
+        "teacher": "Malinda Sir",
+        "title": "Day 01 Paper Disscution",
+        "url": "https://www.youtube.com/live/NG5EIcI-m6g?si=cD8KbILeMQzyvOEn"
+      }
+    },
+    "grade08": {
+      "-OzRN3hXlj9-D0XnKaLl": {
+        "active": true,
+        "teacher": "Malinda Sir",
+        "title": "new",
+        "url": "https://www.youtube.com/live/NG5EIcI-m6g?si=pfumuHNzq3Z70xL7"
+      }
+    },
+    "grade09": {
+      "-OzRN0QP6NWI60TBaYty": {
+        "active": true,
+        "teacher": "Malinda Sir",
+        "title": "02",
+        "url": "https://www.youtube.com/live/NG5EIcI-m6g?si=pfumuHNzq3Z70xL7"
+      }
+    },
+    "grade10": {
+      "-OzRMyPDqlhsHLu-l4Zz": {
+        "active": true,
+        "teacher": "Malinda Sir",
+        "title": "01",
+        "url": "https://www.youtube.com/live/NG5EIcI-m6g?si=pfumuHNzq3Z70xL7"
+      }
+    },
+    "grade11": {
+      "-OzQkvfITkgALe31MVh1": {
+        "active": true,
+        "teacher": "Malinda Sir",
+        "title": "Day 01",
+        "url": "https://www.youtube.com/live/NG5EIcI-m6g?si=pfumuHNzq3Z70xL7"
+      },
+      "-OzS4ZsAnl1B18U6efJB": {
+        "active": true,
+        "teacher": "Malinda Sir",
+        "title": "Day 02",
+        "url": "https://youtu.be/vWQPWuehbqg?si=RQCU_WxXzzw9GzZG"
+      },
+      "-P-NxkFuC9Y1AOsBsBDx": {
+        "active": false,
+        "expiresAt": "",
+        "teacher": "Malinda Sir",
+        "title": "Live Class",
+        "url": "https://us04web.zoom.us/j/73806161736?pwd=QF7fNlIpcp4qOcywUA5G80jtJOw1Ua.1"
+      },
+      "-P-tWOV84WXJOYvkFZWs": {
+        "active": true,
+        "teacher": "Malinda Sir",
+        "title": "Live Class",
+        "url": "https://youtube.com/live/w2sB87jLE1I?feature=shared"
+      }
+    }
+  },
+  "users": {
+    "200821800332": {
+      "classId": "200821800332",
+      "grade": 11,
+      "institute": "Hope",
+      "last_active": "20/08/2026, 23:15:31",
+      "name": "Thimira",
+      "page": "grade11.html",
+      "passcode": "12345",
+      "payments": {
+        "2026-08": {
+          "paidAt": "2026-08-08",
+          "status": "paid",
+          "updatedBy": "inst_admin"
+        }
+      },
+      "status": "active",
+      "subCourses": {
+        "paper": true,
+        "theory": true
+      }
+    },
+    "200821800333": {
+      "classId": "200821800333",
+      "grade": 11,
+      "institute": "Aps",
+      "last_active": "25/08/2026, 21:56:49",
+      "name": "Wishwa",
+      "page": "grade11.html",
+      "passcode": "1234",
+      "payments": {
+        "2026-08": {
+          "paidAt": "2026-08-15",
+          "status": "paid",
+          "updatedBy": "admin"
+        }
+      },
+      "status": "active",
+      "subCourses": {
+        "paper": true,
+        "theory": true
+      }
+    },
+    "A001": {
+      "classId": "A001",
+      "grade": 7,
+      "institute": "The Tutor",
+      "last_active": "8/8/2026, 6:49:11 PM",
+      "name": "Wishwa",
+      "page": "grade7.html",
+      "passcode": "778899",
+      "payments": {
+        "2026-08": {
+          "paidAt": "2026-08-08",
+          "status": "paid",
+          "updatedBy": "inst_admin"
+        }
+      },
+      "status": "active",
+      "subCourses": {
+        "paper": true,
+        "theory": true
+      }
+    },
+    "A0010": {
+      "classId": "A0010",
+      "grade": 11,
+      "institute": "The Tutor",
+      "last_active": "8/25/2026, 20:54:50",
+      "name": "Wishwa",
+      "page": "grade11.html",
+      "passcode": "123456",
+      "payments": {
+        "2026-08": {
+          "paidAt": "2026-08-24",
+          "status": "paid",
+          "updatedBy": "admin"
+        }
+      },
+      "status": "active",
+      "subCourses": {
+        "paper": true,
+        "theory": true
+      }
+    },
+    "A00100": {
+      "classId": "A00100",
+      "grade": 11,
+      "institute": "The Tutor",
+      "last_active": "09/08/2026, 19:54:48",
+      "name": "Wishwa",
+      "page": "grade11.html",
+      "passcode": "676767",
+      "payments": {
+        "2026-08": {
+          "paidAt": "2026-08-18",
+          "status": "paid",
+          "updatedBy": "admin"
+        }
+      },
+      "status": "active",
+      "subCourses": {
+        "paper": true,
+        "theory": false
+      }
+    },
+    "A0011": {
+      "classId": "A0011",
+      "grade": 6,
+      "institute": "The Tutor",
+      "name": "nkjkjb",
+      "page": "grade6.html",
+      "passcode": "34567",
+      "payments": {
+        "2026-08": {
+          "paidAt": "2026-08-08",
+          "status": "paid",
+          "updatedBy": "admin"
+        }
+      },
+      "status": "active",
+      "subCourses": {
+        "paper": true,
+        "theory": false
+      }
+    },
+    "A002": {
+      "classId": "A002",
+      "grade": 7,
+      "institute": "The Tutor",
+      "last_active": "12/08/2026, 22:08:20",
+      "name": "Wishwa",
+      "page": "grade7.html",
+      "passcode": "778899",
+      "payments": {
+        "2026-08": {
+          "paidAt": "2026-08-25",
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "status": "active",
+      "subCourses": {
+        "paper": true,
+        "theory": true
+      }
+    },
+    "STU001": {
+      "classId": "STU001",
+      "grade": 11,
+      "institute": "The Tutor",
+      "last_active": "8/25/2026, 10:13:35 PM",
+      "name": "KAMAL",
+      "page": "grade11.html",
+      "passcode": "111",
+      "payments": {
+        "2026-08": {
+          "paidAt": "2026-08-25",
+          "status": "paid",
+          "updatedBy": "admin"
+        }
+      },
+      "status": "active",
+      "subCourses": {
+        "paper": true,
+        "theory": true
+      },
+      "tempAccessUntil": 1788280975269
+    },
+    "STU002": {
+      "classId": "STU002",
+      "grade": "Home",
+      "institute": "Nimthera",
+      "name": "Nimali Silva",
+      "page": "index.html",
+      "payments": {
+        "2026-08": {
+          "paidAt": "2026-08-02",
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU003": {
+      "classId": "STU003",
+      "grade": "Home",
+      "institute": "Hope",
+      "name": "Sunil Shantha",
+      "page": "index.html",
+      "payments": {
+        "2026-08": {
+          "paidAt": "2026-08-14",
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "status": "active",
+      "subCourses": {
+        "paper": true,
+        "theory": true
+      }
+    },
+    "STU5001": {
+      "classId": "STU5001",
+      "grade": "Home",
+      "institute": "The Tutor",
+      "last_active": "8/2/2026, 9:41:42 PM",
+      "name": "Thimira",
+      "page": "index.html",
+      "passcode": "1234",
+      "payments": {
+        "2026-08": {
+          "paidAt": "2026-08-02",
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "status": "active",
+      "subCourses": {
+        "paper": true,
+        "theory": true
+      }
+    },
+    "STU6002": {
+      "classId": "STU6002",
+      "grade": 9,
+      "institute": "Aps",
+      "last_active": "8/7/2026, 7:04:19 PM",
+      "name": "Himashi",
+      "page": "grade9.html",
+      "passcode": "6000",
+      "payments": {
+        "2026-08": {
+          "paidAt": "2026-08-02",
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "status": "active",
+      "subCourses": {
+        "paper": true,
+        "theory": true
+      }
+    }
+  }
+}

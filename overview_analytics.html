@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths With Malinda - System Analytics & Overview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+                        indigoAcc: { 500: '#6366f1', 600: '#4f46e5' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <div class="flex flex-1 overflow-hidden">
+        
+        <!-- SIDEBAR NAV -->
+        <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between hidden lg:flex shrink-0">
+            <div>
+                <div class="h-16 flex items-center px-6 border-b border-slate-100 gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigoAcc-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+                        <i class="fa-solid fa-chart-line text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-slate-900 text-sm leading-tight">Maths With Malinda</h1>
+                        <span class="text-[11px] font-medium text-brand-600 tracking-wide uppercase">Realtime Analytics</span>
+                    </div>
+                </div>
+
+                <nav class="p-4 space-y-1">
+                    <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-brand-50 text-brand-600 font-semibold text-sm transition">
+                        <i class="fa-solid fa-chart-pie text-base w-5"></i> Live Analytics
+                    </a>
+                    <a href="dash_admin.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium text-sm transition">
+                        <i class="fa-solid fa-sliders text-base w-5"></i> Admin Control Panel
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-slate-100">
+                <div class="bg-slate-50 rounded-xl p-3 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center font-bold text-sm">M</div>
+                    <div class="overflow-hidden">
+                        <p class="text-xs font-semibold text-slate-800 truncate">Malinda Sir System</p>
+                        <p class="text-[10px] text-slate-500 truncate">Firebase Connected</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-y-auto custom-scroll">
+            
+            <header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between sticky top-0 z-20">
+                <div class="flex items-center gap-4">
+                    <h2 class="text-lg font-bold text-slate-800">Realtime Overview & Analytics</h2>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span>
+                    <span class="text-xs font-semibold text-slate-700">Firebase Realtime Sync</span>
+                </div>
+            </header>
+
+            <main class="p-6 space-y-6 max-w-7xl mx-auto w-full">
+
+                <!-- 1. STAT CARDS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <span class="text-xs font-medium text-slate-500">Total Students</span>
+                        <h3 id="statTotalStudents" class="text-2xl font-bold text-slate-900 mt-2">--</h3>
+                        <span class="text-[11px] font-semibold text-emerald-600 block mt-1"><i class="fa-solid fa-users"></i> Registered</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <span class="text-xs font-medium text-slate-500">Active Students</span>
+                        <h3 id="statActiveStudents" class="text-2xl font-bold text-slate-900 mt-2">--</h3>
+                        <span class="text-[11px] font-semibold text-emerald-600 block mt-1"><i class="fa-solid fa-user-check"></i> Status: Active</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <span class="text-xs font-medium text-slate-500">Paid (Aug 2026)</span>
+                        <h3 id="statPaidPayments" class="text-2xl font-bold text-emerald-600 mt-2">--</h3>
+                        <span class="text-[11px] font-medium text-slate-500 block mt-1">Confirmed</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <span class="text-xs font-medium text-slate-500">Unpaid (Aug 2026)</span>
+                        <h3 id="statUnpaidPayments" class="text-2xl font-bold text-amber-600 mt-2">--</h3>
+                        <span class="text-[11px] font-semibold text-amber-600 block mt-1">Pending Fees</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <span class="text-xs font-medium text-slate-500">Active Live Links</span>
+                        <h3 id="statActiveLinks" class="text-2xl font-bold text-brand-600 mt-2">--</h3>
+                        <span class="text-[11px] font-medium text-slate-500 block mt-1">Across Grades</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <span class="text-xs font-medium text-slate-500">Payment Rate</span>
+                        <h3 id="statPaymentRate" class="text-2xl font-bold text-slate-900 mt-2">--%</h3>
+                        <span class="text-[11px] font-semibold text-emerald-600 block mt-1"><i class="fa-solid fa-percent"></i> Collection</span>
+                    </div>
+                </div>
+
+                <!-- 2. CHARTS ROW -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Grade Analytics -->
+                    <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <h3 class="text-base font-bold text-slate-800 mb-1">Students Distribution by Grade</h3>
+                        <p class="text-xs text-slate-500 mb-4">Realtime student count per grade</p>
+                        <div class="h-64 w-full">
+                            <canvas id="gradeDistributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Payment Donut -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <h3 class="text-base font-bold text-slate-800 mb-1">Payment Status Breakdown</h3>
+                        <p class="text-xs text-slate-500 mb-4">August 2026 Status</p>
+                        <div class="h-64 w-full flex items-center justify-center">
+                            <canvas id="paymentDonutChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. DATA TABLES & BREAKDOWN -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Institute Breakdown Table -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <h3 class="text-base font-bold text-slate-800 mb-4">Students by Institute</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-100 text-slate-400 uppercase font-semibold">
+                                        <th class="pb-3">Institute Name</th>
+                                        <th class="pb-3 text-right">Student Count</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="instituteTableBody" class="divide-y divide-slate-100 font-medium text-slate-700">
+                                    <tr><td colspan="2" class="py-3 text-center text-slate-400">Loading data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Unpaid Alert List -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <h3 class="text-base font-bold text-slate-800 mb-4 text-amber-600"><i class="fa-solid fa-triangle-exclamation me-2"></i>Unpaid Students List</h3>
+                        <div class="overflow-x-auto max-h-56 custom-scroll">
+                            <table class="w-full text-left text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-100 text-slate-400 uppercase font-semibold">
+                                        <th class="pb-3">Class ID</th>
+                                        <th class="pb-3">Name</th>
+                                        <th class="pb-3">Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="unpaidTableBody" class="divide-y divide-slate-100 font-medium text-slate-700">
+                                    <tr><td colspan="3" class="py-3 text-center text-slate-400">Loading data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- FIREBASE INTEGRATION SCRIPT -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+        // FIREBASE CONFIG
+        const firebaseConfig = {
+            apiKey: "AIzaSyBkC75ZGm1iXXYdKR8lDNIP_l27RR5b8fM",
+            authDomain: "mathswithmalindasirweb.firebaseapp.com",
+            databaseURL: "https://mathswithmalindasirweb-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "mathswithmalindasirweb",
+            storageBucket: "mathswithmalindasirweb.firebasestorage.app",
+            messagingSenderId: "806771086827",
+            appId: "1:806771086827:web:55978c72cac010a3d935ae"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // CHART OBJECTS
+        let gradeChartInstance = null;
+        let paymentChartInstance = null;
+
+        // REALTIME LISTENER FOR USERS NODE
+        onValue(ref(db, "users"), (snapshot) => {
+            const users = snapshot.val() || {};
+            
+            let totalStudents = 0;
+            let activeStudents = 0;
+            let paidCount = 0;
+            let unpaidCount = 0;
+
+            const gradeCounts = { "Grade 06": 0, "Grade 07": 0, "Grade 08": 0, "Grade 09": 0, "Grade 10": 0, "Grade 11": 0, "Unassigned": 0 };
+            const instituteCounts = {};
+            const unpaidList = [];
+
+            Object.keys(users).forEach(key => {
+                const user = users[key];
+                totalStudents++;
+
+                if (user.status === "active") activeStudents++;
+
+                // Grade Breakdown
+                if (user.grade === 6 || user.grade === "6") gradeCounts["Grade 06"]++;
+                else if (user.grade === 7 || user.grade === "7") gradeCounts["Grade 07"]++;
+                else if (user.grade === 8 || user.grade === "8") gradeCounts["Grade 08"]++;
+                else if (user.grade === 9 || user.grade === "9") gradeCounts["Grade 09"]++;
+                else if (user.grade === 10 || user.grade === "10") gradeCounts["Grade 10"]++;
+                else if (user.grade === 11 || user.grade === "11") gradeCounts["Grade 11"]++;
+                else gradeCounts["Unassigned"]++;
+
+                // Institute Breakdown
+                const inst = user.institute || "Unknown";
+                instituteCounts[inst] = (instituteCounts[inst] || 0) + 1;
+
+                // Payment Status (Aug 2026)
+                const augPayment = user.payments && user.payments["2026-08"] ? user.payments["2026-08"].status : "unpaid";
+                if (augPayment === "paid") {
+                    paidCount++;
+                } else {
+                    unpaidCount++;
+                    unpaidList.push({ classId: user.classId || key, name: user.name || "N/A", grade: user.grade || "N/A" });
+                }
+            });
+
+            // Update UI Stat Cards
+            document.getElementById("statTotalStudents").innerText = totalStudents;
+            document.getElementById("statActiveStudents").innerText = activeStudents;
+            document.getElementById("statPaidPayments").innerText = paidCount;
+            document.getElementById("statUnpaidPayments").innerText = unpaidCount;
+            const rate = totalStudents > 0 ? Math.round((paidCount / totalStudents) * 100) : 0;
+            document.getElementById("statPaymentRate").innerText = rate + "%";
+
+            // Render Charts
+            renderGradeChart(gradeCounts);
+            renderPaymentChart(paidCount, unpaidCount);
+
+            // Render Tables
+            renderInstituteTable(instituteCounts);
+            renderUnpaidTable(unpaidList);
+        });
+
+        // REALTIME LISTENER FOR GRADES/MEDIA NODE
+        onValue(ref(db, "grades"), (snapshot) => {
+            const gradesData = snapshot.val() || {};
+            let activeLinksCount = 0;
+
+            Object.keys(gradesData).forEach(g => {
+                const items = gradesData[g];
+                Object.keys(items).forEach(itemKey => {
+                    if (items[itemKey].active) activeLinksCount++;
+                });
+            });
+
+            document.getElementById("statActiveLinks").innerText = activeLinksCount;
+        });
+
+        // RENDER FUNCTIONS
+        function renderGradeChart(gradeCounts) {
+            const ctx = document.getElementById('gradeDistributionChart').getContext('2d');
+            if (gradeChartInstance) gradeChartInstance.destroy();
+
+            gradeChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(gradeCounts),
+                    datasets: [{
+                        label: 'Students',
+                        data: Object.values(gradeCounts),
+                        backgroundColor: '#3b82f6',
+                        borderRadius: 8
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        function renderPaymentChart(paid, unpaid) {
+            const ctx = document.getElementById('paymentDonutChart').getContext('2d');
+            if (paymentChartInstance) paymentChartInstance.destroy();
+
+            paymentChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Paid', 'Unpaid'],
+                    datasets: [{ data: [paid, unpaid], backgroundColor: ['#10b981', '#f59e0b'] }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        function renderInstituteTable(instituteCounts) {
+            const tbody = document.getElementById("instituteTableBody");
+            tbody.innerHTML = "";
+            Object.keys(instituteCounts).forEach(inst => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="py-2.5 font-semibold text-slate-800">${inst}</td>
+                        <td class="py-2.5 text-right font-bold text-brand-600">${instituteCounts[inst]}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        function renderUnpaidTable(unpaidList) {
+            const tbody = document.getElementById("unpaidTableBody");
+            tbody.innerHTML = "";
+            if (unpaidList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="py-3 text-center text-emerald-600">All payments up to date!</td></tr>`;
+                return;
+            }
+            unpaidList.forEach(st => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="py-2 font-mono font-bold text-slate-900">${st.classId}</td>
+                        <td class="py-2">${st.name}</td>
+                        <td class="py-2"><span class="px-2 py-0.5 bg-slate-100 rounded text-[10px] font-bold">${st.grade}</span></td>
+                    </tr>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="si" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ආදරණීය ගණිතය | Next-Gen LMS Platform</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00f2fe',
+                        secondary: '#4facfe',
+                        accent: '#f59e0b',
+                        darkBg: '#0a0c10',
+                        cardBg: 'rgba(18, 22, 31, 0.7)',
+                    },
+                    borderRadius: {
+                        'xl-custom': '20px',
+                        '2xl-custom': '28px',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+            background-color: #0a0c10;
+            color: #f1f5f9;
+        }
+        .glass-nav {
+            background: rgba(10, 12, 16, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card {
+            background: rgba(18, 22, 31, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="selection:bg-primary selection:text-black pb-20 md:pb-0">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-4 left-0 right-0 z-50 px-4 max-w-7xl mx-auto">
+        <nav class="glass-nav rounded-2xl-custom px-6 py-4 flex items-center justify-between shadow-2xl">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-black font-black text-xl shadow-lg shadow-primary/20">
+                    <i class="fa-solid fa-shapes"></i>
+                </div>
+                <span class="text-xl font-extrabold text-white">ආදරණීය <span class="text-gradient">ගණිතය</span></span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 font-semibold text-sm text-slate-300">
+                <a href="#home" class="text-primary hover:text-primary transition">Home</a>
+                <a href="#about" class="hover:text-primary transition">About</a>
+                <a href="#features" class="hover:text-primary transition">Services</a>
+                <a href="#videos" class="hover:text-primary transition">Recordings</a>
+                <a href="#contact" class="hover:text-primary transition">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#videos" class="hidden sm:inline-block px-5 py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-black font-bold text-sm shadow-lg shadow-primary/25 hover:opacity-90 transition">Recordings</a>
+                <button aria-label="App Download" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 text-primary flex items-center justify-center hover:bg-slate-700 transition"><i class="fa-solid fa-download"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-36 md:pt-48 pb-20 px-4 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 text-center md:text-left z-10">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-primary/30 text-primary text-xs font-bold uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+                    Next-Gen Mathematics LMS
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">
+                    ගණිතය ලෙහෙසියෙන් <br>
+                    <span class="text-gradient">තේරුම් ගනිමු</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-400 font-normal">
+                    සියලුම Recordings, Live Zoom Classes සහ Paper Discussions එකම modern platform එකකින් ලබාගන්න.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-4">
+                    <a href="#videos" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition text-center">Recordings බලන්න</a>
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-900/80 border border-slate-700 text-white font-bold hover:bg-slate-800 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-comments text-primary"></i> සම්බන්ධ වන්න
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center">
+                <div class="absolute w-72 h-72 md:w-96 md:h-96 bg-primary/20 rounded-full blur-3xl -z-10 animate-pulse"></div>
+                <div class="relative w-72 h-80 md:w-80 md:h-96 rounded-2xl-custom p-3 glass-card shadow-2xl">
+                    <img src="pic2.jpg" alt="K. Malinda Sir" class="w-full h-full object-cover rounded-xl-custom border border-slate-700">
+                    
+                    <div class="absolute -bottom-6 -left-6 glass-card p-4 rounded-2xl shadow-xl border border-slate-700/50 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-primary/20 text-primary flex items-center justify-center font-bold text-lg"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-semibold">Mathematics</p>
+                            <p class="text-sm font-extrabold text-white">K. Malinda Sri Athugalpura</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white">අපගේ විශේෂාංග</h2>
+            <p class="text-slate-400">ඔබගේ ඉගෙනුම් කටයුතු පහසු කරන නවීන ඩිජිටල් මෙවලම්</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass-card p-8 rounded-2xl-custom shadow-sm hover:border-primary/50 hover:-translate-y-1 transition duration-300 group">
+                <div class="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-primary group-hover:text-black transition"><i class="fa-solid fa-circle-play"></i></div>
+                <h3 class="text-xl font-bold text-white mb-2">Recordings</h3>
+                <p class="text-sm text-slate-400 mb-6">ඕනෑම වෙලාවක නැවත නැවත පාඩම් නැරඹීමේ පහසුව.</p>
+                <a href="#videos" class="flex items-center text-primary font-bold text-sm gap-2"><span>නරඹන්න</span> <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i></a>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl-custom shadow-sm hover:border-primary/50 hover:-translate-y-1 transition duration-300 group">
+                <div class="w-14 h-14 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-secondary group-hover:text-black transition"><i class="fa-solid fa-headset"></i></div>
+                <h3 class="text-xl font-bold text-white mb-2">24/7 Support</h3>
+                <p class="text-sm text-slate-400 mb-6">ගැටලු සඳහා සෘජු තාක්ෂණික සහ අධ්‍යයන සහය.</p>
+                <a href="#contact" class="flex items-center text-secondary font-bold text-sm gap-2"><span>විමසන්න</span> <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i></a>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl-custom shadow-sm hover:border-primary/50 hover:-translate-y-1 transition duration-300 group">
+                <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-amber-400 group-hover:text-black transition"><i class="fa-solid fa-file-pen"></i></div>
+                <h3 class="text-xl font-bold text-white mb-2">Paper Classes</h3>
+                <p class="text-sm text-slate-400 mb-6">ප්‍රශ්න පත්‍ර සාකච්ඡා කිරීම සහ ලකුණු විශ්ලේෂණය.</p>
+                <a href="#contact" class="flex items-center text-amber-400 font-bold text-sm gap-2"><span>සම්බන්ධ වන්න</span> <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i></a>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl-custom shadow-sm hover:border-primary/50 hover:-translate-y-1 transition duration-300 group">
+                <div class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-blue-400 group-hover:text-black transition"><i class="fa-solid fa-video"></i></div>
+                <h3 class="text-xl font-bold text-white mb-2">Live Zoom Classes</h3>
+                <p class="text-sm text-slate-400 mb-6">සජීවීව ප්‍රශ්න අසමින් පන්ති සඳහා එක්වීමේ හැකියාව.</p>
+                <a href="#contact" class="flex items-center text-blue-400 font-bold text-sm gap-2"><span>එක්වන්න</span> <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="glass-card p-8 md:p-14 rounded-2xl-custom shadow-xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="relative">
+                <div class="w-full h-80 md:h-[420px] rounded-2xl overflow-hidden border border-slate-700">
+                    <img src="aboutpropic.jpg" alt="K. Malinda Sri Athugalpura" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <div class="space-y-6">
+                <div>
+                    <span class="text-xs font-bold text-primary tracking-widest uppercase">About Tutor</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1">K. Malinda Sri Athugalpura</h2>
+                    <p class="text-primary text-sm font-semibold mt-1">Civil Engineering (Open University) | Mathematics Lecturer</p>
+                </div>
+                <p class="text-slate-400 text-sm md:text-base leading-relaxed">
+                    ගණිතයේ නව ක්‍රමවේද සොයමින් පොතටපතට පමණක් සීමා නොවූ අධ්‍යාපන රටාවක් තුළින් ගණිතයෙන් විශිෂ්ට ප්‍රතිඵල බිහි කරමින් සිටින, අ.පො.ස. සාමාන්‍ය පෙළ විභාගයෙන් ඉහළම සාමාර්ථ හිමිකර දීමට කැපවූ ගුරුතුමෙකි.
+                </p>
+                <div class="grid grid-cols-3 gap-4 pt-2">
+                    <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-center">
+                        <p class="text-2xl font-extrabold text-primary">7+</p>
+                        <p class="text-xs text-slate-400 font-medium">Years Exp</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-center">
+                        <p class="text-2xl font-extrabold text-secondary">100%</p>
+                        <p class="text-xs text-slate-400 font-medium">Pass Rate</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-center">
+                        <p class="text-2xl font-extrabold text-amber-400">A,B,C</p>
+                        <p class="text-xs text-slate-400 font-medium">Results</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recordings / Video Lessons Section -->
+    <section id="videos" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+            <div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white">Class Recordings</h2>
+                <p class="text-slate-400 mt-2">ඔබට අවශ්‍ය පාඩම තෝරාගෙන නැරඹීම ආරම්භ කරන්න.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Lesson Card 1 -->
+            <div class="glass-card p-5 rounded-2xl-custom shadow-sm group">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">Lesson 01</span>
+                    <i class="fa-solid fa-play text-primary"></i>
+                </div>
+                <h3 class="font-bold text-white text-xl mb-4">දිග මැනීම්</h3>
+                <a href="https://youtu.be/OOajTAVGPmw" target="_blank" class="w-full block py-3 text-center rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-bold hover:opacity-90 transition">
+                    Watch Recording
+                </a>
+            </div>
+
+            <!-- Lesson Card 2 -->
+            <div class="glass-card p-5 rounded-2xl-custom shadow-sm group">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">Lesson 02</span>
+                    <i class="fa-solid fa-play text-primary"></i>
+                </div>
+                <h3 class="font-bold text-white text-xl mb-4">භාග</h3>
+                <a href="https://youtu.be/4Tcq6-KfE0M" target="_blank" class="w-full block py-3 text-center rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-bold hover:opacity-90 transition">
+                    Watch Recording
+                </a>
+            </div>
+
+            <!-- Lesson Card 3 -->
+            <div class="glass-card p-5 rounded-2xl-custom shadow-sm group">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">Lesson 03</span>
+                    <i class="fa-solid fa-play text-primary"></i>
+                </div>
+                <h3 class="font-bold text-white text-xl mb-4">දත්ත හැසිරවීම</h3>
+                <a href="https://youtu.be/0gm_JAMc_iQ" target="_blank" class="w-full block py-3 text-center rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-bold hover:opacity-90 transition">
+                    Watch Recording
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile App Download Banner -->
+    <section class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="rounded-2xl-custom bg-gradient-to-r from-slate-900 via-slate-900 to-slate-800 border border-slate-700 p-8 md:p-14 grid grid-cols-1 md:grid-cols-2 gap-10 items-center shadow-2xl relative overflow-hidden">
+            <div class="space-y-6 z-10">
+                <span class="px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-bold uppercase tracking-wider">Mobile App Available</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight">LMS Mobile App එක Install කරගන්න</h2>
+                <p class="text-slate-300">ඔබගේ Mobile Phone එකට පහසුවෙන්ම App එක Install කරගෙන ඕනෑම තැනක සිට ඉගෙන ගන්න.</p>
+                <div>
+                    <button class="px-8 py-4 rounded-2xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold shadow-lg shadow-primary/20 hover:scale-105 transition"><i class="fa-solid fa-download me-2"></i> Install Now</button>
+                </div>
+            </div>
+            <div class="flex justify-center z-10">
+                <div class="w-20 h-20 md:w-32 md:h-32 rounded-3xl bg-primary/10 border border-primary/30 text-primary flex items-center justify-center text-4xl md:text-6xl shadow-2xl">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social / Contact Section -->
+    <section id="contact" class="py-20 px-4 max-w-7xl mx-auto text-center">
+        <div class="max-w-2xl mx-auto mb-12">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white">අප හා සම්බන්ධ වන්න</h2>
+            <p class="text-slate-400 mt-2">පහත Social Media මඟින් සෘජුවම ගුරුතුමා හා සම්බන්ධ විය හැක.</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+            <a href="https://wa.me/94776653500" target="_blank" class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-green-500/50 transition">
+                <i class="fa-brands fa-whatsapp text-3xl text-green-400"></i>
+                <span class="text-sm font-bold text-white">WhatsApp</span>
+            </a>
+            <a href="https://www.facebook.com/kalpa.malinda" target="_blank" class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-blue-500/50 transition">
+                <i class="fa-brands fa-facebook text-3xl text-blue-400"></i>
+                <span class="text-sm font-bold text-white">Facebook</span>
+            </a>
+            <a href="https://youtube.com/@k.malinda_sir" target="_blank" class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-red-500/50 transition">
+                <i class="fa-brands fa-youtube text-3xl text-red-500"></i>
+                <span class="text-sm font-bold text-white">YouTube</span>
+            </a>
+            <a href="https://www.tiktok.com/@maths_with_malinda.sir" target="_blank" class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-pink-500/50 transition">
+                <i class="fa-brands fa-tiktok text-3xl text-pink-400"></i>
+                <span class="text-sm font-bold text-white">TikTok</span>
+            </a>
+            <a href="https://www.instagram.com/k_malinda13" target="_blank" class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-purple-500/50 transition">
+                <i class="fa-brands fa-instagram text-3xl text-purple-400"></i>
+                <span class="text-sm font-bold text-white">Instagram</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 text-slate-400 py-10 px-4 text-center text-sm">
+        <p>© 2026 ආදරණීය ගණිතය පන්තිය. All rights reserved.</p>
+    </footer>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <div class="md:hidden fixed bottom-4 left-4 right-4 z-50">
+        <div class="glass-nav rounded-2xl-custom px-4 py-3 shadow-2xl flex items-center justify-between border border-slate-800">
+            <a href="#home" class="flex flex-col items-center text-primary text-xs font-bold gap-0.5">
+                <i class="fa-solid fa-house text-base"></i>
+                <span>Home</span>
+            </a>
+            <a href="#about" class="flex flex-col items-center text-slate-400 text-xs font-medium gap-0.5">
+                <i class="fa-solid fa-user text-base"></i>
+                <span>About</span>
+            </a>
+            <a href="#features" class="flex flex-col items-center text-slate-400 text-xs font-medium gap-0.5">
+                <i class="fa-solid fa-layer-group text-base"></i>
+                <span>Service</span>
+            </a>
+            <a href="#videos" class="flex flex-col items-center text-slate-400 text-xs font-medium gap-0.5">
+                <i class="fa-solid fa-circle-play text-base"></i>
+                <span>Recordings</span>
+            </a>
+            <a href="#contact" class="flex flex-col items-center text-slate-400 text-xs font-medium gap-0.5">
+                <i class="fa-solid fa-envelope text-base"></i>
+                <span>Contact</span>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

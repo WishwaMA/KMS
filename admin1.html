@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel | ආද❤️ණීය ගණිතය පන්තිය</title>
+    <link rel="icon" type="image/x-icon" href="pic2.jpg" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00f2fe',
+                        secondary: '#4facfe',
+                        darkBg: '#0a0c10'
+                    },
+                    borderRadius: {
+                        'xl-custom': '20px',
+                        '2xl-custom': '28px'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+            background-color: #0a0c10;
+            color: #f1f5f9;
+        }
+        .glass-card {
+            background: rgba(18, 22, 31, 0.78);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #000000;
+            font-weight: 800;
+        }
+        .portal-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.5rem 0.85rem;
+            border-radius: 0.75rem;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(51, 65, 85, 0.85);
+            color: #cbd5e1;
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+        .portal-tab:hover {
+            border-color: rgba(0, 242, 254, 0.55);
+            color: #00f2fe;
+            background: rgba(30, 41, 59, 0.95);
+        }
+        .inp {
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            border-radius: 0.75rem;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(51, 65, 85, 0.9);
+            color: #f8fafc;
+            font-size: 0.875rem;
+        }
+        .inp:focus {
+            outline: none;
+            border-color: #00f2fe;
+        }
+        .lbl {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 0.35rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- ADMIN LOGIN GATE -->
+    <div id="adminAuthGate" class="fixed inset-0 z-50 bg-[#0a0c10] flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-md rounded-2xl-custom p-7 sm:p-8 shadow-2xl">
+            <div class="text-center mb-6">
+                <img src="pic2.jpg" alt="Logo" class="w-16 h-16 rounded-2xl object-cover mx-auto mb-3 border border-primary/40" />
+                <h1 class="text-2xl font-extrabold text-white">Admin <span class="text-gradient">Control Panel</span></h1>
+                <p class="text-xs text-slate-400 mt-1">ආද❤️ණීය ගණිතය පන්තිය - Content Manager</p>
+            </div>
+            <form id="adminAuthForm" class="space-y-4">
+                <div>
+                    <label for="adminPassInput" class="lbl">Admin Passcode</label>
+                    <input type="password" id="adminPassInput" required placeholder="Passcode ඇතුළත් කරන්න" class="inp" />
+                </div>
+                <p id="adminAuthError" class="hidden text-xs font-bold text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2"></p>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-sm hover:opacity-95 transition">
+                    <i class="fa-solid fa-unlock-keyhole me-1.5"></i> Open Admin Panel
+                </button>
+            </form>
+            <div class="mt-5 text-center">
+                <a href="index.html" class="text-xs text-slate-400 hover:text-primary transition">← Back to Home Page</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN ADMIN WORKSPACE -->
+    <div id="adminDashboard" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pt-5">
+        <!-- Top Bar -->
+        <header class="glass-card rounded-2xl-custom px-4 sm:px-6 py-4 mb-3 flex flex-wrap items-center justify-between gap-3 sticky top-3 z-40">
+            <div class="flex items-center gap-3">
+                <img src="pic2.jpg" alt="Logo" class="w-10 h-10 rounded-xl object-cover border border-primary/40" />
+                <div>
+                    <h1 class="text-base sm:text-xl font-extrabold text-white">Admin <span class="text-gradient">CMS</span></h1>
+                    <p id="syncStatusText" class="text-[11px] text-emerald-400 font-semibold">Firebase Ready (siteContent node)</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <a href="index.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 hover:border-primary/50 hover:text-primary transition">
+                    <i class="fa-solid fa-up-right-from-square me-1"></i> View Site
+                </a>
+                <button type="button" id="resetDefaultBtn" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-amber-300 hover:border-amber-400/50 transition">
+                    <i class="fa-solid fa-rotate-left me-1"></i> Reset
+                </button>
+                <button type="button" id="saveAllBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-xs sm:text-sm shadow-lg shadow-primary/20 hover:opacity-95 transition">
+                    <i class="fa-solid fa-cloud-arrow-up me-1.5"></i> Save to Database
+                </button>
+            </div>
+        </header>
+
+        <!-- Top Quick Navigation Tabs to Other Admin / Management Pages -->
+        <nav aria-label="Admin Pages Navigation" class="glass-card rounded-2xl px-3 sm:px-4 py-2.5 mb-6 flex items-center gap-2 overflow-x-auto">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-primary px-1 shrink-0">
+                <i class="fa-solid fa-compass me-1"></i> Portals:
+            </span>
+            <a href="admin-panel.html" class="portal-tab">
+                <i class="fa-solid fa-satellite-dish text-primary"></i>
+                <span>Live User Tracking Dashboard</span>
+            </a>
+            <a href="dash_admin.html" class="portal-tab">
+                <i class="fa-solid fa-gauge-high text-secondary"></i>
+                <span>Main Admin</span>
+            </a>
+            <a href="my-admin.html" class="portal-tab">
+                <i class="fa-solid fa-link text-emerald-400"></i>
+                <span>link manegment</span>
+            </a>
+            <a href="complete_admin_portal.html" class="portal-tab">
+                <i class="fa-solid fa-chart-line text-amber-400"></i>
+                <span>anlitics</span>
+            </a>
+            <a href="Admin.html" class="portal-tab">
+                <i class="fa-solid fa-clock-rotate-left text-slate-400"></i>
+                <span>Link Management System old</span>
+            </a>
+        </nav>
+
+        <div id="adminToast" class="hidden mb-5 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border"></div>
+
+        <!-- Section Tabs -->
+        <div class="flex flex-wrap gap-2 mb-6">
+            <button type="button" data-tab="services" class="tab-btn active px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
+                1. Services & Facilities
+            </button>
+            <button type="button" data-tab="about" class="tab-btn px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
+                2. About Tutor
+            </button>
+            <button type="button" data-tab="recordings" class="tab-btn px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
+                3. පාඩම් Recordings
+            </button>
+            <button type="button" data-tab="featured" class="tab-btn px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
+                4. Featured Videos
+            </button>
+            <button type="button" data-tab="portfolio" class="tab-btn px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
+                5. Portfolio
+            </button>
+            <button type="button" data-tab="institutes" class="tab-btn px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
+                6. Institutes
+            </button>
+            <button type="button" data-tab="contact" class="tab-btn px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
+                7. Contact
+            </button>
+        </div>
+
+        <!-- TAB 1: SERVICES & FACILITIES -->
+        <div id="panel-services" class="tab-panel space-y-6">
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <h2 class="text-lg font-extrabold text-primary">Section Texts</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div><label class="lbl">Badge</label><input id="srv_badge" class="inp" /></div>
+                    <div><label class="lbl">Heading</label><input id="srv_heading" class="inp" /></div>
+                    <div><label class="lbl">Subheading</label><input id="srv_subheading" class="inp" /></div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold text-primary">Feature Cards (Add / Edit / Delete)</h2>
+                    <button type="button" id="addFeatureBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
+                        + Add Feature Card
+                    </button>
+                </div>
+                <div id="featuresEditorList" class="space-y-4"></div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold text-primary">Seminars</h2>
+                    <button type="button" id="addSeminarBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
+                        + Add Seminar
+                    </button>
+                </div>
+                <div id="seminarsEditorList" class="space-y-4"></div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-primary">තිනෙත අධ්‍යාපන සත්කාරය (Schools & Image Links)</h2>
+                        <p class="text-xs text-slate-400">පාසල් සහ එක් එක් පාසලේ photo image URLs add/edit/delete කරන්න.</p>
+                    </div>
+                    <button type="button" id="addSchoolBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
+                        + Add School
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="lbl">Thinetha Badge</label><input id="thi_badge" class="inp" /></div>
+                    <div><label class="lbl">Thinetha Title</label><input id="thi_title" class="inp" /></div>
+                </div>
+                <div id="schoolsEditorList" class="space-y-5"></div>
+            </div>
+        </div>
+
+        <!-- TAB 2: ABOUT TUTOR (Texts + Addable Paragraphs/Highlights/Stats; aboutpropic.jpg fixed) -->
+        <div id="panel-about" class="tab-panel hidden space-y-6">
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg font-extrabold text-primary">About Tutor Texts</h2>
+                    <span class="text-[11px] px-3 py-1 rounded-full bg-slate-800 text-slate-300">
+                        Main Tutor Photo (aboutpropic.jpg) Fixed
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="lbl">Badge</label><input id="abt_badge" class="inp" /></div>
+                    <div><label class="lbl">Section Heading</label><input id="abt_heading" class="inp" /></div>
+                    <div><label class="lbl">Tutor Name (Card)</label><input id="abt_nameCard" class="inp" /></div>
+                    <div><label class="lbl">Qualification / Subtitle</label><input id="abt_qualification" class="inp" /></div>
+                    <div><label class="lbl">Motto Top Line</label><input id="abt_mottoTop" class="inp" /></div>
+                    <div><label class="lbl">Motto Bottom Line</label><input id="abt_mottoBottom" class="inp" /></div>
+                    <div class="md:col-span-2"><label class="lbl">Small Badge Image Link (pic1.jpg / URL)</label><input id="abt_badgeImage" class="inp" /></div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <h2 class="text-lg font-extrabold text-primary">Stats (3 Boxes)</h2>
+                <div id="aboutStatsList" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold text-primary">Bio Paragraphs (අකුරක් ගානේ Edit / Add)</h2>
+                    <button type="button" id="addParaBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
+                        + Add Paragraph
+                    </button>
+                </div>
+                <div id="aboutParagraphsList" class="space-y-3"></div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold text-primary">Highlights / Achievements Tags</h2>
+                    <button type="button" id="addHighlightBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
+                        + Add Highlight
+                    </button>
+                </div>
+                <div id="aboutHighlightsList" class="space-y-2"></div>
+            </div>
+        </div>
+
+        <!-- TAB 3: පාඩම් RECORDINGS -->
+        <div id="panel-recordings" class="tab-panel hidden space-y-6">
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <h2 class="text-lg font-extrabold text-primary">Recordings Section Texts</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div><label class="lbl">Badge</label><input id="rec_badge" class="inp" /></div>
+                    <div><label class="lbl">Heading</label><input id="rec_heading" class="inp" /></div>
+                    <div><label class="lbl">Subheading</label><input id="rec_subheading" class="inp" /></div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold text-primary">Lessons (Add / Edit / Delete)</h2>
+                    <button type="button" id="addRecordingBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
+                        + Add Lesson
+                    </button>
+                </div>
+                <div id="recordingsEditorList" class="space-y-4"></div>
+            </div>
+        </div>
+
+        <!-- TAB 4: FEATURED VIDEOS -->
+        <div id="panel-featured" class="tab-panel hidden space-y-6">
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <h2 class="text-lg font-extrabold text-primary">Featured Videos Texts</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="lbl">Heading</label><input id="fv_heading" class="inp" /></div>
+                    <div><label class="lbl">Subheading</label><input id="fv_subheading" class="inp" /></div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold text-primary">YouTube Videos (Add / Edit / Delete)</h2>
+                    <button type="button" id="addFeaturedBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
+                        + Add Featured Video
+                    </button>
+                </div>
+                <div id="featuredEditorList" class="space-y-4"></div>
+            </div>
+        </div>
+
+        <!-- TAB 5: PORTFOLIO -->
+        <div id="panel-portfolio" class="tab-panel hidden space-y-6">
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <h2 class="text-lg font-extrabold text-primary">Portfolio Section Texts</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div><label class="lbl">Badge</label><input id="prt_badge" class="inp" /></div>
+                    <div><label class="lbl">Heading</label><input id="prt_heading" class="inp" /></div>
+                    <div><label class="lbl">Tagline</label><input id="prt_tagline" class="inp" /></div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold text-primary">Portfolio Photos (Image Link + Title)</h2>
+                    <button type="button" id="addPortfolioBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
+                        + Add Portfolio Image
+                    </button>
+                </div>
+                <div id="portfolioEditorList" class="space-y-4"></div>
+            </div>
+        </div>
+
+        <!-- TAB 6: INSTITUTES -->
+        <div id="panel-institutes" class="tab-panel hidden space-y-6">
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <h2 class="text-lg font-extrabold text-primary">Institutes Section Texts</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="lbl">Heading</label><input id="ins_heading" class="inp" /></div>
+                    <div><label class="lbl">Subheading</label><input id="ins_subheading" class="inp" /></div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold text-primary">Institutes (Image Link + Name + Link)</h2>
+                    <button type="button" id="addInstituteBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
+                        + Add Institute
+                    </button>
+                </div>
+                <div id="institutesEditorList" class="space-y-4"></div>
+            </div>
+        </div>
+
+        <!-- TAB 7: CONTACT -->
+        <div id="panel-contact" class="tab-panel hidden space-y-6">
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <h2 class="text-lg font-extrabold text-primary">Contact Section Texts & Links</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="lbl">Badge</label><input id="cnt_badge" class="inp" /></div>
+                    <div><label class="lbl">Heading</label><input id="cnt_heading" class="inp" /></div>
+                    <div class="md:col-span-2"><label class="lbl">Subheading</label><input id="cnt_subheading" class="inp" /></div>
+                    <div><label class="lbl">Register Form URL</label><input id="cnt_registerUrl" class="inp" /></div>
+                    <div><label class="lbl">Footer Year</label><input id="cnt_year" type="number" class="inp" /></div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold text-primary">Social / Contact Channels (Add / Edit / Delete)</h2>
+                    <button type="button" id="addSocialBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
+                        + Add Contact Channel
+                    </button>
+                </div>
+                <div id="socialsEditorList" class="space-y-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_PASSCODE = "malinda@admin2026";
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBkC75ZGm1iXXYdKR8lDNIP_l27RR5b8fM",
+            authDomain: "mathswithmalindasirweb.firebaseapp.com",
+            databaseURL: "https://mathswithmalindasirweb-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "mathswithmalindasirweb",
+            storageBucket: "mathswithmalindasirweb.firebasestorage.app",
+            messagingSenderId: "806771086827",
+            appId: "1:806771086827:web:55978c72cac010a3d935ae"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        const db = firebase.database();
+
+        const DEFAULT_SITE_CONTENT = {
+            year: 2026,
+            registerUrl: "https://forms.gle/DhSjAM4CR2kmM5ur9",
+            services: {
+                badge: "Services & Facilities",
+                heading: "අපගේ විශේෂාංග හා සේවාවන්",
+                subheading: "ඔබගේ ඉගෙනුම් කටයුතු පහසු සහ සාර්ථක කරන පහසුකම් හා සම්මන්ත්‍රණ",
+                features: [
+                    { title: "Recordings", description: "මගහැරුණු හෝ නැවත නැරඹීමට අවශ්‍ය පාඩම් ඕනෑම වෙලාවක පහසුවෙන් නරඹන්න.", linkText: "නරඹන්න", linkUrl: "#videos", icon: "fa-solid fa-circle-play", image: "", accent: "primary" },
+                    { title: "24/7 Support", description: "ගණිත ගැටලු සහ තාක්ෂණික සහය ඕනෑම වෙලාවක සෘජුවම ලබාගන්න.", linkText: "විමසන්න", linkUrl: "#contact", icon: "fa-solid fa-headset", image: "", accent: "secondary" },
+                    { title: "Paper Classes", description: "ප්‍රශ්න පත්‍ර සාකච්ඡා සහ විභාග සඳහා විශේෂ පුහුණුව හා විශ්ලේෂණය.", linkText: "සම්බන්ධ වන්න", linkUrl: "#contact", icon: "fa-solid fa-file-pen", image: "", accent: "amber" },
+                    { title: "Live Zoom Classes", description: "සජීවීව පන්ති සමඟ සම්බන්ධ වී ප්‍රශ්න යොමු කරමින් ඉගෙන ගන්න.", linkText: "Portal Login", linkUrl: "#login", icon: "fa-solid fa-video", image: "", accent: "blue" }
+                ],
+                seminars: [
+                    { tag: "Seminars", title: "ශිෂ්‍යත්ව උපකාරක සම්මන්ත්‍රණ", description: "තිනෙත අධ්‍යාපන සත්කාරය යටතේ පැවැත්වූ පාසල් සම්මන්ත්‍රණ ඡායාරූප එකතුව.", hasThinethaGallery: true },
+                    { tag: "O/L Excellence", title: "අ.පො.ස (සා.පෙළ) ගණිතය උපකාරක සම්මන්ත්‍රණ", description: "සා.පෙළ ගණිතය සඳහා විශේෂ පුනරීක්ෂණ හා ප්‍රශ්න පත්‍ර සම්මන්ත්‍රණ.", hasThinethaGallery: false }
+                ],
+                thinethaBadge: "Scholarship Seminars",
+                thinethaTitle: "තිනෙත අධ්‍යාපන සත්කාරය",
+                thinethaSchools: [
+                    {
+                        schoolName: "සදුන්අරණ ප්‍රාථම්ක විද්‍යාලය",
+                        images: ["s1.jpg", "s2.jpg", "s3.jpg", "s4.jpg", "s5.jpg", "s6.jpg"]
+                    },
+                    {
+                        schoolName: "කු/මහින්ද විද්‍යාලය",
+                        images: ["22mc1.jpg", "22mc2.jpg", "22mc3.jpg", "22mc4.jpg", "22mc5.jpg", "22mc6.jpg"]
+                    }
+                ]
+            },
+            about: {
+                badge: "About Tutor",
+                heading: "ගුරුතුමා පිළිබඳ විස්තර",
+                nameCard: "K. Malinda Sri Athugalpura",
+                qualification: "B.Sc. Eng (Civil - Open University) • Mathematics Tutor",
+                badgeImage: "pic1.jpg",
+                mottoTop: "I AM NOT DESIGNED TO COME 2nd OR 3rd",
+                mottoBottom: "I AM DESIGNED TO WIN",
+                stats: [
+                    { value: "7+", label: "Years (A,B,C)" },
+                    { value: "A,B,C", label: "O/L Passes" },
+                    { value: "24/7", label: "Guidance" }
+                ],
+                paragraphs: [
+                    "ඇතුගල් පුරවරයේ ආදී වීර සිහලුන්ට නැදෑකම් කියන මහින්ද විදයාලයේ සා.යෙළ දක්වා අකුරු කර උ.පෙළ ගණිත අංශය හැදැරීම සඳහා ශ්‍රීමත් ජෝන් කොතලාවල මහ විදයාලයට ඇතුල් විය. පාසල් අවධියේ දී කාර්යශූර බව සහ කථිකත්වය තුලින්ද අන්‍යකුත් ක්‍රීඩා කුසලතා වලින්ද සමස්ත ලංකා ජයග්‍රහණ පාසල් මතාවට හිමි කර දී ඇත.",
+                    "ඔහු ශ්‍රී ලංකා යෞවන පාර්ලිමේන්තුවේ ආණ්ඩු පක්ෂයේ ප්‍රධාන සංවිධායක ධුරය මෙන්ම ලෝක තරුණ සමුළුව හා පොදුරාජ්‍ය මණ්ඩලීය තරුණ සමුළුවද නියෝජනය කරමින් යොවුන් වියේදී ලැබිය හැකි ඉතා අනගි අවස්ථාවන් ඔහු හිමි කර ගෙන ඇත. එමෙන්ම 2017 වසරේ මැලේසියාවේ පැවති “අන්තර් ජාතික සංඛ්‍යාත්මක විද්‍යා තාක්ෂණික සමුළුවටද” සහභාගි වූ අතර ප්‍රදේශයේ ජනප්‍රිය පාසල් දෙකක අතිරේක ගණිත ගුරුවරයකු ලෙසද කටයුතු කර ඇත.",
+                    "ගණිත අංශයේ උසස් පෙළ සමත් වී ශ්‍රී ලංකා විවෘත විශ්ව විද්‍යාලයේ සිවිල් ඉංජිනේරු උපාධිය නිමවා මෑත කාලයේ ගණිතයේ නව ක්‍රමවේද සොයමින් පොතටපතට පමණක් සීමා නොවූ අධ්‍යාපන රටාවක් තුලින් ගණිතයෙන් විශිෂ්ඨ ප්‍රතිඵල බිහි කරමින් සිටී. මොහු 2017, 2018, 2019, 2020, 2021, 2022, 2023 අ.පො.ස සා/පෙළ විභාගයේ A, B, C සාමාර්ථ පමණක් දරුවන්ට හිමිකර දුන් කුරුණෑගල නගරයේ එකම ඇදුරුතුමා ඔහු විය."
+                ],
+                highlights: [
+                    "කුරුණෑගල A,B,C ප්‍රතිඵල ඉතිහාසය",
+                    "B.Sc. Civil Engineering (OUSL)",
+                    "තිනෙත අධ්‍යාපන සත්කාරය"
+                ]
+            },
+            recordings: {
+                badge: "Class Recordings",
+                heading: "පාඩම් Recordings",
+                subheading: "ඔබට අවශ්‍ය පාඩම තෝරාගෙන නැරඹීම ආරම්භ කරන්න.",
+                items: [
+                    { id: "D1", code: "Lesson 01", title: "දිග මැනීම්", tag: "Grade 06", image: "", url: "https://youtu.be/OOajTAVGPmw" },
+                    { id: "D2", code: "Lesson 02", title: "භාග", tag: "Grade 06", image: "", url: "https://youtu.be/4Tcq6-KfE0M" },
+                    { id: "D3", code: "Lesson 03", title: "දත්ත හැසිරවීම", tag: "Grade 06", image: "", url: "https://youtu.be/0gm_JAMc_iQ" },
+                    { id: "D4", code: "Lesson 04", title: "කාලය", tag: "Grade 06", image: "", url: "https://youtu.be/Fk4DvqR9B6U" },
+                    { id: "D5", code: "Lesson 05", title: "සංඛ්‍යා රටා", tag: "Grade 06", image: "", url: "https://youtu.be/NleY8SxUOhs" },
+                    { id: "D6", code: "Lesson 06", title: "ඝන වස්තු හා හැඩතල", tag: "Grade 06", image: "", url: "https://youtu.be/zfw4OCg7OmM" }
+                ]
+            },
+            featuredVideos: {
+                heading: "Featured Videos",
+                subheading: "You can get more thing from this",
+                items: [
+                    { title: "Featured Video 01", url: "https://www.youtube.com/embed/cusD1hJqK-o?si=4LCDk9WA0HlxdkW4" },
+                    { title: "Featured Video 02", url: "https://www.youtube.com/embed/YkqibyIWfis?si=dHJQtQZfEaz9D9ky" },
+                    { title: "Featured Video 03", url: "https://www.youtube.com/embed/d7wWL38jP4g" }
+                ]
+            },
+            portfolio: {
+                badge: "Gallery & Institutes",
+                heading: "Portfolio",
+                tagline: "I AM NOT DESIGNED TO COME 2nd OR 3rd I AM DESIGNED TO WIN",
+                items: [
+                    { title: "Gallery 1", image: "gallery1.jpg" },
+                    { title: "Gallery 2", image: "gallery2.jpg" },
+                    { title: "About Pic", image: "aboutpropic.jpg" },
+                    { title: "Gallery 4", image: "gallery4.jpg" },
+                    { title: "Gallery 3", image: "gallery3 (1).png" },
+                    { title: "Gallery 5", image: "gallery5 .jpg" }
+                ]
+            },
+            institutes: {
+                heading: "Institutes",
+                subheading: "Welcome to one of the leading Mathematics tuition institutes, where excellence meets experience.",
+                items: [
+                    { name: "Institute 1", image: "in1.jpg", url: "#contact" },
+                    { name: "Institute 2", image: "in2.jpg", url: "#contact" },
+                    { name: "Institute 3", image: "in4.jpg", url: "#contact" }
+                ]
+            },
+            contact: {
+                badge: "Contact",
+                heading: "අප හා සම්බන්ධ වන්න",
+                subheading: "Let's work together! පහත Social Media මඟින් සෘජුවම ගුරුතුමා හා සම්බන්ධ විය හැක.",
+                socials: [
+                    { name: "WhatsApp", url: "https://wa.link/6s1jej", icon: "fa-brands fa-whatsapp", image: "" },
+                    { name: "Facebook", url: "https://www.facebook.com/kalpa.malinda?mibextid=ZbWKwL", icon: "fa-brands fa-facebook", image: "" },
+                    { name: "YouTube", url: "https://youtube.com/@k.malinda_sir?si=yfG-OJ4iQkATD3ym", icon: "fa-brands fa-youtube", image: "" },
+                    { name: "TikTok", url: "https://www.tiktok.com/@maths_with_malinda.sir?_t=ZS-8vMJFZhkEJW&_r=1", icon: "fa-brands fa-tiktok", image: "" },
+                    { name: "Instagram", url: "https://www.instagram.com/k_malinda13?igsh=MTA2dTBuNml3MDltNQ==", icon: "fa-brands fa-instagram", image: "" }
+                ]
+            }
+        };
+
+        let cmsData = structuredClone(DEFAULT_SITE_CONTENT);
+
+        function toArray(val) {
+            if (!val) return [];
+            if (Array.isArray(val)) return val.filter(Boolean);
+            return Object.values(val).filter(Boolean);
+        }
+
+        function normalizeContent(raw) {
+            const base = structuredClone(DEFAULT_SITE_CONTENT);
+            if (!raw || typeof raw !== "object") return base;
+
+            return {
+                ...base,
+                ...raw,
+                services: {
+                    ...base.services,
+                    ...(raw.services || {}),
+                    features: raw.services && raw.services.features ? toArray(raw.services.features) : base.services.features,
+                    seminars: raw.services && raw.services.seminars ? toArray(raw.services.seminars) : base.services.seminars,
+                    thinethaSchools: raw.services && raw.services.thinethaSchools
+                        ? toArray(raw.services.thinethaSchools).map((sc) => ({ ...sc, images: toArray(sc.images) }))
+                        : base.services.thinethaSchools
+                },
+                about: {
+                    ...base.about,
+                    ...(raw.about || {}),
+                    stats: raw.about && raw.about.stats ? toArray(raw.about.stats) : base.about.stats,
+                    paragraphs: raw.about && raw.about.paragraphs ? toArray(raw.about.paragraphs) : base.about.paragraphs,
+                    highlights: raw.about && raw.about.highlights ? toArray(raw.about.highlights) : base.about.highlights
+                },
+                recordings: {
+                    ...base.recordings,
+                    ...(raw.recordings || {}),
+                    items: raw.recordings && raw.recordings.items ? toArray(raw.recordings.items) : base.recordings.items
+                },
+                featuredVideos: {
+                    ...base.featuredVideos,
+                    ...(raw.featuredVideos || {}),
+                    items: raw.featuredVideos && raw.featuredVideos.items ? toArray(raw.featuredVideos.items) : base.featuredVideos.items
+                },
+                portfolio: {
+                    ...base.portfolio,
+                    ...(raw.portfolio || {}),
+                    items: raw.portfolio && raw.portfolio.items ? toArray(raw.portfolio.items) : base.portfolio.items
+                },
+                institutes: {
+                    ...base.institutes,
+                    ...(raw.institutes || {}),
+                    items: raw.institutes && raw.institutes.items ? toArray(raw.institutes.items) : base.institutes.items
+                },
+                contact: {
+                    ...base.contact,
+                    ...(raw.contact || {}),
+                    socials: raw.contact && raw.contact.socials ? toArray(raw.contact.socials) : base.contact.socials
+                }
+            };
+        }
+
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById("adminToast");
+            toast.textContent = msg;
+            toast.className = isError
+                ? "mb-5 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border bg-red-500/15 border-red-500/40 text-red-300"
+                : "mb-5 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border bg-emerald-500/15 border-emerald-500/40 text-emerald-300";
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.add("hidden"), 3500);
+        }
+
+        // Auth Gate
+        document.getElementById("adminAuthForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const entered = document.getElementById("adminPassInput").value.trim();
+            const errEl = document.getElementById("adminAuthError");
+            if (entered === ADMIN_PASSCODE) {
+                errEl.classList.add("hidden");
+                document.getElementById("adminAuthGate").classList.add("hidden");
+                document.getElementById("adminDashboard").classList.remove("hidden");
+                loadFromFirebase();
+            } else {
+                errEl.textContent = "❌ වැරදි Admin Passcode එකක්!";
+                errEl.classList.remove("hidden");
+            }
+        });
+
+        // Tabs
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                const target = btn.dataset.tab;
+                document.querySelectorAll(".tab-panel").forEach((p) => {
+                    p.classList.toggle("hidden", p.id !== "panel-" + target);
+                });
+            });
+        });
+
+        // Populate Editor Inputs
+        function populateAllEditors() {
+            // Services
+            document.getElementById("srv_badge").value = cmsData.services.badge || "";
+            document.getElementById("srv_heading").value = cmsData.services.heading || "";
+            document.getElementById("srv_subheading").value = cmsData.services.subheading || "";
+            document.getElementById("thi_badge").value = cmsData.services.thinethaBadge || "";
+            document.getElementById("thi_title").value = cmsData.services.thinethaTitle || "";
+            renderFeaturesEditor();
+            renderSeminarsEditor();
+            renderSchoolsEditor();
+
+            // About
+            document.getElementById("abt_badge").value = cmsData.about.badge || "";
+            document.getElementById("abt_heading").value = cmsData.about.heading || "";
+            document.getElementById("abt_nameCard").value = cmsData.about.nameCard || "";
+            document.getElementById("abt_qualification").value = cmsData.about.qualification || "";
+            document.getElementById("abt_mottoTop").value = cmsData.about.mottoTop || "";
+            document.getElementById("abt_mottoBottom").value = cmsData.about.mottoBottom || "";
+            document.getElementById("abt_badgeImage").value = cmsData.about.badgeImage || "";
+            renderAboutStatsEditor();
+            renderAboutParagraphsEditor();
+            renderAboutHighlightsEditor();
+
+            // Recordings
+            document.getElementById("rec_badge").value = cmsData.recordings.badge || "";
+            document.getElementById("rec_heading").value = cmsData.recordings.heading || "";
+            document.getElementById("rec_subheading").value = cmsData.recordings.subheading || "";
+            renderRecordingsEditor();
+
+            // Featured Videos
+            document.getElementById("fv_heading").value = cmsData.featuredVideos.heading || "";
+            document.getElementById("fv_subheading").value = cmsData.featuredVideos.subheading || "";
+            renderFeaturedEditor();
+
+            // Portfolio
+            document.getElementById("prt_badge").value = cmsData.portfolio.badge || "";
+            document.getElementById("prt_heading").value = cmsData.portfolio.heading || "";
+            document.getElementById("prt_tagline").value = cmsData.portfolio.tagline || "";
+            renderPortfolioEditor();
+
+            // Institutes
+            document.getElementById("ins_heading").value = cmsData.institutes.heading || "";
+            document.getElementById("ins_subheading").value = cmsData.institutes.subheading || "";
+            renderInstitutesEditor();
+
+            // Contact
+            document.getElementById("cnt_badge").value = cmsData.contact.badge || "";
+            document.getElementById("cnt_heading").value = cmsData.contact.heading || "";
+            document.getElementById("cnt_subheading").value = cmsData.contact.subheading || "";
+            document.getElementById("cnt_registerUrl").value = cmsData.registerUrl || "";
+            document.getElementById("cnt_year").value = cmsData.year || 2026;
+            renderSocialsEditor();
+        }
+
+        function renderFeaturesEditor() {
+            const list = document.getElementById("featuresEditorList");
+            list.innerHTML = cmsData.services.features
+                .map(
+                    (f, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-primary">Feature #${idx + 1}</span>
+                        <button type="button" onclick="removeFeature(${idx})" class="text-xs text-red-400 hover:underline font-bold">Delete</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div><label class="lbl">Title</label><input class="inp" value="${f.title || ""}" onchange="cmsData.services.features[${idx}].title=this.value" /></div>
+                        <div><label class="lbl">Link Text</label><input class="inp" value="${f.linkText || ""}" onchange="cmsData.services.features[${idx}].linkText=this.value" /></div>
+                        <div><label class="lbl">Link URL (#videos, #contact, #login, https://...)</label><input class="inp" value="${f.linkUrl || ""}" onchange="cmsData.services.features[${idx}].linkUrl=this.value" /></div>
+                        <div><label class="lbl">FA Icon Class</label><input class="inp" value="${f.icon || "fa-solid fa-star"}" onchange="cmsData.services.features[${idx}].icon=this.value" /></div>
+                        <div><label class="lbl">Custom Icon Image URL (Optional)</label><input class="inp" value="${f.image || ""}" onchange="cmsData.services.features[${idx}].image=this.value" /></div>
+                        <div>
+                            <label class="lbl">Color Accent</label>
+                            <select class="inp" onchange="cmsData.services.features[${idx}].accent=this.value">
+                                <option value="primary" ${f.accent === "primary" ? "selected" : ""}>Primary (Cyan)</option>
+                                <option value="secondary" ${f.accent === "secondary" ? "selected" : ""}>Secondary (Blue)</option>
+                                <option value="amber" ${f.accent === "amber" ? "selected" : ""}>Amber</option>
+                                <option value="blue" ${f.accent === "blue" ? "selected" : ""}>Sky Blue</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-3"><label class="lbl">Description</label><textarea rows="2" class="inp" onchange="cmsData.services.features[${idx}].description=this.value">${f.description || ""}</textarea></div>
+                    </div>
+                </div>`
+                )
+                .join("");
+        }
+
+        window.removeFeature = (idx) => {
+            cmsData.services.features.splice(idx, 1);
+            renderFeaturesEditor();
+        };
+
+        document.getElementById("addFeatureBtn").addEventListener("click", () => {
+            cmsData.services.features.push({
+                title: "නව සේවාව",
+                description: "විස්තරය මෙහි ලියන්න.",
+                linkText: "බලන්න",
+                linkUrl: "#contact",
+                icon: "fa-solid fa-star",
+                image: "",
+                accent: "primary"
+            });
+            renderFeaturesEditor();
+        });
+
+        function renderSeminarsEditor() {
+            const list = document.getElementById("seminarsEditorList");
+            list.innerHTML = cmsData.services.seminars
+                .map(
+                    (sem, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-primary">Seminar #${idx + 1}</span>
+                        <button type="button" onclick="removeSeminar(${idx})" class="text-xs text-red-400 hover:underline font-bold">Delete</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div><label class="lbl">Tag</label><input class="inp" value="${sem.tag || ""}" onchange="cmsData.services.seminars[${idx}].tag=this.value" /></div>
+                        <div><label class="lbl">Title</label><input class="inp" value="${sem.title || ""}" onchange="cmsData.services.seminars[${idx}].title=this.value" /></div>
+                        <div class="md:col-span-2"><label class="lbl">Description</label><input class="inp" value="${sem.description || ""}" onchange="cmsData.services.seminars[${idx}].description=this.value" /></div>
+                        <label class="flex items-center gap-2 text-xs text-slate-300 font-semibold">
+                            <input type="checkbox" ${sem.hasThinethaGallery ? "checked" : ""} onchange="cmsData.services.seminars[${idx}].hasThinethaGallery=this.checked" />
+                            Show Thinetha School Gallery Button
+                        </label>
+                    </div>
+                </div>`
+                )
+                .join("");
+        }
+
+        window.removeSeminar = (idx) => {
+            cmsData.services.seminars.splice(idx, 1);
+            renderSeminarsEditor();
+        };
+
+        document.getElementById("addSeminarBtn").addEventListener("click", () => {
+            cmsData.services.seminars.push({
+                tag: "Seminar",
+                title: "නව සම්මන්ත්‍රණය",
+                description: "සම්මන්ත්‍රණ විස්තරය.",
+                hasThinethaGallery: false
+            });
+            renderSeminarsEditor();
+        });
+
+        function renderSchoolsEditor() {
+            const list = document.getElementById("schoolsEditorList");
+            list.innerHTML = cmsData.services.thinethaSchools
+                .map(
+                    (sc, sIdx) => `
+                <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex-1 min-w-[220px]">
+                            <label class="lbl">School Name</label>
+                            <input class="inp" value="${sc.schoolName || ""}" onchange="cmsData.services.thinethaSchools[${sIdx}].schoolName=this.value" />
+                        </div>
+                        <div class="flex items-center gap-2 pt-4">
+                            <button type="button" onclick="addSchoolImage(${sIdx})" class="px-3 py-1.5 rounded-lg bg-primary/15 text-primary text-xs font-bold">+ Image Link</button>
+                            <button type="button" onclick="removeSchool(${sIdx})" class="px-3 py-1.5 rounded-lg bg-red-500/15 text-red-400 text-xs font-bold">Delete School</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        ${(sc.images || [])
+                            .map(
+                                (imgUrl, iIdx) => `
+                            <div class="flex items-center gap-2">
+                                <input class="inp" placeholder="Image URL (e.g. s1.jpg or https://...)" value="${imgUrl || ""}" onchange="cmsData.services.thinethaSchools[${sIdx}].images[${iIdx}]=this.value" />
+                                <button type="button" onclick="removeSchoolImage(${sIdx}, ${iIdx})" class="px-2.5 py-2 rounded-lg bg-slate-800 text-red-400 text-xs font-bold">✕</button>
+                            </div>`
+                            )
+                            .join("")}
+                    </div>
+                </div>`
+                )
+                .join("");
+        }
+
+        window.addSchoolImage = (sIdx) => {
+            cmsData.services.thinethaSchools[sIdx].images = cmsData.services.thinethaSchools[sIdx].images || [];
+            cmsData.services.thinethaSchools[sIdx].images.push("");
+            renderSchoolsEditor();
+        };
+        window.removeSchoolImage = (sIdx, iIdx) => {
+            cmsData.services.thinethaSchools[sIdx].images.splice(iIdx, 1);
+            renderSchoolsEditor();
+        };
+        window.removeSchool = (sIdx) => {
+            cmsData.services.thinethaSchools.splice(sIdx, 1);
+            renderSchoolsEditor();
+        };
+        document.getElementById("addSchoolBtn").addEventListener("click", () => {
+            cmsData.services.thinethaSchools.push({ schoolName: "නව පාසල", images: [""] });
+            renderSchoolsEditor();
+        });
+
+        // About Editors
+        function renderAboutStatsEditor() {
+            const list = document.getElementById("aboutStatsList");
+            list.innerHTML = cmsData.about.stats
+                .slice(0, 3)
+                .map(
+                    (st, i) => `
+                <div class="p-3 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
+                    <div><label class="lbl">Value</label><input class="inp" value="${st.value || ""}" onchange="cmsData.about.stats[${i}].value=this.value" /></div>
+                    <div><label class="lbl">Label</label><input class="inp" value="${st.label || ""}" onchange="cmsData.about.stats[${i}].label=this.value" /></div>
+                </div>`
+                )
+                .join("");
+        }
+
+        function renderAboutParagraphsEditor() {
+            const list = document.getElementById("aboutParagraphsList");
+            list.innerHTML = cmsData.about.paragraphs
+                .map(
+                    (pText, idx) => `
+                <div class="p-3 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-400">Paragraph #${idx + 1}</span>
+                        <button type="button" onclick="removePara(${idx})" class="text-xs text-red-400 hover:underline font-bold">Delete</button>
+                    </div>
+                    <textarea rows="3" class="inp" onchange="cmsData.about.paragraphs[${idx}]=this.value">${pText || ""}</textarea>
+                </div>`
+                )
+                .join("");
+        }
+
+        window.removePara = (idx) => {
+            cmsData.about.paragraphs.splice(idx, 1);
+            renderAboutParagraphsEditor();
+        };
+        document.getElementById("addParaBtn").addEventListener("click", () => {
+            cmsData.about.paragraphs.push("");
+            renderAboutParagraphsEditor();
+        });
+
+        function renderAboutHighlightsEditor() {
+            const list = document.getElementById("aboutHighlightsList");
+            list.innerHTML = (cmsData.about.highlights || [])
+                .map(
+                    (h, idx) => `
+                <div class="flex items-center gap-2">
+                    <input class="inp" value="${h || ""}" onchange="cmsData.about.highlights[${idx}]=this.value" />
+                    <button type="button" onclick="removeHighlight(${idx})" class="px-3 py-2 rounded-xl bg-slate-800 text-red-400 text-xs font-bold">Delete</button>
+                </div>`
+                )
+                .join("");
+        }
+
+        window.removeHighlight = (idx) => {
+            cmsData.about.highlights.splice(idx, 1);
+            renderAboutHighlightsEditor();
+        };
+        document.getElementById("addHighlightBtn").addEventListener("click", () => {
+            cmsData.about.highlights = cmsData.about.highlights || [];
+            cmsData.about.highlights.push("නව Highlight");
+            renderAboutHighlightsEditor();
+        });
+
+        // Recordings Editor
+        function renderRecordingsEditor() {
+            const list = document.getElementById("recordingsEditorList");
+            list.innerHTML = cmsData.recordings.items
+                .map(
+                    (item, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-primary">Recording #${idx + 1}</span>
+                        <button type="button" onclick="removeRecording(${idx})" class="text-xs text-red-400 hover:underline font-bold">Delete</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                        <div><label class="lbl">Code (e.g. Lesson 07)</label><input class="inp" value="${item.code || ""}" onchange="cmsData.recordings.items[${idx}].code=this.value" /></div>
+                        <div><label class="lbl">Lesson Title</label><input class="inp" value="${item.title || ""}" onchange="cmsData.recordings.items[${idx}].title=this.value" /></div>
+                        <div><label class="lbl">Tag (Optional)</label><input class="inp" value="${item.tag || ""}" onchange="cmsData.recordings.items[${idx}].tag=this.value" /></div>
+                        <div><label class="lbl">Thumbnail Image URL (Optional)</label><input class="inp" value="${item.image || ""}" onchange="cmsData.recordings.items[${idx}].image=this.value" /></div>
+                        <div class="md:col-span-4"><label class="lbl">YouTube Video URL</label><input class="inp" value="${item.url || ""}" onchange="cmsData.recordings.items[${idx}].url=this.value" /></div>
+                    </div>
+                </div>`
+                )
+                .join("");
+        }
+
+        window.removeRecording = (idx) => {
+            cmsData.recordings.items.splice(idx, 1);
+            renderRecordingsEditor();
+        };
+        document.getElementById("addRecordingBtn").addEventListener("click", () => {
+            const nextNum = String(cmsData.recordings.items.length + 1).padStart(2, "0");
+            cmsData.recordings.items.push({
+                id: "D" + (cmsData.recordings.items.length + 1),
+                code: `Lesson ${nextNum}`,
+                title: "නව පාඩම",
+                tag: "",
+                image: "",
+                url: ""
+            });
+            renderRecordingsEditor();
+        });
+
+        // Featured Videos Editor
+        function renderFeaturedEditor() {
+            const list = document.getElementById("featuredEditorList");
+            list.innerHTML = cmsData.featuredVideos.items
+                .map(
+                    (v, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-primary">Featured Video #${idx + 1}</span>
+                        <button type="button" onclick="removeFeatured(${idx})" class="text-xs text-red-400 hover:underline font-bold">Delete</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div><label class="lbl">Video Title (Optional)</label><input class="inp" value="${v.title || ""}" onchange="cmsData.featuredVideos.items[${idx}].title=this.value" /></div>
+                        <div><label class="lbl">YouTube URL / Embed URL</label><input class="inp" value="${v.url || ""}" onchange="cmsData.featuredVideos.items[${idx}].url=this.value" /></div>
+                    </div>
+                </div>`
+                )
+                .join("");
+        }
+
+        window.removeFeatured = (idx) => {
+            cmsData.featuredVideos.items.splice(idx, 1);
+            renderFeaturedEditor();
+        };
+        document.getElementById("addFeaturedBtn").addEventListener("click", () => {
+            cmsData.featuredVideos.items.push({ title: "නව වීඩියෝව", url: "" });
+            renderFeaturedEditor();
+        });
+
+        // Portfolio Editor
+        function renderPortfolioEditor() {
+            const list = document.getElementById("portfolioEditorList");
+            list.innerHTML = cmsData.portfolio.items
+                .map(
+                    (item, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-primary">Portfolio Photo #${idx + 1}</span>
+                        <button type="button" onclick="removePortfolio(${idx})" class="text-xs text-red-400 hover:underline font-bold">Delete</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div><label class="lbl">Title / Caption</label><input class="inp" value="${item.title || ""}" onchange="cmsData.portfolio.items[${idx}].title=this.value" /></div>
+                        <div><label class="lbl">Image Link (URL / Filename)</label><input class="inp" value="${item.image || ""}" onchange="cmsData.portfolio.items[${idx}].image=this.value" /></div>
+                    </div>
+                </div>`
+                )
+                .join("");
+        }
+
+        window.removePortfolio = (idx) => {
+            cmsData.portfolio.items.splice(idx, 1);
+            renderPortfolioEditor();
+        };
+        document.getElementById("addPortfolioBtn").addEventListener("click", () => {
+            cmsData.portfolio.items.push({ title: "නව පින්තූරය", image: "" });
+            renderPortfolioEditor();
+        });
+
+        // Institutes Editor
+        function renderInstitutesEditor() {
+            const list = document.getElementById("institutesEditorList");
+            list.innerHTML = cmsData.institutes.items
+                .map(
+                    (item, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-primary">Institute #${idx + 1}</span>
+                        <button type="button" onclick="removeInstitute(${idx})" class="text-xs text-red-400 hover:underline font-bold">Delete</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div><label class="lbl">Institute Name</label><input class="inp" value="${item.name || ""}" onchange="cmsData.institutes.items[${idx}].name=this.value" /></div>
+                        <div><label class="lbl">Logo / Banner Image URL</label><input class="inp" value="${item.image || ""}" onchange="cmsData.institutes.items[${idx}].image=this.value" /></div>
+                        <div><label class="lbl">Link URL</label><input class="inp" value="${item.url || "#contact"}" onchange="cmsData.institutes.items[${idx}].url=this.value" /></div>
+                    </div>
+                </div>`
+                )
+                .join("");
+        }
+
+        window.removeInstitute = (idx) => {
+            cmsData.institutes.items.splice(idx, 1);
+            renderInstitutesEditor();
+        };
+        document.getElementById("addInstituteBtn").addEventListener("click", () => {
+            cmsData.institutes.items.push({ name: "නව ආයතනය", image: "", url: "#contact" });
+            renderInstitutesEditor();
+        });
+
+        // Socials Editor
+        function renderSocialsEditor() {
+            const list = document.getElementById("socialsEditorList");
+            list.innerHTML = cmsData.contact.socials
+                .map(
+                    (s, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-primary">Channel #${idx + 1}</span>
+                        <button type="button" onclick="removeSocial(${idx})" class="text-xs text-red-400 hover:underline font-bold">Delete</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                        <div><label class="lbl">Name</label><input class="inp" value="${s.name || ""}" onchange="cmsData.contact.socials[${idx}].name=this.value" /></div>
+                        <div><label class="lbl">URL</label><input class="inp" value="${s.url || ""}" onchange="cmsData.contact.socials[${idx}].url=this.value" /></div>
+                        <div><label class="lbl">FA Icon Class</label><input class="inp" value="${s.icon || "fa-solid fa-link"}" onchange="cmsData.contact.socials[${idx}].icon=this.value" /></div>
+                        <div><label class="lbl">Custom Image URL (Optional)</label><input class="inp" value="${s.image || ""}" onchange="cmsData.contact.socials[${idx}].image=this.value" /></div>
+                    </div>
+                </div>`
+                )
+                .join("");
+        }
+
+        window.removeSocial = (idx) => {
+            cmsData.contact.socials.splice(idx, 1);
+            renderSocialsEditor();
+        };
+        document.getElementById("addSocialBtn").addEventListener("click", () => {
+            cmsData.contact.socials.push({ name: "Telegram", url: "", icon: "fa-brands fa-telegram", image: "" });
+            renderSocialsEditor();
+        });
+
+        // Collect Top-Level Text Inputs before Saving
+        function collectTopTexts() {
+            cmsData.services.badge = document.getElementById("srv_badge").value;
+            cmsData.services.heading = document.getElementById("srv_heading").value;
+            cmsData.services.subheading = document.getElementById("srv_subheading").value;
+            cmsData.services.thinethaBadge = document.getElementById("thi_badge").value;
+            cmsData.services.thinethaTitle = document.getElementById("thi_title").value;
+
+            cmsData.about.badge = document.getElementById("abt_badge").value;
+            cmsData.about.heading = document.getElementById("abt_heading").value;
+            cmsData.about.nameCard = document.getElementById("abt_nameCard").value;
+            cmsData.about.qualification = document.getElementById("abt_qualification").value;
+            cmsData.about.mottoTop = document.getElementById("abt_mottoTop").value;
+            cmsData.about.mottoBottom = document.getElementById("abt_mottoBottom").value;
+            cmsData.about.badgeImage = document.getElementById("abt_badgeImage").value;
+
+            cmsData.recordings.badge = document.getElementById("rec_badge").value;
+            cmsData.recordings.heading = document.getElementById("rec_heading").value;
+            cmsData.recordings.subheading = document.getElementById("rec_subheading").value;
+
+            cmsData.featuredVideos.heading = document.getElementById("fv_heading").value;
+            cmsData.featuredVideos.subheading = document.getElementById("fv_subheading").value;
+
+            cmsData.portfolio.badge = document.getElementById("prt_badge").value;
+            cmsData.portfolio.heading = document.getElementById("prt_heading").value;
+            cmsData.portfolio.tagline = document.getElementById("prt_tagline").value;
+
+            cmsData.institutes.heading = document.getElementById("ins_heading").value;
+            cmsData.institutes.subheading = document.getElementById("ins_subheading").value;
+
+            cmsData.contact.badge = document.getElementById("cnt_badge").value;
+            cmsData.contact.heading = document.getElementById("cnt_heading").value;
+            cmsData.contact.subheading = document.getElementById("cnt_subheading").value;
+            cmsData.registerUrl = document.getElementById("cnt_registerUrl").value;
+            cmsData.year = Number(document.getElementById("cnt_year").value) || 2026;
+        }
+
+        function loadFromFirebase() {
+            db.ref("siteContent").get().then((snap) => {
+                cmsData = snap.exists() ? normalizeContent(snap.val()) : structuredClone(DEFAULT_SITE_CONTENT);
+                populateAllEditors();
+            }).catch((err) => {
+                console.error(err);
+                cmsData = structuredClone(DEFAULT_SITE_CONTENT);
+                populateAllEditors();
+                showToast("⚠️ Database load error — using default content.", true);
+            });
+        }
+
+        document.getElementById("saveAllBtn").addEventListener("click", () => {
+            collectTopTexts();
+            const btn = document.getElementById("saveAllBtn");
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin me-1"></i> Saving...`;
+
+            db.ref("siteContent")
+                .set(cmsData)
+                .then(() => {
+                    showToast("✅ සියලුම වෙනස්කම් Firebase (siteContent) වෙත සාර්ථකව සුරැකුණි!");
+                })
+                .catch((err) => {
+                    console.error(err);
+                    showToast("❌ Save කිරීමේදී දෝෂයක් ඇති විය.", true);
+                })
+                .finally(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up me-1.5"></i> Save to Database`;
+                });
+        });
+
+        document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+            if (!confirm("Default content වෙත reset කරන්නද?")) return;
+            cmsData = structuredClone(DEFAULT_SITE_CONTENT);
+            populateAllEditors();
+            db.ref("siteContent").set(cmsData).then(() => {
+                showToast("↺ Default content restored & saved.");
+            });
+        });
+    </script>
+</body>
+</html>
