@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Papers Admin | ආද❤️ණීය ගණිතය පන්තිය</title>
+    <link rel="icon" type="image/x-icon" href="pic2.jpg" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00f2fe',
+                        secondary: '#4facfe',
+                        darkBg: '#0a0c10'
+                    },
+                    borderRadius: {
+                        'xl-custom': '20px',
+                        '2xl-custom': '28px'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+            background-color: #0a0c10;
+            color: #f1f5f9;
+        }
+        .glass-card {
+            background: rgba(18, 22, 31, 0.8);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .inp {
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            border-radius: 0.75rem;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(51, 65, 85, 0.9);
+            color: #f8fafc;
+            font-size: 0.875rem;
+        }
+        .inp:focus {
+            outline: none;
+            border-color: #00f2fe;
+        }
+        .lbl {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 0.35rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- Login Gate -->
+    <div id="authGate" class="fixed inset-0 z-50 bg-[#0a0c10] flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-md rounded-2xl-custom p-7 sm:p-8 shadow-2xl">
+            <div class="text-center mb-6">
+                <img src="pic2.jpg" alt="Logo" class="w-16 h-16 rounded-2xl object-cover mx-auto mb-3 border border-primary/40" />
+                <h1 class="text-2xl font-extrabold text-white">Papers <span class="text-gradient">Admin</span></h1>
+                <p class="text-xs text-slate-400 mt-1">Categories, Sub-Categories & Paper Links Manager</p>
+            </div>
+            <form id="authForm" class="space-y-4">
+                <div>
+                    <label for="passInput" class="lbl">Admin Passcode</label>
+                    <input type="password" id="passInput" required autocomplete="current-password" class="inp" />
+                </div>
+                <p id="authError" class="hidden text-xs font-bold text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2"></p>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-sm hover:opacity-95 transition">
+                    <i class="fa-solid fa-unlock me-1.5"></i> Unlock Admin
+                </button>
+            </form>
+            <div class="mt-5 text-center">
+                <a href="papers.html" class="text-xs text-slate-400 hover:text-primary transition">← Go to Free Papers Store</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="adminWorkspace" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pt-5">
+        <header class="glass-card rounded-2xl-custom px-4 sm:px-6 py-4 mb-6 flex flex-wrap items-center justify-between gap-3 sticky top-3 z-40">
+            <div class="flex items-center gap-3">
+                <img src="pic2.jpg" alt="Logo" class="w-10 h-10 rounded-xl object-cover border border-primary/40" />
+                <div>
+                    <h1 class="text-base sm:text-xl font-extrabold text-white">Papers Store <span class="text-gradient">Manager</span></h1>
+                    <p class="text-[11px] text-emerald-400 font-semibold">Connected: malinda-maths-lms RTDB</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="papers.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-primary hover:border-primary/50 transition">
+                    <i class="fa-solid fa-up-right-from-square me-1"></i> Open Store
+                </a>
+            </div>
+        </header>
+
+        <div id="statusBanner" class="hidden mb-5 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- LEFT: CATEGORIES & SUB-CATEGORIES -->
+            <div class="lg:col-span-5 space-y-6">
+                <section class="glass-card rounded-2xl-custom p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base sm:text-lg font-extrabold text-primary" id="catFormTitle">
+                            <i class="fa-solid fa-folder-plus me-1.5"></i> Add Category / Sub-Category
+                        </h2>
+                        <button type="button" id="cancelCatEditBtn" class="hidden text-xs font-bold text-slate-400 hover:text-white">
+                            Cancel Edit
+                        </button>
+                    </div>
+
+                    <form id="categoryForm" class="space-y-3.5">
+                        <input type="hidden" id="editCatId" />
+                        <div>
+                            <label for="catNameInput" class="lbl">Category / Sub-Category Name</label>
+                            <input type="text" id="catNameInput" required placeholder="උදා: 7 ශ්‍රේණිය / පළමු වාරය / වයඹ පළාත" class="inp" />
+                        </div>
+
+                        <div>
+                            <label for="catParentSelect" class="lbl">Parent Category (Sub-Category එකක් නම් තෝරන්න)</label>
+                            <select id="catParentSelect" class="inp"></select>
+                            <p class="text-[11px] text-slate-400 mt-1">
+                                "Main Category (Root)" තේරුවොත් ප්‍රධාන category එකක් හැදෙයි. වෙන එකක් තේරුවොත් ඒ යටතේ sub-category එකක් හැදෙයි.
+                            </p>
+                        </div>
+
+                        <button type="submit" id="saveCatBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-xs sm:text-sm transition">
+                            Save Category
+                        </button>
+                    </form>
+                </section>
+
+                <section class="glass-card rounded-2xl-custom p-5 sm:p-6 space-y-3">
+                    <h2 class="text-base sm:text-lg font-extrabold text-white">
+                        <i class="fa-solid fa-sitemap text-primary me-1.5"></i> Category Tree
+                    </h2>
+                    <div id="categoryTreeList" class="space-y-2 max-h-[520px] overflow-y-auto pr-1"></div>
+                </section>
+            </div>
+
+            <!-- RIGHT: PAPERS & DOWNLOAD LINKS -->
+            <div class="lg:col-span-7 space-y-6">
+                <section class="glass-card rounded-2xl-custom p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base sm:text-lg font-extrabold text-secondary" id="paperFormTitle">
+                            <i class="fa-solid fa-file-circle-plus me-1.5"></i> Add Paper Link
+                        </h2>
+                        <button type="button" id="cancelPaperEditBtn" class="hidden text-xs font-bold text-slate-400 hover:text-white">
+                            Cancel Edit
+                        </button>
+                    </div>
+
+                    <form id="paperForm" class="space-y-3.5">
+                        <input type="hidden" id="editPaperId" />
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="sm:col-span-2">
+                                <label for="paperTitleInput" class="lbl">Paper Title</label>
+                                <input type="text" id="paperTitleInput" required placeholder="උදා: 7 ශ්‍රේණිය - 1 වාරය - වයඹ පළාත ගණිතය" class="inp" />
+                            </div>
+                            <div>
+                                <label for="paperYearInput" class="lbl">Year (Optional)</label>
+                                <input type="text" id="paperYearInput" placeholder="2025 / 2026" class="inp" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="paperCategorySelect" class="lbl">Assign to Category / Sub-Category</label>
+                            <select id="paperCategorySelect" required class="inp"></select>
+                        </div>
+
+                        <div>
+                            <label for="paperUrlInput" class="lbl">Paper Download Link (Google Drive / Direct PDF Link)</label>
+                            <input type="url" id="paperUrlInput" required placeholder="https://drive.google.com/file/d/... හෝ https://.../paper.pdf" class="inp" />
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="markingUrlInput" class="lbl">Marking Scheme Link (Optional)</label>
+                                <input type="url" id="markingUrlInput" placeholder="https://..." class="inp" />
+                            </div>
+                            <div>
+                                <label for="paperNoteInput" class="lbl">Short Note (Optional)</label>
+                                <input type="text" id="paperNoteInput" placeholder="උදා: Papers 01 & 02" class="inp" />
+                            </div>
+                        </div>
+
+                        <button type="submit" id="savePaperBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-xs sm:text-sm transition">
+                            Save Paper to Database
+                        </button>
+                    </form>
+                </section>
+
+                <section class="glass-card rounded-2xl-custom p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-base sm:text-lg font-extrabold text-white">
+                            <i class="fa-solid fa-list text-secondary me-1.5"></i> Saved Papers
+                        </h2>
+                        <span id="adminPaperCount" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-300">0</span>
+                    </div>
+                    <div id="adminPapersList" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const EXPECTED_KEY = "malinda@papers2026";
+        const DB_ROOT = "papersStore";
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBpxpGiunj652RrmPdGen39hHkNHzZEVlQ",
+            authDomain: "malinda-maths-lms.firebaseapp.com",
+            databaseURL: "https://malinda-maths-lms-default-rtdb.asia-southeast1.firebasedatabase.app/",
+            projectId: "malinda-maths-lms",
+            storageBucket: "malinda-maths-lms.firebasestorage.app",
+            messagingSenderId: "915333880158",
+            appId: "1:915333880158:web:a377e6f5e6f0a04f89d7cf"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        const db = firebase.database();
+
+        let categoriesMap = {};
+        let papersMap = {};
+
+        function notify(msg, isError = false) {
+            const el = document.getElementById("statusBanner");
+            el.textContent = msg;
+            el.className = isError
+                ? "mb-5 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border bg-red-500/15 border-red-500/40 text-red-300"
+                : "mb-5 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border bg-emerald-500/15 border-emerald-500/40 text-emerald-300";
+            el.classList.remove("hidden");
+            clearTimeout(window.__admNotifyTimer);
+            window.__admNotifyTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+        }
+
+        document.getElementById("authForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const val = document.getElementById("passInput").value.trim();
+            const err = document.getElementById("authError");
+            if (val === EXPECTED_KEY) {
+                err.classList.add("hidden");
+                document.getElementById("authGate").classList.add("hidden");
+                document.getElementById("adminWorkspace").classList.remove("hidden");
+                initRealtimeSync();
+            } else {
+                err.textContent = "❌ වැරදි Passcode එකක්!";
+                err.classList.remove("hidden");
+            }
+        });
+
+        function getCategoryBreadcrumbText(catId) {
+            const parts = [];
+            let cur = catId;
+            const visited = new Set();
+            while (cur && categoriesMap[cur] && !visited.has(cur)) {
+                visited.add(cur);
+                parts.unshift(categoriesMap[cur].name);
+                cur = categoriesMap[cur].parentId || null;
+            }
+            return parts.join(" › ");
+        }
+
+        function getAllDescendantIds(catId) {
+            const result = new Set([catId]);
+            let changed = true;
+            while (changed) {
+                changed = false;
+                Object.values(categoriesMap).forEach((c) => {
+                    if (c && c.parentId && result.has(c.parentId) && !result.has(c.id)) {
+                        result.add(c.id);
+                        changed = true;
+                    }
+                });
+            }
+            return result;
+        }
+
+        function populateCategoryDropdowns() {
+            const parentSelect = document.getElementById("catParentSelect");
+            const paperCatSelect = document.getElementById("paperCategorySelect");
+            const editingCatId = document.getElementById("editCatId").value;
+            const blockedParents = editingCatId ? getAllDescendantIds(editingCatId) : new Set();
+
+            const sortedCats = Object.values(categoriesMap)
+                .filter(Boolean)
+                .sort((a, b) => getCategoryBreadcrumbText(a.id).localeCompare(getCategoryBreadcrumbText(b.id), "si"));
+
+            parentSelect.innerHTML = `<option value="">— Main Category (Root) —</option>`;
+            paperCatSelect.innerHTML = `<option value="">— Category තෝරන්න —</option>`;
+
+            sortedCats.forEach((cat) => {
+                const fullPath = getCategoryBreadcrumbText(cat.id);
+                if (!blockedParents.has(cat.id)) {
+                    parentSelect.innerHTML += `<option value="${cat.id}">${fullPath}</option>`;
+                }
+                paperCatSelect.innerHTML += `<option value="${cat.id}">${fullPath}</option>`;
+            });
+        }
+
+        function renderCategoryTree() {
+            const container = document.getElementById("categoryTreeList");
+            const allCats = Object.values(categoriesMap).filter(Boolean);
+
+            if (allCats.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Categories තවම නැත. "Add Category" form එකෙන් අලුත් Category එකක් එකතු කරන්න.</p>`;
+                return;
+            }
+
+            function buildBranches(parentId, depth) {
+                const children = allCats
+                    .filter((c) => (c.parentId || null) === parentId)
+                    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || (a.name || "").localeCompare(b.name || "", "si"));
+
+                return children
+                    .map((cat) => {
+                        const indentPx = depth * 18;
+                        const paperCount = Object.values(papersMap).filter((p) => p && p.categoryId === cat.id).length;
+                        return `
+                            <div style="margin-left: ${indentPx}px" class="p-3 rounded-xl bg-slate-900/85 border border-slate-800 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-white truncate">
+                                        <i class="fa-solid ${depth === 0 ? "fa-folder text-primary" : "fa-turn-up fa-rotate-90 text-secondary text-xs"} me-1.5"></i>
+                                        ${cat.name}
+                                    </p>
+                                    <p class="text-[11px] text-slate-400">${paperCount} direct papers</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" onclick="quickAddSubCategory('${cat.id}')" title="Add Sub-Category" class="px-2 py-1 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-black text-[11px] font-bold transition">
+                                        + Sub
+                                    </button>
+                                    <button type="button" onclick="startEditCategory('${cat.id}')" title="Edit" class="px-2 py-1 rounded-lg bg-slate-800 text-amber-300 hover:bg-slate-700 text-[11px] font-bold transition">
+                                        Edit
+                                    </button>
+                                    <button type="button" onclick="deleteCategory('${cat.id}')" title="Delete" class="px-2 py-1 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white text-[11px] font-bold transition">
+                                        Del
+                                    </button>
+                                </div>
+                            </div>
+                            ${buildBranches(cat.id, depth + 1)}
+                        `;
+                    })
+                    .join("");
+            }
+
+            container.innerHTML = buildBranches(null, 0);
+        }
+
+        window.quickAddSubCategory = function (parentId) {
+            document.getElementById("editCatId").value = "";
+            document.getElementById("catFormTitle").innerHTML = `<i class="fa-solid fa-folder-plus me-1.5"></i> Add Sub-Category`;
+            document.getElementById("cancelCatEditBtn").classList.add("hidden");
+            populateCategoryDropdowns();
+            document.getElementById("catParentSelect").value = parentId;
+            const input = document.getElementById("catNameInput");
+            input.value = "";
+            input.focus();
+        };
+
+        window.startEditCategory = function (catId) {
+            const cat = categoriesMap[catId];
+            if (!cat) return;
+            document.getElementById("editCatId").value = cat.id;
+            document.getElementById("catFormTitle").innerHTML = `<i class="fa-solid fa-pen me-1.5"></i> Edit Category`;
+            document.getElementById("cancelCatEditBtn").classList.remove("hidden");
+            populateCategoryDropdowns();
+            document.getElementById("catNameInput").value = cat.name || "";
+            document.getElementById("catParentSelect").value = cat.parentId || "";
+            document.getElementById("catNameInput").focus();
+        };
+
+        document.getElementById("cancelCatEditBtn").addEventListener("click", resetCategoryForm);
+
+        function resetCategoryForm() {
+            document.getElementById("editCatId").value = "";
+            document.getElementById("catNameInput").value = "";
+            document.getElementById("catParentSelect").value = "";
+            document.getElementById("catFormTitle").innerHTML = `<i class="fa-solid fa-folder-plus me-1.5"></i> Add Category / Sub-Category`;
+            document.getElementById("cancelCatEditBtn").classList.add("hidden");
+            populateCategoryDropdowns();
+        }
+
+        document.getElementById("categoryForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("catNameInput").value.trim();
+            const parentId = document.getElementById("catParentSelect").value || null;
+            const existingId = document.getElementById("editCatId").value;
+
+            if (!name) return;
+
+            const id = existingId || "cat_" + Date.now();
+            const existingObj = existingId && categoriesMap[existingId] ? categoriesMap[existingId] : {};
+            const payload = {
+                ...existingObj,
+                id,
+                name,
+                parentId,
+                order: existingObj.order ?? Object.keys(categoriesMap).length + 1
+            };
+
+            db.ref(`${DB_ROOT}/categories/${id}`)
+                .set(payload)
+                .then(() => {
+                    notify(existingId ? "✅ Category update විය!" : "✅ අලුත් Category එක add විය!");
+                    resetCategoryForm();
+                })
+                .catch(() => notify("❌ Category save කිරීමේදී දෝෂයක්!", true));
+        });
+
+        window.deleteCategory = function (catId) {
+            const subIds = getAllDescendantIds(catId);
+            if (!confirm(`"${categoriesMap[catId]?.name || "Category"}" සහ එහි sub-categories delete කරන්නද?`)) return;
+
+            const updates = {};
+            subIds.forEach((id) => {
+                updates[`${DB_ROOT}/categories/${id}`] = null;
+            });
+
+            Object.values(papersMap).forEach((p) => {
+                if (p && subIds.has(p.categoryId)) {
+                    updates[`${DB_ROOT}/papers/${p.id}/categoryId`] = "";
+                }
+            });
+
+            db.ref()
+                .update(updates)
+                .then(() => notify("🗑️ Category delete විය!"))
+                .catch(() => notify("❌ Delete කිරීමේදී දෝෂයක්!", true));
+        };
+
+        function renderAdminPapers() {
+            const list = document.getElementById("adminPapersList");
+            const arr = Object.values(papersMap)
+                .filter(Boolean)
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            document.getElementById("adminPaperCount").textContent = `${arr.length} Papers`;
+
+            if (arr.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Papers තවම add කර නැත.</p>`;
+                return;
+            }
+
+            list.innerHTML = arr
+                .map((p) => {
+                    const catTrail = getCategoryBreadcrumbText(p.categoryId) || "Unassigned";
+                    return `
+                        <div class="p-4 rounded-xl bg-slate-900/85 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="min-w-0 space-y-1">
+                                <p class="text-sm font-extrabold text-white truncate">${p.title}</p>
+                                <p class="text-xs text-primary font-semibold">${catTrail}${p.year ? ` • ${p.year}` : ""}</p>
+                                <p class="text-[11px] text-slate-400 truncate">${p.paperUrl || ""}</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" onclick="startEditPaper('${p.id}')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-amber-300 hover:bg-slate-700 text-xs font-bold transition">
+                                    Edit
+                                </button>
+                                <button type="button" onclick="deletePaper('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/15 text-red-400 hover:bg-red-500 hover:text-white text-xs font-bold transition">
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                })
+                .join("");
+        }
+
+        window.startEditPaper = function (paperId) {
+            const p = papersMap[paperId];
+            if (!p) return;
+            document.getElementById("editPaperId").value = p.id;
+            document.getElementById("paperFormTitle").innerHTML = `<i class="fa-solid fa-pen me-1.5"></i> Edit Paper`;
+            document.getElementById("cancelPaperEditBtn").classList.remove("hidden");
+            document.getElementById("paperTitleInput").value = p.title || "";
+            document.getElementById("paperYearInput").value = p.year || "";
+            document.getElementById("paperCategorySelect").value = p.categoryId || "";
+            document.getElementById("paperUrlInput").value = p.paperUrl || "";
+            document.getElementById("markingUrlInput").value = p.markingUrl || "";
+            document.getElementById("paperNoteInput").value = p.note || "";
+            document.getElementById("paperTitleInput").focus();
+        };
+
+        document.getElementById("cancelPaperEditBtn").addEventListener("click", resetPaperForm);
+
+        function resetPaperForm() {
+            document.getElementById("editPaperId").value = "";
+            document.getElementById("paperForm").reset();
+            document.getElementById("paperFormTitle").innerHTML = `<i class="fa-solid fa-file-circle-plus me-1.5"></i> Add Paper Link`;
+            document.getElementById("cancelPaperEditBtn").classList.add("hidden");
+        }
+
+        document.getElementById("paperForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const existingId = document.getElementById("editPaperId").value;
+            const id = existingId || "p_" + Date.now();
+            const prev = existingId && papersMap[existingId] ? papersMap[existingId] : {};
+
+            const payload = {
+                id,
+                title: document.getElementById("paperTitleInput").value.trim(),
+                year: document.getElementById("paperYearInput").value.trim(),
+                categoryId: document.getElementById("paperCategorySelect").value,
+                paperUrl: document.getElementById("paperUrlInput").value.trim(),
+                markingUrl: document.getElementById("markingUrlInput").value.trim(),
+                note: document.getElementById("paperNoteInput").value.trim(),
+                createdAt: prev.createdAt || Date.now()
+            };
+
+            db.ref(`${DB_ROOT}/papers/${id}`)
+                .set(payload)
+                .then(() => {
+                    notify(existingId ? "✅ Paper update විය!" : "✅ අලුත් Paper එක Database වෙත save විය!");
+                    resetPaperForm();
+                })
+                .catch(() => notify("❌ Paper save කිරීමේදී දෝෂයක්!", true));
+        });
+
+        window.deletePaper = function (paperId) {
+            if (!confirm("මෙම Paper එක delete කරන්නද?")) return;
+            db.ref(`${DB_ROOT}/papers/${paperId}`)
+                .remove()
+                .then(() => notify("🗑️ Paper delete විය!"))
+                .catch(() => notify("❌ Delete කිරීමේදී දෝෂයක්!", true));
+        };
+
+        function initRealtimeSync() {
+            db.ref(`${DB_ROOT}/categories`).on("value", (snap) => {
+                categoriesMap = snap.exists() ? snap.val() || {} : {};
+                populateCategoryDropdowns();
+                renderCategoryTree();
+                renderAdminPapers();
+            });
+
+            db.ref(`${DB_ROOT}/papers`).on("value", (snap) => {
+                papersMap = snap.exists() ? snap.val() || {} : {};
+                renderCategoryTree();
+                renderAdminPapers();
+            });
+        }
+    </script>
+</body>
+</html>

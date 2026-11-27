@@ -1,0 +1,43 @@
+{
+  "papersStore": {
+    "categories": {
+      "cat_g6": {
+        "id": "cat_g6",
+        "name": "6 ශ්‍රේණිය",
+        "parentId": null,
+        "order": 1
+      },
+      "cat_g7": {
+        "id": "cat_g7",
+        "name": "7 ශ්‍රේණිය",
+        "parentId": null,
+        "order": 2
+      },
+      "cat_g7_term1": {
+        "id": "cat_g7_term1",
+        "name": "පළමු වාරය",
+        "parentId": "cat_g7",
+        "order": 1
+      },
+      "cat_g7_term2": {
+        "id": "cat_g7_term2",
+        "name": "දෙවෙනි වාරය",
+        "parentId": "cat_g7",
+        "order": 2
+      },
+      "cat_g7_t1_nwp": {
+        "id": "cat_g7_t1_nwp",
+        "name": "වයඹ පළාත",
+        "parentId": "cat_g7_term1",
+        "order": 1
+      },
+      "cat_g7_t1_wp": {
+        "id": "cat_g7_t1_wp",
+        "name": "බස්නාහිර පළාත",
+        "parentId": "cat_g7_term1",
+        "order": 2
+      }
+    },
+    "papers": {}
+  }
+}

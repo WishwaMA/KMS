@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="si" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Papers Store | ආද❤️ණීය ගණිතය පන්තිය</title>
+    <link rel="icon" type="image/x-icon" href="pic2.jpg" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00f2fe',
+                        secondary: '#4facfe',
+                        accent: '#f59e0b',
+                        darkBg: '#0a0c10'
+                    },
+                    borderRadius: {
+                        'xl-custom': '20px',
+                        '2xl-custom': '28px'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+            background-color: #0a0c10;
+            color: #f1f5f9;
+            overflow-x: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+            animation: drift 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0px, 0px) scale(1); }
+            100% { transform: translate(28px, -22px) scale(1.08); }
+        }
+
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .anim-card {
+            animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .glass-nav {
+            background: rgba(10, 12, 16, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(18, 22, 31, 0.74);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 242, 254, 0.48);
+            box-shadow: 0 20px 42px -16px rgba(0, 242, 254, 0.18);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dl-btn {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #05080d;
+            transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+        }
+
+        .dl-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(0, 242, 254, 0.45);
+            filter: brightness(1.05);
+        }
+
+        .dl-btn:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-primary selection:text-black relative">
+
+    <!-- Ambient Gradient Orbs -->
+    <div class="ambient-orb w-80 h-80 bg-primary/15 top-12 -left-24"></div>
+    <div class="ambient-orb w-96 h-96 bg-secondary/15 bottom-16 -right-28" style="animation-delay: -4s;"></div>
+
+    <!-- Top Header -->
+    <header class="sticky top-3 z-40 px-3 sm:px-6 max-w-7xl mx-auto pt-2">
+        <nav class="glass-nav rounded-2xl-custom px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shadow-2xl">
+            <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+                <img src="pic2.jpg" alt="Logo" class="w-10 h-10 rounded-xl object-cover border border-primary/40 shadow-lg shadow-primary/15" />
+                <div>
+                    <span class="text-sm sm:text-lg font-extrabold text-white block leading-tight">
+                        Papers <span class="text-gradient">Store</span>
+                    </span>
+                    <span class="text-[10px] text-slate-400 font-medium hidden sm:block">ආද❤️ණීය ගණිතය පන්තිය</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="index.html" class="px-3.5 py-2 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-bold text-slate-200 hover:border-primary/50 hover:text-primary transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-house text-[11px]"></i>
+                    <span>Main Site</span>
+                </a>
+                <a href="papers-admin.html" class="px-3.5 py-2 rounded-xl bg-primary/10 border border-primary/35 text-xs font-extrabold text-primary hover:bg-primary hover:text-black transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders text-[11px]"></i>
+                    <span class="hidden sm:inline">Papers Admin</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="storeMainContainer" class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 pt-8 pb-20">
+
+        <!-- Hero Banner -->
+        <section class="glass-card rounded-2xl-custom p-6 sm:p-10 mb-8 relative overflow-hidden">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-3 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        100% Free Download • Past, Term & Model Papers
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+                        ගණිත <span class="text-gradient">Papers Store</span>
+                    </h1>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        ශ්‍රේණිය, වාරය හෝ පළාත තෝරාගෙන අවශ්‍ය ප්‍රශ්න පත්‍ර සහ Marking Schemes එක click එකකින් ක්ෂණිකව download කරගන්න.
+                    </p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="w-full lg:w-80">
+                    <label for="paperSearchInput" class="block text-xs font-bold text-slate-300 mb-2">
+                        <i class="fa-solid fa-magnifying-glass text-primary me-1"></i> Paper සොයන්න
+                    </label>
+                    <div class="relative">
+                        <input
+                            type="text"
+                            id="paperSearchInput"
+                            placeholder="උදා: වයඹ, 1 වාරය, 7 ශ්‍රේණිය..."
+                            class="w-full pl-4 pr-10 py-3 rounded-2xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary transition"
+                        />
+                        <button type="button" id="clearSearchBtn" title="Clear Search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Breadcrumb & Back Navigation -->
+        <div class="glass-card rounded-2xl px-4 py-3 mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div id="breadcrumbBar" class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-bold"></div>
+            <button type="button" id="backFolderBtn" class="hidden px-3.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-primary hover:bg-slate-700 transition">
+                <i class="fa-solid fa-arrow-left me-1"></i> Back
+            </button>
+        </div>
+
+        <!-- Sub-Categories / Folders Grid -->
+        <section id="foldersSection" class="hidden mb-10">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-folder-tree text-primary"></i>
+                    <span id="foldersHeading">Categories & Folders</span>
+                </h2>
+                <span id="folderCountBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700">0</span>
+            </div>
+            <div id="foldersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </section>
+
+        <!-- Papers Grid -->
+        <section id="papersSection">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-file-pdf text-secondary"></i>
+                    <span id="papersHeading">Available Papers</span>
+                </h2>
+                <span id="paperCountBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/30">0 Papers</span>
+            </div>
+
+            <div id="papersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="col-span-full glass-card rounded-2xl-custom p-10 text-center text-slate-400 text-sm">
+                    <i class="fa-solid fa-spinner fa-spin text-primary text-2xl mb-2"></i>
+                    <p>Database එකෙන් දත්ත load වෙමින් පවතී...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Download Status Toast -->
+    <div id="downloadToast" class="fixed bottom-5 right-5 z-50 hidden glass-card border border-primary/50 rounded-2xl px-4 py-3 shadow-2xl items-center gap-3 text-xs sm:text-sm font-bold text-white">
+        <i class="fa-solid fa-circle-check text-primary text-lg"></i>
+        <span id="downloadToastMsg">Download ආරම්භ විය...</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-slate-950/90 border-t border-slate-800/90 text-slate-400 py-8 px-4 text-center text-xs sm:text-sm">
+        <p>© 2026 ආද❤️ණීය ගණිතය පන්තිය • Free Papers Store</p>
+        <div class="mt-3 pt-2.5 border-t border-slate-900/90 flex justify-center">
+            <a href="papers-admin.html" class="text-[10px] text-slate-600 hover:text-primary transition tracking-wider inline-flex items-center gap-1">
+                <i class="fa-solid fa-lock text-[9px]"></i>
+                <span>admin</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        let __guardTriggered = false;
+
+        function generateFakeDecodedPayload() {
+            const seed = [
+                "0x9F8A2C1E::DEC_ERR//NULL_STREAM::99412x0A",
+                "7B3E1D04::CRC_MISMATCH::[00xFF_DECOY_NODE]",
+                "A4C9E211::STREAM_CORRUPT::#ERR_DECODE_FAIL",
+                "55D08F2B::BAD_TOKEN_SEQ::0x0000DEAD0000BEEF"
+            ];
+            let out = "";
+            for (let i = 0; i < 6; i++) {
+                const randHex = Math.random().toString(16).slice(2, 10).toUpperCase();
+                out += `${seed[i % seed.length]}_${randHex} • `;
+            }
+            return out.slice(0, -3);
+        }
+
+        function triggerDecoyDecodeView() {
+            if (__guardTriggered) return;
+            __guardTriggered = true;
+
+            const mainEl = document.getElementById("storeMainContainer");
+            if (!mainEl) return;
+
+            const decoyBlock = generateFakeDecodedPayload();
+            mainEl.innerHTML = `
+                <section class="glass-card rounded-2xl-custom p-6 sm:p-10 font-mono text-xs sm:text-sm text-amber-300 space-y-4 break-all">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <span class="font-bold text-red-400">[DECODE_DUMP_0x00F2FE]</span>
+                        <span class="text-slate-500">PARITY: INVALID</span>
+                    </div>
+                    <p class="leading-relaxed text-slate-300">${decoyBlock}</p>
+                    <p class="leading-relaxed text-cyan-300/80">${generateFakeDecodedPayload()}</p>
+                    <p class="text-[11px] text-slate-500 pt-2">
+                        Stream buffer re-synced with decoy checksum. Reload page to restore normal view.
+                    </p>
+                </section>
+            `;
+        }
+
+        // Disable right-click context menu
+        document.addEventListener("contextmenu", (e) => {
+            e.preventDefault();
+            triggerDecoyDecodeView();
+        });
+
+        // Block common inspect / view-source shortcuts
+        document.addEventListener("keydown", (e) => {
+            const key = (e.key || "").toLowerCase();
+            if (
+                e.key === "F12" ||
+                (e.ctrlKey && e.shiftKey && ["i", "j", "c", "k"].includes(key)) ||
+                (e.ctrlKey && ["u", "s"].includes(key)) ||
+                (e.metaKey && e.altKey && ["i", "j", "c"].includes(key))
+            ) {
+                e.preventDefault();
+                e.stopPropagation();
+                triggerDecoyDecodeView();
+                return false;
+            }
+        }, true);
+
+        // Detect DevTools window resize / debugger check
+        setInterval(() => {
+            const widthGap = Math.abs(window.outerWidth - window.innerWidth) > 160;
+            const heightGap = Math.abs(window.outerHeight - window.innerHeight) > 160;
+            if (widthGap || heightGap) {
+                triggerDecoyDecodeView();
+            }
+        }, 1200);
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBpxpGiunj652RrmPdGen39hHkNHzZEVlQ",
+            authDomain: "malinda-maths-lms.firebaseapp.com",
+            databaseURL: "https://malinda-maths-lms-default-rtdb.asia-southeast1.firebasedatabase.app/",
+            projectId: "malinda-maths-lms",
+            storageBucket: "malinda-maths-lms.firebasestorage.app",
+            messagingSenderId: "915333880158",
+            appId: "1:915333880158:web:a377e6f5e6f0a04f89d7cf"
+        };
+
+        const DB_ROOT = "papersStore";
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        const db = firebase.database();
+
+        let categoriesMap = {};
+        let papersMap = {};
+        let currentCategoryId = null;
+        let searchQuery = "";
+        let loadedCategories = false;
+        let loadedPapers = false;
+
+        function showToast(message) {
+            if (__guardTriggered) return;
+            const toast = document.getElementById("downloadToast");
+            document.getElementById("downloadToastMsg").textContent = message;
+            toast.classList.remove("hidden");
+            toast.classList.add("flex");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex");
+            }, 2600);
+        }
+
+        function resolveDownloadUrl(rawUrl) {
+            if (!rawUrl) return "";
+            const trimmed = rawUrl.trim();
+            const driveFileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (driveFileMatch && driveFileMatch[1]) {
+                return `https://drive.google.com/uc?export=download&id=${driveFileMatch[1]}`;
+            }
+            const driveOpenMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (trimmed.includes("drive.google.com") && driveOpenMatch && driveOpenMatch[1]) {
+                return `https://drive.google.com/uc?export=download&id=${driveOpenMatch[1]}`;
+            }
+            return trimmed;
+        }
+
+        window.triggerInstantDownload = function (encodedUrl, label) {
+            if (__guardTriggered) return;
+            const rawUrl = decodeURIComponent(encodedUrl);
+            if (!rawUrl) return;
+            const directUrl = resolveDownloadUrl(rawUrl);
+            showToast(`${label} download වෙමින් පවතී...`);
+
+            const a = document.createElement("a");
+            a.href = directUrl;
+            a.setAttribute("download", "");
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        };
+
+        function getCategoryPath(catId) {
+            const chain = [];
+            let cursor = catId;
+            const guard = new Set();
+            while (cursor && categoriesMap[cursor] && !guard.has(cursor)) {
+                guard.add(cursor);
+                chain.unshift(categoriesMap[cursor]);
+                cursor = categoriesMap[cursor].parentId || null;
+            }
+            return chain;
+        }
+
+        function getDescendantCategoryIds(rootCatId) {
+            const ids = new Set([rootCatId]);
+            let added = true;
+            while (added) {
+                added = false;
+                Object.values(categoriesMap).forEach((cat) => {
+                    if (cat && cat.parentId && ids.has(cat.parentId) && !ids.has(cat.id)) {
+                        ids.add(cat.id);
+                        added = true;
+                    }
+                });
+            }
+            return ids;
+        }
+
+        function countPapersInCategoryTree(catId) {
+            const treeIds = getDescendantCategoryIds(catId);
+            return Object.values(papersMap).filter((p) => p && treeIds.has(p.categoryId)).length;
+        }
+
+        function countSubCategories(catId) {
+            return Object.values(categoriesMap).filter((c) => c && (c.parentId || null) === catId).length;
+        }
+
+        function renderBreadcrumb() {
+            if (__guardTriggered) return;
+            const bar = document.getElementById("breadcrumbBar");
+            const backBtn = document.getElementById("backFolderBtn");
+            if (!bar || !backBtn) return;
+
+            const path = getCategoryPath(currentCategoryId);
+            backBtn.classList.toggle("hidden", !currentCategoryId && !searchQuery);
+
+            let html = `
+                <button type="button" onclick="navigateToCategory(null)" class="px-2.5 py-1 rounded-lg ${!currentCategoryId ? "bg-primary/15 text-primary" : "text-slate-300 hover:text-primary"} transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-layer-group text-xs"></i>
+                    <span>All Categories</span>
+                </button>
+            `;
+
+            path.forEach((cat, idx) => {
+                const isLast = idx === path.length - 1;
+                html += `<span class="text-slate-600">/</span>`;
+                html += `
+                    <button type="button" onclick="navigateToCategory('${cat.id}')" class="px-2.5 py-1 rounded-lg ${isLast ? "bg-primary/15 text-primary" : "text-slate-300 hover:text-primary"} transition">
+                        ${cat.name}
+                    </button>
+                `;
+            });
+
+            bar.innerHTML = html;
+        }
+
+        window.navigateToCategory = function (catId) {
+            if (__guardTriggered) return;
+            currentCategoryId = catId || null;
+            renderStore();
+        };
+
+        document.getElementById("backFolderBtn").addEventListener("click", () => {
+            if (__guardTriggered) return;
+            if (searchQuery) {
+                const input = document.getElementById("paperSearchInput");
+                input.value = "";
+                searchQuery = "";
+                document.getElementById("clearSearchBtn").classList.add("hidden");
+            }
+            if (currentCategoryId && categoriesMap[currentCategoryId]) {
+                currentCategoryId = categoriesMap[currentCategoryId].parentId || null;
+            } else {
+                currentCategoryId = null;
+            }
+            renderStore();
+        });
+
+        function renderStore() {
+            if (__guardTriggered || !loadedCategories || !loadedPapers) return;
+
+            renderBreadcrumb();
+
+            const allCats = Object.values(categoriesMap).filter(Boolean);
+            const allPapers = Object.values(papersMap).filter(Boolean);
+            const q = searchQuery.trim().toLowerCase();
+
+            const childFolders = q
+                ? allCats.filter((c) => (c.name || "").toLowerCase().includes(q))
+                : allCats
+                      .filter((c) => (c.parentId || null) === currentCategoryId)
+                      .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || (a.name || "").localeCompare(b.name || "", "si"));
+
+            const foldersSection = document.getElementById("foldersSection");
+            const foldersGrid = document.getElementById("foldersGrid");
+            const folderCountBadge = document.getElementById("folderCountBadge");
+            const foldersHeading = document.getElementById("foldersHeading");
+
+            if (!foldersSection || !foldersGrid || !folderCountBadge || !foldersHeading) return;
+
+            foldersHeading.textContent = q
+                ? "Matching Categories"
+                : currentCategoryId && categoriesMap[currentCategoryId]
+                ? `${categoriesMap[currentCategoryId].name} — Sub-Categories`
+                : "Main Categories";
+
+            folderCountBadge.textContent = `${childFolders.length} Folders`;
+
+            if (childFolders.length === 0) {
+                foldersSection.classList.add("hidden");
+            } else {
+                foldersSection.classList.remove("hidden");
+                foldersGrid.innerHTML = childFolders
+                    .map((folder, idx) => {
+                        const subCount = countSubCategories(folder.id);
+                        const paperCount = countPapersInCategoryTree(folder.id);
+                        return `
+                            <button
+                                type="button"
+                                onclick="navigateToCategory('${folder.id}')"
+                                style="animation-delay: ${Math.min(idx * 45, 300)}ms"
+                                class="anim-card glass-card rounded-2xl p-5 text-left flex items-center justify-between gap-3 group w-full"
+                            >
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/25 text-primary flex items-center justify-center text-xl shrink-0 group-hover:bg-primary group-hover:text-black transition">
+                                        <i class="fa-solid fa-folder-open"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h3 class="font-extrabold text-white text-base truncate group-hover:text-primary transition">${folder.name}</h3>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">
+                                            ${subCount > 0 ? `${subCount} Sub-folders • ` : ""}${paperCount} Papers
+                                        </p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-primary group-hover:translate-x-1 transition text-sm shrink-0"></i>
+                            </button>
+                        `;
+                    })
+                    .join("");
+            }
+
+            let visiblePapers = [];
+            if (q) {
+                visiblePapers = allPapers.filter((p) => {
+                    const catChainText = getCategoryPath(p.categoryId)
+                        .map((c) => c.name)
+                        .join(" ")
+                        .toLowerCase();
+                    return (
+                        (p.title || "").toLowerCase().includes(q) ||
+                        (p.year || "").toLowerCase().includes(q) ||
+                        (p.note || "").toLowerCase().includes(q) ||
+                        catChainText.includes(q)
+                    );
+                });
+            } else if (currentCategoryId) {
+                visiblePapers = allPapers.filter((p) => p.categoryId === currentCategoryId);
+            } else {
+                visiblePapers = allPapers;
+            }
+
+            visiblePapers.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            const papersGrid = document.getElementById("papersGrid");
+            const paperCountBadge = document.getElementById("paperCountBadge");
+            const papersHeading = document.getElementById("papersHeading");
+
+            if (!papersGrid || !paperCountBadge || !papersHeading) return;
+
+            papersHeading.textContent = q
+                ? `Search Results for "${searchQuery.trim()}"`
+                : currentCategoryId && categoriesMap[currentCategoryId]
+                ? `${categoriesMap[currentCategoryId].name} Papers`
+                : "All Free Papers";
+
+            paperCountBadge.textContent = `${visiblePapers.length} Papers`;
+
+            if (visiblePapers.length === 0) {
+                papersGrid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-2xl-custom p-9 text-center space-y-2">
+                        <i class="fa-regular fa-folder-open text-3xl text-slate-500"></i>
+                        <p class="text-slate-300 font-bold text-sm">මෙම කොටසේ තවම Papers ඇතුළත් කර නැත.</p>
+                        <p class="text-xs text-slate-500">වෙනත් Sub-Category එකක් තෝරන්න හෝ Search box එක භාවිත කරන්න.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            papersGrid.innerHTML = visiblePapers
+                .map((paper, idx) => {
+                    const trail = getCategoryPath(paper.categoryId)
+                        .map((c) => c.name)
+                        .join(" › ");
+
+                    return `
+                        <article style="animation-delay: ${Math.min(idx * 50, 350)}ms" class="anim-card glass-card rounded-2xl-custom p-6 flex flex-col justify-between gap-5">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-extrabold">
+                                        FREE PDF
+                                    </span>
+                                    ${paper.year ? `<span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] font-bold">${paper.year}</span>` : ""}
+                                </div>
+
+                                <h3 class="text-lg font-extrabold text-white leading-snug">
+                                    ${paper.title}
+                                </h3>
+
+                                ${trail ? `<p class="text-xs text-primary/90 font-semibold"><i class="fa-solid fa-tag me-1 text-[10px]"></i>${trail}</p>` : ""}
+                                ${paper.note ? `<p class="text-xs text-slate-400 leading-relaxed">${paper.note}</p>` : ""}
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                                ${
+                                    paper.paperUrl
+                                        ? `<button type="button" onclick="triggerInstantDownload('${encodeURIComponent(paper.paperUrl)}', 'Paper')" class="dl-btn flex-1 py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
+                                               <i class="fa-solid fa-download"></i>
+                                               <span>Download Paper</span>
+                                           </button>`
+                                        : `<span class="flex-1 py-3 px-4 rounded-xl bg-slate-800/70 text-slate-500 text-xs font-bold text-center">Link Missing</span>`
+                                }
+
+                                ${
+                                    paper.markingUrl
+                                        ? `<button type="button" onclick="triggerInstantDownload('${encodeURIComponent(paper.markingUrl)}', 'Marking Scheme')" class="py-3 px-4 rounded-xl bg-slate-900 border border-primary/40 text-primary hover:bg-primary/15 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+                                               <i class="fa-solid fa-check-double"></i>
+                                               <span>Marking</span>
+                                           </button>`
+                                        : ""
+                                }
+                            </div>
+                        </article>
+                    `;
+                })
+                .join("");
+        }
+
+        const searchInput = document.getElementById("paperSearchInput");
+        const clearBtn = document.getElementById("clearSearchBtn");
+
+        searchInput.addEventListener("input", (e) => {
+            if (__guardTriggered) return;
+            searchQuery = e.target.value;
+            clearBtn.classList.toggle("hidden", !searchQuery.trim());
+            renderStore();
+        });
+
+        clearBtn.addEventListener("click", () => {
+            if (__guardTriggered) return;
+            searchInput.value = "";
+            searchQuery = "";
+            clearBtn.classList.add("hidden");
+            renderStore();
+        });
+
+        db.ref(`${DB_ROOT}/categories`).on("value", (snap) => {
+            categoriesMap = snap.exists() ? snap.val() || {} : {};
+            loadedCategories = true;
+            if (currentCategoryId && !categoriesMap[currentCategoryId]) {
+                currentCategoryId = null;
+            }
+            renderStore();
+        });
+
+        db.ref(`${DB_ROOT}/papers`).on("value", (snap) => {
+            papersMap = snap.exists() ? snap.val() || {} : {};
+            loadedPapers = true;
+            renderStore();
+        });
+    </script>
+</body>
+</html>

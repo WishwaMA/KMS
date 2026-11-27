@@ -2,7 +2,7 @@
 <html lang="si" class="scroll-smooth">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="ආදරණීය ගණිතය පන්තිය - K. Malinda Sri Athugalpura Next-Gen LMS Platform" />
     <meta name="author" content="K. Malinda Sri Athugalpura" />
     <meta name="theme-color" content="#00f2fe" />
@@ -55,15 +55,30 @@
     <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
 
     <style>
+        html {
+            scroll-padding-top: 92px;
+            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
             background-color: #0a0c10;
             color: #f1f5f9;
             overflow-x: hidden;
+            overflow-x: clip;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        section[id] {
+            scroll-margin-top: 92px;
         }
 
         .glass-nav {
-            background: rgba(10, 12, 16, 0.85);
+            background: rgba(10, 12, 16, 0.88);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -81,6 +96,12 @@
             transform: translateY(-5px);
             border-color: rgba(0, 242, 254, 0.45);
             box-shadow: 0 20px 40px -15px rgba(0, 242, 254, 0.14);
+        }
+
+        @media (hover: none) {
+            .glass-card:hover {
+                transform: none;
+            }
         }
 
         .text-gradient {
@@ -117,6 +138,10 @@
             color: #00f2fe !important;
         }
 
+        .mobile-bottom-wrap {
+            padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+        }
+
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -132,104 +157,104 @@
         }
     </style>
 </head>
-<body class="selection:bg-primary selection:text-black pb-24 md:pb-0">
+<body class="selection:bg-primary selection:text-black pb-28 md:pb-0">
 
     <!-- Optional Quick Intro Splash -->
     <div id="introSplash" class="fixed inset-0 z-[100] bg-[#0a0c10]/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center transition-opacity duration-500">
         <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-primary to-secondary text-black flex items-center justify-center text-3xl font-black mb-4 shadow-xl shadow-primary/25 animate-bounce">
             <i class="fa-solid fa-shapes"></i>
         </div>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-white mb-1">ආද❤️ණීය ගණිතය පන්තිය</h2>
-        <p class="text-slate-400 text-sm mb-6">K. Malinda Sri Athugalpura • Next-Gen LMS</p>
-        <div class="w-56 h-1.5 bg-slate-800 rounded-full overflow-hidden mb-5">
+        <h2 class="text-xl sm:text-3xl font-extrabold text-white mb-1">ආද❤️ණීය ගණිතය පන්තිය</h2>
+        <p class="text-slate-400 text-xs sm:text-sm mb-6">K. Malinda Sri Athugalpura • Next-Gen LMS</p>
+        <div class="w-48 sm:w-56 h-1.5 bg-slate-800 rounded-full overflow-hidden mb-5">
             <div id="splashBar" class="h-full w-0 bg-gradient-to-r from-primary to-secondary transition-all duration-150"></div>
         </div>
-        <button type="button" id="skipSplashBtn" class="text-xs font-bold text-primary hover:underline">
+        <button type="button" id="skipSplashBtn" class="text-xs font-bold text-primary hover:underline px-3 py-1.5">
             Skip Intro →
         </button>
     </div>
 
     <!-- Header Navigation -->
-    <header class="fixed top-3 left-0 right-0 z-50 px-3 sm:px-4 max-w-7xl mx-auto">
-        <nav class="glass-nav rounded-2xl-custom px-4 sm:px-6 py-3 flex items-center justify-between shadow-2xl gap-2">
-            <a href="#home" class="flex items-center gap-2.5 shrink-0">
-                <img src="pic2.jpg" alt="Logo" class="w-10 h-10 rounded-xl object-cover border border-primary/40 shadow-lg shadow-primary/15" />
-                <span class="text-base sm:text-xl font-extrabold text-white tracking-tight">
-                    ආද❤️ණීය <span class="text-gradient">ගණිතය</span>
+    <header class="fixed top-2 sm:top-3 left-0 right-0 z-50 px-2.5 sm:px-4 max-w-7xl mx-auto">
+        <nav class="glass-nav rounded-2xl-custom px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between shadow-2xl gap-2 min-w-0">
+            <a href="#home" class="flex items-center gap-2 min-w-0 flex-1 lg:flex-initial">
+                <img src="pic2.jpg" alt="Logo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover border border-primary/40 shadow-lg shadow-primary/15 shrink-0" />
+                <span class="text-xs xs:text-sm sm:text-lg md:text-xl font-extrabold text-white tracking-tight truncate">
+                    ආද❤️ණීය <span class="text-gradient">ගණිතය පන්තිය</span>
                 </span>
             </a>
 
-            <div class="hidden lg:flex items-center gap-6 font-semibold text-sm text-slate-300">
-                <a href="#home" data-nav="home" class="nav-link-item active-nav hover:text-primary transition">Home</a>
-                <a href="#services" data-nav="services" class="nav-link-item hover:text-primary transition">Services</a>
-                <a href="#about" data-nav="about" class="nav-link-item hover:text-primary transition">About</a>
-                <a href="#videos" data-nav="videos" class="nav-link-item hover:text-primary transition">Recordings</a>
-                <a href="#portfolio" data-nav="portfolio" class="nav-link-item hover:text-primary transition">Portfolio</a>
-                <a href="#contact" data-nav="contact" class="nav-link-item hover:text-primary transition">Contact</a>
+            <div class="hidden lg:flex items-center gap-6 font-semibold text-sm text-slate-300 shrink-0">
+                <a href="#home" data-nav="home" class="nav-link-item active-nav hover:text-primary transition whitespace-nowrap">Home</a>
+                <a href="#services" data-nav="services" class="nav-link-item hover:text-primary transition whitespace-nowrap">Services</a>
+                <a href="#about" data-nav="about" class="nav-link-item hover:text-primary transition whitespace-nowrap">About</a>
+                <a href="#videos" data-nav="videos" class="nav-link-item hover:text-primary transition whitespace-nowrap">Recordings</a>
+                <a href="#portfolio" data-nav="portfolio" class="nav-link-item hover:text-primary transition whitespace-nowrap">Portfolio</a>
+                <a href="#contact" data-nav="contact" class="nav-link-item hover:text-primary transition whitespace-nowrap">Contact</a>
             </div>
 
-            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                <button type="button" id="openLoginBtn" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-xs sm:text-sm shadow-lg shadow-primary/25 hover:scale-[1.03] active:scale-[0.98] transition flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                <button type="button" id="openLoginBtn" class="px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-xs sm:text-sm shadow-lg shadow-primary/25 hover:scale-[1.03] active:scale-[0.98] transition flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-right-to-bracket"></i>
                     <span>Login</span>
                 </button>
 
-                <button type="button" id="headerInstallBtn" aria-label="Install App" title="Install LMS App" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-800/90 border border-slate-700 text-primary flex items-center justify-center hover:bg-slate-700 transition">
-                    <i class="fa-solid fa-download text-sm"></i>
+                <button type="button" id="headerInstallBtn" aria-label="Install App" title="Install LMS App" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-800/90 border border-slate-700 text-primary flex items-center justify-center hover:bg-slate-700 transition shrink-0">
+                    <i class="fa-solid fa-download text-xs sm:text-sm"></i>
                 </button>
             </div>
         </nav>
     </header>
 
-    <main>
+    <main id="mainPortalContainer" class="min-w-0">
         <!-- Hero Section -->
-        <section id="home" class="relative pt-32 md:pt-44 pb-20 px-4 max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6 text-center lg:text-left reveal">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-primary/30 text-primary text-xs font-bold uppercase tracking-wider">
-                        <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
-                        ප්‍රතිඵල මතම හැඩවෙන • Next-Gen LMS
+        <section id="home" class="relative pt-28 sm:pt-32 md:pt-44 pb-16 sm:pb-20 px-4 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+                <div class="space-y-5 sm:space-y-6 text-center lg:text-left reveal min-w-0">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/90 border border-primary/30 text-primary text-[11px] sm:text-xs font-bold uppercase tracking-wider max-w-full">
+                        <span class="w-2 h-2 rounded-full bg-primary animate-ping shrink-0"></span>
+                        <span class="truncate">ප්‍රතිඵල මතම හැඩවෙන • Next-Gen LMS</span>
                     </div>
 
-                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight">
+                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight break-words">
                         ආද❤️ණීය <br />
                         <span class="text-gradient">ගණිතය පන්තිය</span>
                     </h1>
 
-                    <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    <p class="text-sm sm:text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                         සියලුම Recordings, Live Zoom Classes, Paper Discussions සහ ශිෂ්‍යත්ව / සා.පෙළ සම්මන්ත්‍රණ එකම modern platform එකකින් ලබාගන්න.
                     </p>
 
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
-                        <button type="button" id="heroLoginBtn" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold shadow-xl shadow-primary/25 hover:scale-[1.02] active:scale-[0.98] transition flex items-center justify-center gap-2">
+                    <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+                        <button type="button" id="heroLoginBtn" class="w-full sm:w-auto px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold shadow-xl shadow-primary/25 hover:scale-[1.02] active:scale-[0.98] transition flex items-center justify-center gap-2 text-sm sm:text-base">
                             <i class="fa-solid fa-user-check"></i>
                             <span>Student Portal Login</span>
                         </button>
 
-                        <a href="#videos" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-slate-900/90 border border-slate-700 text-white font-bold hover:border-primary/50 hover:text-primary transition flex items-center justify-center gap-2">
+                        <a href="#videos" class="w-full sm:w-auto px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-slate-900/90 border border-slate-700 text-white font-bold hover:border-primary/50 hover:text-primary transition flex items-center justify-center gap-2 text-sm sm:text-base">
                             <i class="fa-solid fa-circle-play text-primary"></i>
                             <span>Recordings බලන්න</span>
                         </a>
 
-                        <a href="#contact" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-slate-200 font-bold hover:bg-slate-800 transition flex items-center justify-center gap-2">
+                        <a href="#contact" class="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-slate-200 font-bold hover:bg-slate-800 transition flex items-center justify-center gap-2 text-sm sm:text-base">
                             <i class="fa-solid fa-comments text-secondary"></i>
                             <span>සම්බන්ධ වන්න</span>
                         </a>
                     </div>
                 </div>
 
-                <div class="relative flex justify-center reveal">
-                    <div class="absolute w-72 h-72 md:w-96 md:h-96 bg-primary/20 rounded-full blur-3xl -z-10 animate-pulse"></div>
-                    <div class="relative w-72 h-80 sm:w-80 sm:h-96 rounded-2xl-custom p-3 glass-card shadow-2xl float-slow">
+                <div class="relative flex justify-center reveal pb-6 sm:pb-4 min-w-0">
+                    <div class="absolute w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 bg-primary/20 rounded-full blur-3xl -z-10 animate-pulse"></div>
+                    <div class="relative w-64 h-76 sm:w-80 sm:h-96 rounded-2xl-custom p-2.5 sm:p-3 glass-card shadow-2xl float-slow">
                         <img src="pic2.jpg" alt="K. Malinda Sri Athugalpura" class="w-full h-full object-cover rounded-xl-custom border border-slate-700/80" />
 
-                        <div class="absolute -bottom-5 -left-4 sm:-left-6 glass-card px-4 py-3 rounded-2xl shadow-xl border border-slate-700/70 flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-xl bg-primary/20 text-primary flex items-center justify-center font-bold text-lg">
+                        <div class="absolute -bottom-4 left-2 right-2 sm:-bottom-5 sm:-left-6 sm:right-auto glass-card px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl shadow-xl border border-slate-700/70 flex items-center gap-2.5 sm:gap-3">
+                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-primary/20 text-primary flex items-center justify-center font-bold text-base sm:text-lg shrink-0">
                                 <i class="fa-solid fa-graduation-cap"></i>
                             </div>
-                            <div class="text-left">
-                                <p class="text-[11px] text-slate-400 font-semibold">Mathematics Lecturer</p>
-                                <p class="text-xs sm:text-sm font-extrabold text-white">K. Malinda Sri Athugalpura</p>
+                            <div class="text-left min-w-0">
+                                <p class="text-[10px] sm:text-[11px] text-slate-400 font-semibold truncate">Mathematics Lecturer</p>
+                                <p class="text-xs sm:text-sm font-extrabold text-white truncate">K. Malinda Sri Athugalpura</p>
                             </div>
                         </div>
                     </div>
@@ -238,25 +263,25 @@
         </section>
 
         <!-- 1. Services & Facilities Section -->
-        <section id="services" class="py-20 px-4 max-w-7xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3 reveal">
+        <section id="services" class="py-16 sm:py-20 px-4 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-3 reveal">
                 <span id="servicesBadge" class="text-xs font-bold text-primary uppercase tracking-widest">Services & Facilities</span>
-                <h2 id="servicesHeading" class="text-3xl md:text-4xl font-extrabold text-white">අපගේ විශේෂාංග හා සේවාවන්</h2>
+                <h2 id="servicesHeading" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">අපගේ විශේෂාංග හා සේවාවන්</h2>
                 <p id="servicesSubheading" class="text-slate-400 text-sm sm:text-base">ඔබගේ ඉගෙනුම් කටයුතු පහසු සහ සාර්ථක කරන පහසුකම් හා සම්මන්ත්‍රණ</p>
             </div>
 
-            <div id="featuresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12"></div>
+            <div id="featuresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-10 sm:mb-12"></div>
 
-            <div id="seminarsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal"></div>
+            <div id="seminarsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 reveal"></div>
 
             <!-- Expandable Thinetha Gallery Panel -->
-            <div id="thinethaPanel" class="hidden mt-8 glass-card p-6 sm:p-8 rounded-2xl-custom border border-primary/30">
+            <div id="thinethaPanel" class="hidden mt-8 glass-card p-5 sm:p-8 rounded-2xl-custom border border-primary/30">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                    <div>
+                    <div class="min-w-0">
                         <span id="thinethaBadge" class="text-xs font-bold text-primary uppercase tracking-widest">Scholarship Seminars</span>
-                        <h3 id="thinethaTitle" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">තිනෙත අධ්‍යාපන සත්කාරය</h3>
+                        <h3 id="thinethaTitle" class="text-xl sm:text-3xl font-extrabold text-white mt-1">තිනෙත අධ්‍යාපන සත්කාරය</h3>
                     </div>
-                    <button type="button" id="closeThinethaBtn" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white text-xs font-bold">
+                    <button type="button" id="closeThinethaBtn" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white text-xs font-bold shrink-0">
                         <i class="fa-solid fa-xmark me-1"></i> Close
                     </button>
                 </div>
@@ -265,30 +290,30 @@
         </section>
 
         <!-- 2. About Tutor Section -->
-        <section id="about" class="py-20 px-4 max-w-7xl mx-auto">
-            <div class="glass-card p-7 sm:p-10 md:p-14 rounded-2xl-custom shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
-                <div class="lg:col-span-4 flex flex-col items-center text-center">
-                    <div class="w-full max-w-xs h-80 sm:h-96 rounded-2xl overflow-hidden border border-slate-700 shadow-lg">
+        <section id="about" class="py-16 sm:py-20 px-4 max-w-7xl mx-auto">
+            <div class="glass-card p-5 sm:p-10 md:p-14 rounded-2xl-custom shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center reveal">
+                <div class="lg:col-span-4 flex flex-col items-center text-center min-w-0">
+                    <div class="w-full max-w-xs h-72 sm:h-96 rounded-2xl overflow-hidden border border-slate-700 shadow-lg">
                         <img src="aboutpropic.jpg" alt="K. Malinda Sri Athugalpura" class="w-full h-full object-cover" />
                     </div>
-                    <h3 id="aboutTutorNameCard" class="text-xl font-extrabold text-primary mt-4">K. Malinda Sri Athugalpura</h3>
+                    <h3 id="aboutTutorNameCard" class="text-lg sm:text-xl font-extrabold text-primary mt-4">K. Malinda Sri Athugalpura</h3>
                     <p id="aboutQualification" class="text-xs text-slate-400 mt-1">B.Sc. Eng (Civil - Open University) • Mathematics Tutor</p>
 
-                    <div id="aboutStatsGrid" class="grid grid-cols-3 gap-3 w-full max-w-xs mt-5"></div>
+                    <div id="aboutStatsGrid" class="grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-xs mt-5"></div>
                 </div>
 
-                <div class="lg:col-span-8 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+                <div class="lg:col-span-8 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed min-w-0">
                     <span id="aboutBadge" class="text-xs font-bold text-primary tracking-widest uppercase">About Tutor</span>
-                    <h2 id="aboutHeading" class="text-3xl sm:text-4xl font-extrabold text-white">ගුරුතුමා පිළිබඳ විස්තර</h2>
+                    <h2 id="aboutHeading" class="text-2xl sm:text-4xl font-extrabold text-white">ගුරුතුමා පිළිබඳ විස්තර</h2>
 
                     <div id="aboutParagraphs" class="space-y-4"></div>
 
                     <div id="aboutHighlights" class="flex flex-wrap gap-2 pt-1"></div>
 
                     <div class="pt-3 flex flex-wrap items-center gap-4">
-                        <img id="aboutBadgeImg" src="pic1.jpg" alt="K. Malinda Sir" class="w-16 h-16 rounded-2xl object-cover border border-slate-700" />
-                        <div>
-                            <p id="aboutMottoTop" class="text-white font-bold text-sm">I AM NOT DESIGNED TO COME 2nd OR 3rd</p>
+                        <img id="aboutBadgeImg" src="pic1.jpg" alt="K. Malinda Sir" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-slate-700 shrink-0" />
+                        <div class="min-w-0">
+                            <p id="aboutMottoTop" class="text-white font-bold text-xs sm:text-sm">I AM NOT DESIGNED TO COME 2nd OR 3rd</p>
                             <p id="aboutMottoBottom" class="text-primary font-extrabold text-xs tracking-wide uppercase">I AM DESIGNED TO WIN</p>
                         </div>
                     </div>
@@ -297,22 +322,29 @@
         </section>
 
         <!-- 3. Recordings & 4. Featured Videos Section -->
-        <section id="videos" class="py-20 px-4 max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal">
+        <section id="videos" class="py-16 sm:py-20 px-4 max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-4 reveal">
                 <div>
                     <span id="recordingsBadge" class="text-xs font-bold text-primary uppercase tracking-widest">Class Recordings</span>
-                    <h2 id="recordingsHeading" class="text-3xl md:text-4xl font-extrabold text-white mt-1">පාඩම් Recordings</h2>
+                    <h2 id="recordingsHeading" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mt-1">පාඩම් Recordings</h2>
                     <p id="recordingsSubheading" class="text-slate-400 mt-1 text-sm sm:text-base">ඔබට අවශ්‍ය පාඩම තෝරාගෙන නැරඹීම ආරම්භ කරන්න.</p>
                 </div>
                 <div class="w-full md:w-72">
                     <div class="relative">
                         <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                        <input type="text" id="lessonSearch" placeholder="පාඩම සොයන්න (උදා: භාග)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary" />
+                        <input type="text" id="lessonSearch" placeholder="පාඩම සොයන්න (උදා: භාග)..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary" />
                     </div>
                 </div>
             </div>
 
-            <div id="recordingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16"></div>
+            <div id="recordingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-10 sm:mb-16"></div>
+
+            <a href="papers.html" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold shadow-xl shadow-primary/25 hover:scale-[1.03] active:scale-[0.98] transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                <i class="fa-solid fa-file-pdf"></i>
+                <span>Free Papers Store</span>
+            </a>
+
+            <div class="h-10 sm:h-12"></div>
 
             <!-- Featured Videos -->
             <div class="reveal">
@@ -320,54 +352,54 @@
                     <h3 id="featuredHeading" class="text-2xl sm:text-3xl font-extrabold text-white">Featured Videos</h3>
                     <p id="featuredSubheading" class="text-slate-400 text-sm mt-1">You can get more thing from this</p>
                 </div>
-                <div id="featuredVideosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+                <div id="featuredVideosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6"></div>
             </div>
         </section>
 
         <!-- 5. Portfolio & 6. Institutes Section -->
-        <section id="portfolio" class="py-20 px-4 max-w-7xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-12 space-y-2 reveal">
+        <section id="portfolio" class="py-16 sm:py-20 px-4 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-2 reveal">
                 <span id="portfolioBadge" class="text-xs font-bold text-primary uppercase tracking-widest">Gallery & Institutes</span>
-                <h2 id="portfolioHeading" class="text-3xl md:text-4xl font-extrabold text-white">Portfolio</h2>
-                <p id="portfolioTagline" class="text-slate-400 text-sm sm:text-base">
+                <h2 id="portfolioHeading" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">Portfolio</h2>
+                <p id="portfolioTagline" class="text-slate-400 text-xs sm:text-base">
                     I AM NOT DESIGNED TO COME 2nd OR 3rd <strong class="text-primary">I AM DESIGNED TO WIN</strong>
                 </p>
             </div>
 
-            <div id="portfolioGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 mb-16 reveal"></div>
+            <div id="portfolioGrid" class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 mb-12 sm:mb-16 reveal"></div>
 
             <!-- Institutes -->
-            <div class="glass-card p-8 rounded-2xl-custom text-center reveal">
+            <div class="glass-card p-6 sm:p-8 rounded-2xl-custom text-center reveal">
                 <h3 id="institutesHeading" class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Institutes</h3>
-                <p id="institutesSubheading" class="text-slate-400 text-sm max-w-xl mx-auto mb-6">
+                <p id="institutesSubheading" class="text-slate-400 text-xs sm:text-sm max-w-xl mx-auto mb-6">
                     Welcome to one of the leading Mathematics tuition institutes, where excellence meets experience.
                 </p>
-                <div id="institutesGrid" class="flex flex-wrap items-center justify-center gap-6"></div>
+                <div id="institutesGrid" class="flex flex-wrap items-center justify-center gap-4 sm:gap-6"></div>
             </div>
         </section>
 
         <!-- Mobile App Download Banner -->
-        <section class="py-16 px-4 max-w-7xl mx-auto">
-            <div class="rounded-2xl-custom bg-gradient-to-r from-slate-900 via-slate-900 to-slate-800 border border-slate-700 p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center shadow-2xl reveal">
-                <div class="space-y-4">
-                    <span class="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-bold uppercase tracking-wider">
+        <section class="py-12 sm:py-16 px-4 max-w-7xl mx-auto">
+            <div class="rounded-2xl-custom bg-gradient-to-r from-slate-900 via-slate-900 to-slate-800 border border-slate-700 p-6 sm:p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center shadow-2xl reveal">
+                <div class="space-y-4 text-center md:text-left">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-bold uppercase tracking-wider">
                         Mobile App Available
                     </span>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                    <h2 class="text-xl sm:text-3xl md:text-4xl font-extrabold text-white leading-tight">
                         WebMaths LMS App එක Phone එකට ලබාගන්න
                     </h2>
-                    <p class="text-slate-300 text-sm sm:text-base">
+                    <p class="text-slate-300 text-xs sm:text-base">
                         Browser එකෙන් පන්ති වලට යනවා වෙනුවට direct App එකක් ලෙස භාවිත කර පහසුවෙන්ම Live Classes සහ Recordings ලබාගන්න.
                     </p>
-                    <div class="pt-2">
-                        <button type="button" id="bottomInstallBtn" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold shadow-lg shadow-primary/20 hover:scale-105 transition inline-flex items-center gap-2">
+                    <div class="pt-2 flex justify-center md:justify-start">
+                        <button type="button" id="bottomInstallBtn" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold shadow-lg shadow-primary/20 hover:scale-105 transition inline-flex items-center justify-center gap-2 text-sm">
                             <i class="fa-solid fa-download"></i>
                             <span>Install App Now</span>
                         </button>
                     </div>
                 </div>
                 <div class="flex justify-center">
-                    <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-3xl bg-primary/10 border border-primary/30 text-primary flex items-center justify-center text-4xl sm:text-6xl shadow-2xl float-slow">
+                    <div class="w-20 h-20 sm:w-32 sm:h-32 rounded-3xl bg-primary/10 border border-primary/30 text-primary flex items-center justify-center text-3xl sm:text-6xl shadow-2xl float-slow">
                         <i class="fa-solid fa-mobile-screen-button"></i>
                     </div>
                 </div>
@@ -375,22 +407,22 @@
         </section>
 
         <!-- 7. Contact & Social Section -->
-        <section id="contact" class="py-20 px-4 max-w-7xl mx-auto text-center">
-            <div class="max-w-2xl mx-auto mb-12 reveal">
+        <section id="contact" class="py-16 sm:py-20 px-4 max-w-7xl mx-auto text-center">
+            <div class="max-w-2xl mx-auto mb-10 sm:mb-12 reveal">
                 <span id="contactBadge" class="text-xs font-bold text-primary uppercase tracking-widest">Contact</span>
-                <h2 id="contactHeading" class="text-3xl md:text-4xl font-extrabold text-white mt-1">අප හා සම්බන්ධ වන්න</h2>
-                <p id="contactSubheading" class="text-slate-400 mt-2 text-sm sm:text-base">Let's work together! පහත Social Media මඟින් සෘජුවම ගුරුතුමා හා සම්බන්ධ විය හැක.</p>
+                <h2 id="contactHeading" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mt-1">අප හා සම්බන්ධ වන්න</h2>
+                <p id="contactSubheading" class="text-slate-400 mt-2 text-xs sm:text-base">Let's work together! පහත Social Media මඟින් සෘජුවම ගුරුතුමා හා සම්බන්ධ විය හැක.</p>
             </div>
 
-            <div id="socialGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 reveal"></div>
+            <div id="socialGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4 reveal"></div>
         </section>
     </main>
 
     <!-- Footer -->
     <footer class="bg-slate-950 border-t border-slate-800/90 text-slate-400 py-10 px-4">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-center sm:text-left">
             <p>© <span id="footerYear">2026</span> ආද❤️ණීය ගණිතය පන්තිය. All rights reserved.</p>
-            <div id="footerLinks" class="flex flex-wrap items-center justify-center gap-4 text-xs"></div>
+            <div id="footerLinks" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs"></div>
         </div>
         <div class="max-w-7xl mx-auto mt-6 pt-3 border-t border-slate-900/80 flex justify-center">
             <a href="admin1.html" class="text-[10px] text-slate-600 hover:text-slate-400 transition tracking-wide">
@@ -400,43 +432,43 @@
     </footer>
 
     <!-- Mobile Bottom Navigation Bar -->
-    <div class="md:hidden fixed bottom-3 left-3 right-3 z-50">
-        <div class="glass-nav rounded-2xl-custom px-3 py-2.5 shadow-2xl flex items-center justify-between border border-slate-800">
-            <a href="#home" data-mobile="home" class="mobile-nav-item active-mobile flex flex-col items-center text-slate-400 text-[11px] font-bold gap-0.5 px-2">
-                <i class="fa-solid fa-house text-base"></i>
-                <span>Home</span>
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 px-2.5 pt-1 mobile-bottom-wrap pointer-events-none">
+        <div class="glass-nav rounded-2xl-custom px-1.5 py-2 shadow-2xl flex items-center justify-between border border-slate-800 pointer-events-auto gap-0.5">
+            <a href="#home" data-mobile="home" class="mobile-nav-item active-mobile flex-1 min-w-0 flex flex-col items-center justify-center text-slate-400 text-[10px] font-bold gap-0.5 py-1 rounded-xl">
+                <i class="fa-solid fa-house text-sm"></i>
+                <span class="truncate max-w-full">Home</span>
             </a>
-            <a href="#about" data-mobile="about" class="mobile-nav-item flex flex-col items-center text-slate-400 text-[11px] font-medium gap-0.5 px-2">
-                <i class="fa-solid fa-user text-base"></i>
-                <span>About</span>
+            <a href="#about" data-mobile="about" class="mobile-nav-item flex-1 min-w-0 flex flex-col items-center justify-center text-slate-400 text-[10px] font-medium gap-0.5 py-1 rounded-xl">
+                <i class="fa-solid fa-user text-sm"></i>
+                <span class="truncate max-w-full">About</span>
             </a>
-            <a href="#videos" data-mobile="videos" class="mobile-nav-item flex flex-col items-center text-slate-400 text-[11px] font-medium gap-0.5 px-2">
-                <i class="fa-solid fa-circle-play text-base"></i>
-                <span>Lessons</span>
+            <a href="#videos" data-mobile="videos" class="mobile-nav-item flex-1 min-w-0 flex flex-col items-center justify-center text-slate-400 text-[10px] font-medium gap-0.5 py-1 rounded-xl">
+                <i class="fa-solid fa-circle-play text-sm"></i>
+                <span class="truncate max-w-full">Lessons</span>
             </a>
-            <button type="button" id="mobileLoginBtn" class="flex flex-col items-center text-primary text-[11px] font-extrabold gap-0.5 px-2">
-                <i class="fa-solid fa-right-to-bracket text-base"></i>
-                <span>Login</span>
+            <button type="button" id="mobileLoginBtn" class="flex-1 min-w-0 flex flex-col items-center justify-center text-primary text-[10px] font-extrabold gap-0.5 py-1 rounded-xl">
+                <i class="fa-solid fa-right-to-bracket text-sm"></i>
+                <span class="truncate max-w-full">Login</span>
             </button>
-            <a href="#contact" data-mobile="contact" class="mobile-nav-item flex flex-col items-center text-slate-400 text-[11px] font-medium gap-0.5 px-2">
-                <i class="fa-solid fa-envelope text-base"></i>
-                <span>Contact</span>
+            <a href="#contact" data-mobile="contact" class="mobile-nav-item flex-1 min-w-0 flex flex-col items-center justify-center text-slate-400 text-[10px] font-medium gap-0.5 py-1 rounded-xl">
+                <i class="fa-solid fa-envelope text-sm"></i>
+                <span class="truncate max-w-full">Contact</span>
             </a>
         </div>
     </div>
 
     <!-- STUDENT LOGIN MODAL -->
-    <div id="loginModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
-        <div class="glass-card w-full max-w-md rounded-2xl-custom p-6 sm:p-8 border border-slate-700 shadow-2xl relative">
-            <button type="button" id="closeLoginModal" aria-label="Close Login Modal" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center absolute top-5 right-5">
+    <div id="loginModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md overflow-y-auto">
+        <div class="glass-card w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl-custom p-5 sm:p-8 border border-slate-700 shadow-2xl relative my-auto">
+            <button type="button" id="closeLoginModal" aria-label="Close Login Modal" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center absolute top-4 right-4 sm:top-5 sm:right-5">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <div class="text-center mb-6">
+            <div class="text-center mb-6 pr-6">
                 <div class="w-12 h-12 rounded-2xl bg-primary/15 text-primary flex items-center justify-center text-xl mx-auto mb-3">
                     <i class="fa-solid fa-lock"></i>
                 </div>
-                <h3 class="text-2xl font-extrabold text-white">Student Log In</h3>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white">Student Log In</h3>
                 <p class="text-xs text-slate-400 mt-1">ඔබගේ Student ID සහ Passcode ඇතුළත් කර පිවිසෙන්න</p>
             </div>
 
@@ -464,22 +496,22 @@
                 </button>
             </form>
 
-            <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between gap-2 text-xs text-slate-400">
                 <span>අලුත් ශිෂ්‍යයෙක්ද?</span>
-                <a id="registerFormLink" href="https://forms.gle/DhSjAM4CR2kmM5ur9" target="_blank" class="text-primary font-bold hover:underline">Register Here →</a>
+                <a id="registerFormLink" href="https://forms.gle/DhSjAM4CR2kmM5ur9" target="_blank" class="text-primary font-bold hover:underline shrink-0">Register Here →</a>
             </div>
         </div>
     </div>
 
     <!-- PWA INSTALL MODAL -->
-    <div id="pwaModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
-        <div class="glass-card w-full max-w-md rounded-2xl-custom p-6 sm:p-8 border border-slate-700 shadow-2xl relative text-center">
-            <button type="button" id="closePwaModal" aria-label="Close PWA Modal" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center absolute top-5 right-5">
+    <div id="pwaModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md overflow-y-auto">
+        <div class="glass-card w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl-custom p-5 sm:p-8 border border-slate-700 shadow-2xl relative text-center my-auto">
+            <button type="button" id="closePwaModal" aria-label="Close PWA Modal" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center absolute top-4 right-4 sm:top-5 sm:right-5">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
             <img src="pic2.jpg" alt="App Icon" class="w-20 h-20 rounded-2xl object-cover mx-auto mb-3 border border-primary/40 shadow-lg" />
-            <h3 class="text-xl font-extrabold text-white">WebMaths LMS App</h3>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">WebMaths LMS App</h3>
             <p class="text-xs text-slate-400 mt-1 mb-5">ආදරණීය ගණිතය පන්තිය - K. Malinda Sri Athugalpura</p>
 
             <div class="text-left text-xs text-slate-300 bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-2 mb-6">
@@ -494,11 +526,113 @@
     </div>
 
     <script>
+        let __secLocked = false;
+        let __liveContentRef = null;
+
+        function buildFakeDecodedStream() {
+            const blocks = [
+                "0x7A4F91C0::DECODE_FAULT//STREAM_POISONED::#991A_ERR",
+                "4E1B88D2::CRC_CHECK_FAILED::[DECOY_FRAME_0xFF00]",
+                "C290E5A7::BAD_TOKEN_MAP::STREAM_SCRAMBLED_904",
+                "88F3109E::NULL_POINTER_DECODE::0xDEAD0000BEEF"
+            ];
+            let res = "";
+            for (let i = 0; i < 6; i++) {
+                const token = Math.random().toString(16).slice(2, 10).toUpperCase();
+                res += `${blocks[i % blocks.length]}_${token} • `;
+            }
+            return res.slice(0, -3);
+        }
+
+        function lockAndDecodeFakeView() {
+            if (__secLocked) return;
+            __secLocked = true;
+
+            try {
+                if (__liveContentRef && typeof __liveContentRef.off === "function") {
+                    __liveContentRef.off();
+                }
+            } catch (_) {}
+
+            try {
+                window.DEFAULT_SITE_CONTENT = null;
+            } catch (_) {}
+
+            const mainEl = document.getElementById("mainPortalContainer");
+            if (mainEl) {
+                mainEl.innerHTML = `
+                    <section class="pt-32 pb-20 px-4 max-w-5xl mx-auto">
+                        <div class="glass-card rounded-2xl-custom p-6 sm:p-10 font-mono text-xs sm:text-sm text-amber-300 space-y-4 break-all">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                                <span class="font-bold text-red-400">[STREAM_DECODE_0x00F2FE]</span>
+                                <span class="text-slate-500">INTEGRITY: POISONED</span>
+                            </div>
+                            <p class="leading-relaxed text-slate-300">${buildFakeDecodedStream()}</p>
+                            <p class="leading-relaxed text-cyan-300/80">${buildFakeDecodedStream()}</p>
+                            <p class="text-[11px] text-slate-500 pt-2">
+                                Decoy decode buffer active. Refresh page to restore session.
+                            </p>
+                        </div>
+                    </section>
+                `;
+            }
+        }
+
+        document.addEventListener("contextmenu", (e) => {
+            e.preventDefault();
+            lockAndDecodeFakeView();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            const k = (e.key || "").toLowerCase();
+            if (
+                e.key === "F12" ||
+                (e.ctrlKey && e.shiftKey && ["i", "j", "c", "k"].includes(k)) ||
+                (e.ctrlKey && ["u", "s"].includes(k)) ||
+                (e.metaKey && e.altKey && ["i", "j", "c"].includes(k))
+            ) {
+                e.preventDefault();
+                e.stopPropagation();
+                lockAndDecodeFakeView();
+                return false;
+            }
+        }, true);
+
+        setInterval(() => {
+            const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+            if (isTouchDevice) return;
+            const dw = Math.abs(window.outerWidth - window.innerWidth) > 160;
+            const dh = Math.abs(window.outerHeight - window.innerHeight) > 160;
+            if (dw || dh) {
+                lockAndDecodeFakeView();
+            }
+        }, 1200);
+
         function deepClone(obj) {
             if (typeof structuredClone === "function") {
                 return structuredClone(obj);
             }
             return JSON.parse(JSON.stringify(obj));
+        }
+
+        function xEnc(str) {
+            const key = 0x5A;
+            return Array.from(String(str || ""))
+                .map((ch) => ((ch.charCodeAt(0) ^ key) & 0xff).toString(16).padStart(2, "0"))
+                .join("");
+        }
+
+        function xDec(hex) {
+            if (!hex || typeof hex !== "string") return "";
+            const key = 0x5A;
+            let out = "";
+            for (let i = 0; i < hex.length; i += 2) {
+                const byte = parseInt(hex.slice(i, i + 2), 16);
+                if (!Number.isNaN(byte)) {
+                    out += String.fromCharCode((byte ^ key) & 0xff);
+                }
+            }
+            return out;
         }
 
         const FIREBASE_CONFIG = {
@@ -712,6 +846,7 @@
 
         const thinethaPanel = document.getElementById("thinethaPanel");
         function setThinethaOpen(open) {
+            if (__secLocked) return;
             thinethaPanel.classList.toggle("hidden", !open);
             document.querySelectorAll(".thinetha-btn-label").forEach((el) => {
                 el.textContent = open ? "සඟවන්න" : "සම්මන්ත්‍රණ බලන්න";
@@ -721,6 +856,7 @@
         document.getElementById("closeThinethaBtn").addEventListener("click", () => setThinethaOpen(false));
 
         function renderServices() {
+            if (__secLocked) return;
             const s = activeSiteContent.services;
             document.getElementById("servicesBadge").textContent = s.badge;
             document.getElementById("servicesHeading").textContent = s.heading;
@@ -736,17 +872,19 @@
                         ? `<img src="${f.image}" alt="${f.title}" class="w-10 h-10 object-contain rounded-lg" />`
                         : `<i class="${f.icon || "fa-solid fa-star"}"></i>`;
                     const isLoginAction = f.linkUrl === "#login";
+                    const safeHref = isLoginAction ? "javascript:void(0)" : (f.linkUrl || "#contact");
+                    const encodedTarget = xEnc(safeHref);
                     const actionAttr = isLoginAction
                         ? `href="javascript:void(0)" data-action="login"`
-                        : `href="${f.linkUrl || "#contact"}"`;
+                        : `href="javascript:void(0)" data-sec-href="${encodedTarget}"`;
 
                     return `
-                        <div class="glass-card p-7 rounded-2xl-custom group flex flex-col justify-between">
+                        <div class="glass-card p-6 sm:p-7 rounded-2xl-custom group flex flex-col justify-between min-w-0">
                             <div>
                                 <div class="w-14 h-14 rounded-2xl ${cls.box} flex items-center justify-center text-2xl mb-5 transition">
                                     ${iconHtml}
                                 </div>
-                                <h3 class="text-xl font-bold text-white mb-2">${f.title}</h3>
+                                <h3 class="text-lg sm:text-xl font-bold text-white mb-2">${f.title}</h3>
                                 <p class="text-sm text-slate-400 mb-5">${f.description}</p>
                             </div>
                             <a ${actionAttr} class="inline-flex items-center ${cls.link} font-bold text-sm gap-2">
@@ -761,11 +899,24 @@
                 btn.addEventListener("click", () => toggleModal(loginModal, true));
             });
 
+            featuresGrid.querySelectorAll("[data-sec-href]").forEach((linkEl) => {
+                linkEl.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    const dest = xDec(linkEl.getAttribute("data-sec-href"));
+                    if (dest && dest.startsWith("#")) {
+                        const targetSec = document.querySelector(dest);
+                        if (targetSec) targetSec.scrollIntoView({ behavior: "smooth" });
+                    } else if (dest) {
+                        window.location.href = dest;
+                    }
+                });
+            });
+
             const seminarsGrid = document.getElementById("seminarsGrid");
             seminarsGrid.innerHTML = s.seminars
                 .map((sem, idx) => {
                     const btnHtml = sem.hasThinethaGallery
-                        ? `<button type="button" data-thinetha-toggle="true" class="px-5 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-bold text-sm shrink-0 hover:opacity-90 transition">
+                        ? `<button type="button" data-thinetha-toggle="true" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-bold text-sm shrink-0 hover:opacity-90 transition">
                                <span class="thinetha-btn-label">${thinethaPanel.classList.contains("hidden") ? "සම්මන්ත්‍රණ බලන්න" : "සඟවන්න"}</span>
                            </button>`
                         : `<div class="w-12 h-12 rounded-2xl bg-secondary/15 text-secondary flex items-center justify-center text-xl shrink-0">
@@ -773,10 +924,10 @@
                            </div>`;
 
                     return `
-                        <div class="glass-card p-7 rounded-2xl-custom flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div>
+                        <div class="glass-card p-6 sm:p-7 rounded-2xl-custom flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
+                            <div class="min-w-0">
                                 <span class="text-xs font-bold text-primary uppercase tracking-wider">${sem.tag || `Seminar ${idx + 1}`}</span>
-                                <h3 class="text-xl font-extrabold text-white mt-1">${sem.title}</h3>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-white mt-1">${sem.title}</h3>
                                 <p class="text-xs sm:text-sm text-slate-400 mt-1">${sem.description}</p>
                             </div>
                             ${btnHtml}
@@ -793,13 +944,13 @@
                 .map(
                     (school) => `
                     <div>
-                        <h4 class="text-lg sm:text-xl font-extrabold text-primary mb-4">${school.schoolName}</h4>
+                        <h4 class="text-base sm:text-xl font-extrabold text-primary mb-4">${school.schoolName}</h4>
                         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
                             ${(school.images || [])
                                 .map(
                                     (imgUrl, i) => `
                                 <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-900">
-                                    <img src="${imgUrl}" alt="${school.schoolName} ${i + 1}" loading="lazy" class="w-full h-36 sm:h-40 object-cover hover:scale-105 transition duration-300" />
+                                    <img src="${imgUrl}" alt="${school.schoolName} ${i + 1}" loading="lazy" class="w-full h-32 sm:h-40 object-cover hover:scale-105 transition duration-300" />
                                 </div>`
                                 )
                                 .join("")}
@@ -810,6 +961,7 @@
         }
 
         function renderAbout() {
+            if (__secLocked) return;
             const a = activeSiteContent.about;
             document.getElementById("aboutBadge").textContent = a.badge;
             document.getElementById("aboutHeading").textContent = a.heading;
@@ -824,9 +976,9 @@
                 .slice(0, 3)
                 .map(
                     (st, i) => `
-                    <div class="p-3 rounded-2xl bg-slate-900/70 border border-slate-800 text-center">
-                        <p class="text-xl font-extrabold ${statColors[i] || "text-primary"}">${st.value}</p>
-                        <p class="text-[11px] text-slate-400">${st.label}</p>
+                    <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-900/70 border border-slate-800 text-center min-w-0">
+                        <p class="text-base sm:text-xl font-extrabold ${statColors[i] || "text-primary"} truncate">${st.value}</p>
+                        <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">${st.label}</p>
                     </div>`
                 )
                 .join("");
@@ -846,6 +998,7 @@
         }
 
         function renderRecordings(filterText = "") {
+            if (__secLocked) return;
             const r = activeSiteContent.recordings;
             document.getElementById("recordingsBadge").textContent = r.badge;
             document.getElementById("recordingsHeading").textContent = r.heading;
@@ -874,21 +1027,29 @@
             grid.innerHTML = filtered
                 .map(
                     (item) => `
-                    <div class="glass-card p-6 rounded-2xl-custom flex flex-col justify-between">
+                    <div class="glass-card p-5 sm:p-6 rounded-2xl-custom flex flex-col justify-between min-w-0">
                         <div>
                             ${item.image ? `<img src="${item.image}" alt="${item.title}" loading="lazy" class="w-full h-36 object-cover rounded-xl mb-4 border border-slate-800" />` : ""}
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">${item.code || "Lesson"}</span>
                                 ${item.tag ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[11px] font-semibold">${item.tag}</span>` : `<i class="fa-solid fa-play text-primary"></i>`}
                             </div>
-                            <h3 class="font-bold text-white text-xl mb-5">${item.title}</h3>
+                            <h3 class="font-bold text-white text-lg sm:text-xl mb-5">${item.title}</h3>
                         </div>
-                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="w-full block py-3 text-center rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-sm hover:opacity-90 transition">
+                        <a href="javascript:void(0)" data-ext-url="${xEnc(item.url)}" class="rec-open-btn w-full block py-3 text-center rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-sm hover:opacity-90 transition">
                             Watch Recording
                         </a>
                     </div>`
                 )
                 .join("");
+
+            grid.querySelectorAll(".rec-open-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    if (__secLocked) return;
+                    const targetUrl = xDec(btn.getAttribute("data-ext-url"));
+                    if (targetUrl) window.open(targetUrl, "_blank", "noopener,noreferrer");
+                });
+            });
         }
 
         function toEmbedUrl(rawUrl) {
@@ -902,6 +1063,7 @@
         }
 
         function renderFeaturedVideos() {
+            if (__secLocked) return;
             const fv = activeSiteContent.featuredVideos;
             document.getElementById("featuredHeading").textContent = fv.heading;
             document.getElementById("featuredSubheading").textContent = fv.subheading;
@@ -910,7 +1072,7 @@
                 .filter((v) => v && v.url)
                 .map(
                     (v, idx) => `
-                    <div class="glass-card p-3 rounded-2xl-custom overflow-hidden">
+                    <div class="glass-card p-3 rounded-2xl-custom overflow-hidden min-w-0">
                         <div class="aspect-video w-full rounded-xl overflow-hidden bg-slate-900">
                             <iframe src="${toEmbedUrl(v.url)}" title="${v.title || `Featured Video ${idx + 1}`}" class="w-full h-full" frameborder="0" allowfullscreen loading="lazy"></iframe>
                         </div>
@@ -921,6 +1083,7 @@
         }
 
         function renderPortfolioAndInstitutes() {
+            if (__secLocked) return;
             const p = activeSiteContent.portfolio;
             document.getElementById("portfolioBadge").textContent = p.badge;
             document.getElementById("portfolioHeading").textContent = p.heading;
@@ -933,8 +1096,8 @@
                 .filter((item) => item && item.image)
                 .map(
                     (item) => `
-                    <div class="glass-card p-2 rounded-2xl overflow-hidden group">
-                        <img src="${item.image}" alt="${item.title || "Portfolio"}" loading="lazy" class="w-full h-48 sm:h-64 object-cover rounded-xl group-hover:scale-105 transition duration-500" />
+                    <div class="glass-card p-2 rounded-2xl overflow-hidden group min-w-0">
+                        <img src="${item.image}" alt="${item.title || "Portfolio"}" loading="lazy" class="w-full h-44 sm:h-64 object-cover rounded-xl group-hover:scale-105 transition duration-500" />
                         ${item.title ? `<p class="text-xs font-bold text-slate-300 mt-2 px-2 pb-1 truncate">${item.title}</p>` : ""}
                     </div>`
                 )
@@ -944,19 +1107,35 @@
             document.getElementById("institutesHeading").textContent = inst.heading;
             document.getElementById("institutesSubheading").textContent = inst.subheading;
 
-            document.getElementById("institutesGrid").innerHTML = inst.items
+            const instGrid = document.getElementById("institutesGrid");
+            instGrid.innerHTML = inst.items
                 .filter((item) => item && item.image)
                 .map(
                     (item) => `
-                    <a href="${item.url || "#contact"}" class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-primary/50 transition flex flex-col items-center gap-2">
-                        <img src="${item.image}" alt="${item.name || "Institute"}" loading="lazy" class="h-20 sm:h-24 w-auto object-contain rounded-xl" />
+                    <a href="javascript:void(0)" data-inst-url="${xEnc(item.url || "#contact")}" class="inst-link-item p-3 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-primary/50 transition flex flex-col items-center gap-2 min-w-[110px]">
+                        <img src="${item.image}" alt="${item.name || "Institute"}" loading="lazy" class="h-16 sm:h-24 w-auto object-contain rounded-xl" />
                         ${item.name ? `<span class="text-xs font-bold text-slate-300">${item.name}</span>` : ""}
                     </a>`
                 )
                 .join("");
+
+            instGrid.querySelectorAll(".inst-link-item").forEach((el) => {
+                el.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    if (__secLocked) return;
+                    const dest = xDec(el.getAttribute("data-inst-url"));
+                    if (dest && dest.startsWith("#")) {
+                        const sec = document.querySelector(dest);
+                        if (sec) sec.scrollIntoView({ behavior: "smooth" });
+                    } else if (dest) {
+                        window.location.href = dest;
+                    }
+                });
+            });
         }
 
         function renderContactAndFooter() {
+            if (__secLocked) return;
             const c = activeSiteContent.contact;
             document.getElementById("contactBadge").textContent = c.badge;
             document.getElementById("contactHeading").textContent = c.heading;
@@ -965,34 +1144,59 @@
             const colorPool = ["text-green-400", "text-blue-400", "text-red-500", "text-pink-400", "text-purple-400", "text-primary"];
             const borderPool = ["hover:border-green-500/50", "hover:border-blue-500/50", "hover:border-red-500/50", "hover:border-pink-500/50", "hover:border-purple-500/50", "hover:border-primary/50"];
 
-            document.getElementById("socialGrid").innerHTML = c.socials
+            const socialGrid = document.getElementById("socialGrid");
+            socialGrid.innerHTML = c.socials
                 .map((s, idx) => {
                     const visual = s.image
                         ? `<img src="${s.image}" alt="${s.name}" class="w-10 h-10 object-contain rounded-lg" />`
-                        : `<i class="${s.icon || "fa-solid fa-link"} text-3xl ${colorPool[idx % colorPool.length]}"></i>`;
+                        : `<i class="${s.icon || "fa-solid fa-link"} text-2xl sm:text-3xl ${colorPool[idx % colorPool.length]}"></i>`;
                     return `
-                        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center gap-3 ${borderPool[idx % borderPool.length]}">
+                        <a href="javascript:void(0)" data-soc-url="${xEnc(s.url)}" class="soc-open-btn glass-card p-5 sm:p-6 rounded-2xl flex flex-col items-center justify-center gap-2.5 sm:gap-3 min-w-0 ${borderPool[idx % borderPool.length]}">
                             ${visual}
-                            <span class="text-sm font-bold text-white">${s.name}</span>
+                            <span class="text-xs sm:text-sm font-bold text-white truncate max-w-full">${s.name}</span>
                         </a>`;
                 })
                 .join("");
 
-            document.getElementById("footerYear").textContent = activeSiteContent.year || 2026;
-            document.getElementById("registerFormLink").href = activeSiteContent.registerUrl || "https://forms.gle/DhSjAM4CR2kmM5ur9";
+            socialGrid.querySelectorAll(".soc-open-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    if (__secLocked) return;
+                    const targetUrl = xDec(btn.getAttribute("data-soc-url"));
+                    if (targetUrl) window.open(targetUrl, "_blank", "noopener,noreferrer");
+                });
+            });
 
-            document.getElementById("footerLinks").innerHTML = c.socials
+            document.getElementById("footerYear").textContent = activeSiteContent.year || 2026;
+            const regUrl = activeSiteContent.registerUrl || "https://forms.gle/DhSjAM4CR2kmM5ur9";
+            const regLinkEl = document.getElementById("registerFormLink");
+            regLinkEl.href = "javascript:void(0)";
+            regLinkEl.onclick = (e) => {
+                e.preventDefault();
+                if (!__secLocked) window.open(regUrl, "_blank", "noopener,noreferrer");
+            };
+
+            const footerLinks = document.getElementById("footerLinks");
+            footerLinks.innerHTML = c.socials
                 .slice(0, 4)
                 .map(
                     (s, idx) => `
-                    <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition">
+                    <a href="javascript:void(0)" data-foot-url="${xEnc(s.url)}" class="foot-soc-btn hover:text-primary transition">
                         <i class="${s.icon || "fa-solid fa-link"} ${colorPool[idx % colorPool.length]} me-1"></i> ${s.name}
                     </a>`
                 )
                 .join("");
+
+            footerLinks.querySelectorAll(".foot-soc-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    if (__secLocked) return;
+                    const targetUrl = xDec(btn.getAttribute("data-foot-url"));
+                    if (targetUrl) window.open(targetUrl, "_blank", "noopener,noreferrer");
+                });
+            });
         }
 
         function renderAllSections() {
+            if (__secLocked) return;
             renderServices();
             renderAbout();
             renderRecordings(document.getElementById("lessonSearch").value || "");
@@ -1004,7 +1208,9 @@
         renderAllSections();
 
         if (db) {
-            db.ref("siteContent").on("value", (snapshot) => {
+            __liveContentRef = db.ref("siteContent");
+            __liveContentRef.on("value", (snapshot) => {
+                if (__secLocked) return;
                 if (snapshot.exists()) {
                     activeSiteContent = normalizeContent(snapshot.val());
                     renderAllSections();
@@ -1013,6 +1219,7 @@
         }
 
         document.getElementById("lessonSearch").addEventListener("input", (e) => {
+            if (__secLocked) return;
             renderRecordings(e.target.value);
         });
 
@@ -1038,16 +1245,28 @@
         const navLinks = document.querySelectorAll(".nav-link-item");
         const mobileNavLinks = document.querySelectorAll(".mobile-nav-item");
 
-        window.addEventListener("scroll", () => {
+        function updateActiveNav() {
+            if (__secLocked) return;
+            const scrollBottom = window.scrollY + window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
             let currentId = "home";
-            sections.forEach((sec) => {
-                if (window.scrollY >= sec.offsetTop - 160) {
-                    currentId = sec.getAttribute("id");
-                }
-            });
+
+            if (docHeight - scrollBottom < 60) {
+                currentId = "contact";
+            } else {
+                sections.forEach((sec) => {
+                    if (window.scrollY >= sec.offsetTop - 150) {
+                        currentId = sec.getAttribute("id");
+                    }
+                });
+            }
+
             navLinks.forEach((link) => link.classList.toggle("active-nav", link.dataset.nav === currentId));
             mobileNavLinks.forEach((link) => link.classList.toggle("active-mobile", link.dataset.mobile === currentId));
-        }, { passive: true });
+        }
+
+        window.addEventListener("scroll", updateActiveNav, { passive: true });
+        window.addEventListener("resize", updateActiveNav, { passive: true });
 
         // Splash
         (function initSplash() {
@@ -1081,8 +1300,10 @@
 
         // Modals
         function toggleModal(modalEl, show) {
+            if (__secLocked) return;
             modalEl.classList.toggle("hidden", !show);
             modalEl.classList.toggle("flex", show);
+            document.body.classList.toggle("overflow-hidden", show);
         }
 
         const loginModal = document.getElementById("loginModal");
@@ -1112,6 +1333,7 @@
 
         loginForm.addEventListener("submit", function (e) {
             e.preventDefault();
+            if (__secLocked) return;
             loginErrorMsg.classList.add("hidden");
 
             const studentName = document.getElementById("loginStudentName").value.trim();
@@ -1135,6 +1357,7 @@
             userRef
                 .get()
                 .then((snapshot) => {
+                    if (__secLocked) return;
                     if (snapshot.exists()) {
                         const data = snapshot.val();
                         const userStatus = (data.status || "active").toLowerCase();
@@ -1188,6 +1411,7 @@
         });
 
         document.getElementById("confirmPwaInstallBtn").addEventListener("click", async () => {
+            if (__secLocked) return;
             toggleModal(pwaModal, false);
             if (deferredPrompt) {
                 deferredPrompt.prompt();
