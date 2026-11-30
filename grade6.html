@@ -7,112 +7,368 @@
     <link rel="icon" type="image/x-icon" href="pic2.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
     <link href="styles.css" rel="stylesheet" />
     <style>
-      body.dark-mode { background-color: #121212 !important; color: #ffffff !important; }
-      .dark-mode .card { background-color: #1e1e1e !important; color: #ffffff !important; }
-      .dark-mode .btn-outline-primary { border-color: #ffffff !important; color: #ffffff !important; }
-      .dark-mode .navbar { background-color: #1e1e1e !important; border-bottom: 1px solid #333 !important; }
-      #darkModeToggle { position: fixed; bottom: 20px; right: 20px; z-index: 9999; }
-      
-      .text-gradient { 
-        background: linear-gradient(45deg, #007bff, #00d4ff);
+      :root {
+        --bg-base: #070911;
+        --surface-glass: rgba(16, 21, 38, 0.8);
+        --surface-card: rgba(20, 27, 48, 0.88);
+        --border-glass: rgba(139, 92, 246, 0.22);
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: var(--bg-base);
+        background-image:
+          radial-gradient(ellipse 65% 45% at 15% 8%, rgba(124, 58, 237, 0.22), transparent 60%),
+          radial-gradient(ellipse 60% 45% at 85% 12%, rgba(37, 99, 235, 0.2), transparent 60%),
+          radial-gradient(ellipse 50% 40% at 50% 90%, rgba(14, 165, 233, 0.12), transparent 65%);
+        color: var(--text-primary);
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes characterBreath {
+        0%, 100% {
+          transform: translateY(0px) scale(1);
+        }
+        50% {
+          transform: translateY(-7px) scale(1.015);
+        }
+      }
+
+      @keyframes haloPulse {
+        0%, 100% {
+          opacity: 0.45;
+          transform: scale(0.96);
+        }
+        50% {
+          opacity: 0.85;
+          transform: scale(1.06);
+        }
+      }
+
+      @keyframes redDotPulse {
+        0% {
+          transform: scale(0.92);
+          box-shadow: 0 0 0 0 rgba(255, 42, 95, 0.8);
+        }
+        70% {
+          transform: scale(1.08);
+          box-shadow: 0 0 0 9px rgba(255, 42, 95, 0);
+        }
+        100% {
+          transform: scale(0.92);
+          box-shadow: 0 0 0 0 rgba(255, 42, 95, 0);
+        }
+      }
+
+      .anim-fade-up {
+        animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .anim-delay-1 {
+        animation-delay: 0.12s;
+      }
+
+      /* Minimal Top Header (Only Title + Notification Bell) */
+      .minimal-topbar {
+        background: rgba(9, 12, 22, 0.85);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border-glass);
+      }
+
+      .text-grad {
+        background: linear-gradient(135deg, #c084fc 0%, #60a5fa 55%, #38bdf8 100%);
         background-clip: text;
         -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent; 
+        -webkit-text-fill-color: transparent;
       }
-      .cursor-pointer { cursor: pointer; }
-      
-      /* Red Light Pulsing Style */
+
+      .bell-btn {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(59, 130, 246, 0.22));
+        border: 1px solid rgba(167, 139, 250, 0.4);
+        color: #f8fafc;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      }
+
+      .bell-btn:hover {
+        transform: translateY(-2px) scale(1.03);
+        border-color: #60a5fa;
+        box-shadow: 0 10px 22px -8px rgba(99, 102, 241, 0.65);
+      }
+
       .red-dot {
         position: absolute;
-        top: 2px;
-        right: 2px;
-        width: 12px;
-        height: 12px;
-        background-color: #ff0055;
+        top: 6px;
+        right: 7px;
+        width: 11px;
+        height: 11px;
         border-radius: 50%;
-        border: 2px solid white;
-        box-shadow: 0 0 8px #ff0055;
-        animation: pulse-red 1.5s infinite;
+        background-color: #ff2a5f;
+        border: 2px solid #090c16;
+        display: none;
+        animation: redDotPulse 1.6s infinite;
       }
-      @keyframes pulse-red {
-        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 0, 85, 0.7); }
-        70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(255, 0, 85, 0); }
-        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 0, 85, 0); }
+
+      .welcome-box {
+        background: var(--surface-glass);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--border-glass);
+        border-radius: 28px;
+        box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.75);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .welcome-box::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, rgba(139, 92, 246, 0.08), transparent 45%, rgba(59, 130, 246, 0.08));
+        pointer-events: none;
+      }
+
+      .character-stage {
+        position: relative;
+        width: 192px;
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+      }
+
+      .character-halo {
+        position: absolute;
+        width: 170px;
+        height: 170px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.45), rgba(59, 130, 246, 0.16) 60%, transparent 75%);
+        filter: blur(10px);
+        animation: haloPulse 3.6s ease-in-out infinite;
+        z-index: 0;
+      }
+
+      .character-figure {
+        position: relative;
+        z-index: 1;
+        width: 182px;
+        height: 210px;
+        animation: characterBreath 4.2s ease-in-out infinite;
+        filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.65));
+      }
+
+      .mini-motivation-strip {
+        background: rgba(15, 23, 42, 0.72);
+        border-left: 3px solid #8b5cf6;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+        border-right: 1px solid rgba(148, 163, 184, 0.14);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 14px;
+        padding: 11px 14px;
+      }
+
+      .rec-panel {
+        background: var(--surface-glass);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border-glass);
+        border-radius: 28px;
+      }
+
+      .recording-card {
+        background: var(--surface-card);
+        border: 1px solid rgba(129, 140, 248, 0.18);
+        border-radius: 22px;
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        animation: fadeSlideUp 0.45s ease both;
+      }
+
+      .recording-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(96, 165, 250, 0.55);
+        box-shadow: 0 18px 34px -14px rgba(59, 130, 246, 0.35);
+      }
+
+      .btn-watch-pro {
+        background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+        color: #ffffff;
+        border: none;
+        font-weight: 700;
+        padding: 10px 24px;
+        box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.7);
+        transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn-watch-pro:hover {
+        color: #ffffff;
+        filter: brightness(1.08);
+        transform: translateY(-2px);
+        box-shadow: 0 14px 26px -8px rgba(59, 130, 246, 0.8);
+      }
+
+      .modal-content.pro-modal {
+        background: #0e1324;
+        color: #f8fafc;
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        border-radius: 22px;
+      }
+
+      .modal-content.pro-modal .modal-header,
+      .modal-content.pro-modal .modal-footer {
+        border-color: rgba(148, 163, 184, 0.14);
+      }
+
+      .modal-content.pro-modal .btn-close {
+        filter: invert(1);
+      }
+
+      .text-muted {
+        color: var(--text-secondary) !important;
+      }
+
+      .pro-footer {
+        background: rgba(7, 10, 19, 0.92);
+        border-top: 1px solid var(--border-glass);
+        color: var(--text-secondary);
       }
     </style>
   </head>
 
-  <body class="d-flex flex-column h-100 bg-light">
-    <main class="flex-shrink-0">
-      <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 shadow-sm">
-        <div class="container px-5">
-          <a class="navbar-brand" href="#"><span class="fw-bolder text-primary">ආද❤️ණීය ගණිතය පන්තිය</span></a>
-          
-          <div class="d-flex align-items-center ms-auto me-3">
-            <!-- Notification Bell Icon with Red Light Indicator -->
-            <div class="position-relative cursor-pointer p-2" id="notifBellBtn" data-bs-toggle="modal" data-bs-target="#notifModal">
-                <i class="bi bi-bell-fill fs-4 text-primary"></i>
-                <span id="redLightDot" class="red-dot" style="display: none;"></span>
-            </div>
-          </div>
+  <body class="d-flex flex-column min-vh-100">
+    <main class="flex-shrink-0" id="mainGradeContainer">
+      <!-- Minimal Top Bar: Class Title + Notification Bell Only -->
+      <header class="minimal-topbar py-3 sticky-top">
+        <div class="container px-3 px-sm-5 d-flex align-items-center justify-content-between">
+          <a class="text-decoration-none fw-bolder text-grad fs-6 fs-sm-5" href="#">
+            ආද❤️ණීය ගණිතය පන්තිය
+          </a>
 
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
-              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-              <li class="nav-item"><a class="nav-link" href="service.html">Service</a></li>
-              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-            </ul>
+          <div
+            class="bell-btn"
+            id="notifBellBtn"
+            data-bs-toggle="modal"
+            data-bs-target="#notifModal"
+            title="Notifications"
+            role="button"
+            tabindex="0"
+          >
+            <i class="bi bi-bell-fill fs-5"></i>
+            <span id="redLightDot" class="red-dot"></span>
           </div>
         </div>
-      </nav>
+      </header>
 
-      <section class="py-5">
-        <div class="container px-5 mb-5 text-center">
-          <h1 class="display-5 fw-bolder mb-0"><span class="text-gradient d-inline">Grade 06</span></h1>
-          <h1 class="display-5 fw-bolder mb-4"><span class="text-gradient d-inline">Recordings</span></h1>
-          <h3 id="welcome-message" class="text-primary mt-3 mb-4"></h3>
+      <section class="py-4 py-md-5">
+        <div class="container px-3 px-sm-5">
+          <!-- Welcome Box -->
+          <div class="welcome-box p-4 p-md-5 mb-5 anim-fade-up">
+            <div class="row g-4 align-items-center">
+              <!-- Cartoon Student Character Holding Books -->
+              <div class="col-12 col-md-auto text-center">
+                <div class="character-stage">
+                  <div class="character-halo" id="characterHalo"></div>
+                  <div class="character-figure" id="realisticCharacterBox"></div>
+                </div>
+                <span
+                  id="timeMoodChip"
+                  class="badge rounded-pill px-3 py-1 mt-1"
+                  style="background: rgba(139, 92, 246, 0.18); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.35);"
+                >
+                  Morning Focus
+                </span>
+              </div>
 
-          <div class="mb-4">
-            <button id="toggleLiveBtn" class="btn btn-primary rounded-pill px-4">Go to Live Classes</button>
-            <button id="toggleRecBtn" class="btn btn-secondary rounded-pill px-4" style="display:none;">Go Back to Recordings</button>
-          </div>
+              <!-- Student Profile & Details -->
+              <div class="col text-center text-md-start">
+                <div id="timeGreeting" class="fw-bold mb-1" style="color: #c084fc; font-size: 1rem;">
+                  Good Morning ☀️
+                </div>
+                <h1 id="welcome-message" class="h2 fw-bolder text-white mb-2">
+                  Hello, Student 👋
+                </h1>
 
-          <div id="recordingsSection">
-            <div class="text-center py-5">
-              <div class="spinner-border text-primary" role="status"></div>
-              <p class="mt-2">Loading Recordings...</p>
+                <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2 mb-3">
+                  <span class="badge rounded-pill px-3 py-2" style="background: rgba(139, 92, 246, 0.16); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.35);">
+                    <i class="bi bi-mortarboard-fill me-1"></i> Grade 06
+                  </span>
+                  <span id="studentClassInfo" class="badge rounded-pill px-3 py-2" style="background: rgba(59, 130, 246, 0.16); color: #bfdbfe; border: 1px solid rgba(59, 130, 246, 0.35);">
+                    <i class="bi bi-layers-fill me-1"></i> Class: Theory & Paper
+                  </span>
+                  <span id="currentDateDayInfo" class="badge rounded-pill px-3 py-2" style="background: rgba(34, 211, 238, 0.14); color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.35);">
+                    <i class="bi bi-calendar-event me-1"></i> Loading Date...
+                  </span>
+                </div>
+
+                <!-- Small Daily Motivation Text -->
+                <div class="mini-motivation-strip">
+                  <span class="small fw-semibold" style="color: #e2e8f0;" id="dailyMotivationText">
+                    ✨ අද දවසේ ගණිතය පාඩම් සාර්ථකව නිම කරන්න!
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div id="liveClassSection" style="display:none;">
-            <div class="card shadow rounded-4 border-0 p-5">
-              <h3 class="fw-bolder mb-3">Live Class</h3>
-              <p class="text-muted small">පහත Join Now බටන් එක හරහා 6 වසර සජීවී පන්තියට සම්බන්ධ විය හැක.</p>
-              <center>
-                <button id="goLiveBtn" class="btn btn-outline-primary btn-lg rounded-pill px-5">Join Now</button>
-              </center>
+          <!-- Recordings Section -->
+          <div class="rec-panel p-4 p-md-5 anim-fade-up anim-delay-1">
+            <div class="text-center mb-4">
+              <h2 class="display-6 fw-bolder mb-1">
+                <span class="text-grad">Grade 06 Recordings</span>
+              </h2>
+              <p class="text-muted small mb-0">ඔබට අදාළ පන්ති පටිගත කිරීම් පහසුවෙන් නරඹන්න</p>
+            </div>
+
+            <div id="recordingsSection">
+              <div class="text-center py-5">
+                <div class="spinner-border" style="color: #8b5cf6;" role="status"></div>
+                <p class="mt-2 text-muted">Loading Recordings...</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <button id="darkModeToggle" class="btn btn-dark rounded-circle shadow-lg"><i class="bi bi-moon-fill"></i></button>
-
       <!-- NOTIFICATION MODAL -->
       <div class="modal fade" id="notifModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-          <div class="modal-content">
+          <div class="modal-content pro-modal">
             <div class="modal-header">
-              <h5 class="modal-title fw-bold text-primary"><i class="bi bi-bell-fill me-2"></i>Notifications</h5>
+              <h5 class="modal-title fw-bold text-grad">
+                <i class="bi bi-bell-fill me-2"></i>Notifications
+              </h5>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body" id="notifList">
@@ -122,8 +378,10 @@
         </div>
       </div>
 
-      <footer class="bg-white py-4 mt-auto border-top">
-        <div class="container px-5 text-center small">&copy; ආද❤️ණීය ගණිතය පන්තිය - Wishwa Tech 2026</div>
+      <footer class="pro-footer py-4 mt-auto">
+        <div class="container px-3 px-sm-5 text-center small">
+          &copy; ආද❤️ණීය ගණිතය පන්තිය - Wishwa Tech 2026
+        </div>
       </footer>
     </main>
 
@@ -132,6 +390,92 @@
     <script type="module">
       import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
       import { getDatabase, ref, onValue, get, remove } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+      // Security Protection Layer
+      let __secLocked = false;
+      const __activeUnsubs = [];
+
+      function buildFakeDecodedStream() {
+        const blocks = [
+          "0x7A4F91C0::DECODE_FAULT//STREAM_POISONED::#991A_ERR",
+          "4E1B88D2::CRC_CHECK_FAILED::[DECOY_FRAME_0xFF00]",
+          "C290E5A7::BAD_TOKEN_MAP::STREAM_SCRAMBLED_904",
+          "88F3109E::NULL_POINTER_DECODE::0xDEAD0000BEEF"
+        ];
+        let res = "";
+        for (let i = 0; i < 6; i++) {
+          const token = Math.random().toString(16).slice(2, 10).toUpperCase();
+          res += `${blocks[i % blocks.length]}_${token} • `;
+        }
+        return res.slice(0, -3);
+      }
+
+      function lockAndDecodeFakeView() {
+        if (__secLocked) return;
+        __secLocked = true;
+
+        while (__activeUnsubs.length) {
+          const unsub = __activeUnsubs.pop();
+          try {
+            if (typeof unsub === "function") unsub();
+          } catch (_) {}
+        }
+
+        const mainEl = document.getElementById("mainGradeContainer");
+        if (mainEl) {
+          mainEl.innerHTML = `
+            <section class="py-5 px-3 max-w-4xl mx-auto">
+              <div class="container">
+                <div class="welcome-box p-4 p-sm-5 font-mono small" style="color:#fcd34d; word-break:break-all;">
+                  <div class="d-flex justify-content-between align-items-center pb-3 mb-3" style="border-bottom:1px solid rgba(148,163,184,0.18);">
+                    <span class="fw-bold" style="color:#f87171;">[STREAM_DECODE_0x00F2FE]</span>
+                    <span class="text-muted">INTEGRITY: POISONED</span>
+                  </div>
+                  <p class="mb-3" style="color:#e2e8f0;">${buildFakeDecodedStream()}</p>
+                  <p class="mb-3" style="color:#67e8f9;">${buildFakeDecodedStream()}</p>
+                  <p class="mb-0 text-muted" style="font-size:11px;">
+                    Decoy decode buffer active. Refresh page to restore session.
+                  </p>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+      }
+
+      document.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        lockAndDecodeFakeView();
+      });
+
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          const k = (e.key || "").toLowerCase();
+          if (
+            e.key === "F12" ||
+            (e.ctrlKey && e.shiftKey && ["i", "j", "c", "k"].includes(k)) ||
+            (e.ctrlKey && ["u", "s"].includes(k)) ||
+            (e.metaKey && e.altKey && ["i", "j", "c"].includes(k))
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+            lockAndDecodeFakeView();
+            return false;
+          }
+        },
+        true
+      );
+
+      setInterval(() => {
+        const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+        if (isTouchDevice) return;
+        const dw = Math.abs(window.outerWidth - window.innerWidth) > 160;
+        const dh = Math.abs(window.outerHeight - window.innerHeight) > 160;
+        if (dw || dh) {
+          lockAndDecodeFakeView();
+        }
+      }, 1200);
 
       const firebaseConfig = {
         apiKey: "AIzaSyBkC75ZGm1iXXYdKR8lDNIP_l27RR5b8fM",
@@ -147,13 +491,10 @@
       const db = getDatabase(app);
 
       const recSection = document.getElementById("recordingsSection");
-      const liveSection = document.getElementById("liveClassSection");
-      const toLive = document.getElementById("toggleLiveBtn");
-      const toRec = document.getElementById("toggleRecBtn");
 
       // Dynamic Media Router (Zoom or Secure Youtube Player)
-      window.handleMediaLink = function(rawUrl) {
-        if (!rawUrl || rawUrl.trim() === "") return;
+      window.handleMediaLink = function (rawUrl) {
+        if (__secLocked || !rawUrl || rawUrl.trim() === "") return;
         const url = rawUrl.trim();
 
         if (url.includes("zoom.us")) {
@@ -163,7 +504,7 @@
 
         const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|live)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
         const match = url.match(regExp);
-        const ytId = (match && match[1]) ? match[1] : null;
+        const ytId = match && match[1] ? match[1] : null;
 
         if (ytId) {
           window.location.href = `watch.html?v=${ytId}`;
@@ -174,14 +515,217 @@
 
       // Greeting with Student Name & Fetch Student ID
       const studentName = localStorage.getItem("studentName") || "Student";
-      const studentClassId = localStorage.getItem("studentId") || ""; 
+      const studentClassId = localStorage.getItem("studentId") || "";
       document.getElementById("welcome-message").textContent = `Hello, ${studentName} 👋`;
+
+      // Small editable daily motivation lines by day name
+      const DAILY_MOTIVATION_LINES = {
+        Sunday: "✨ සතියේ අලුත් ආරම්භයට සූදානම් වෙමු — ගණිතය සරලයි!",
+        Monday: "✨ සඳුදා අලුත් ජවයෙන් පාඩම් පටන් ගනිමු!",
+        Tuesday: "✨ පුහුණුව තුළින් හැම ගැටලුවක්ම පහසු කරගමු.",
+        Wednesday: "✨ අද කරන පුංචි උත්සාහය හෙට විශිෂ්ට ලකුණක් වෙයි.",
+        Thursday: "✨ තේරුම් අරගෙන ඉගෙන ගත්තොත් ගණිතය හරිම ලේසියි.",
+        Friday: "✨ සතියේ පාඩම් ටික මතක් කරගෙන ඉදිරියට යමු.",
+        Saturday: "✨ ප්‍රශ්න පත්‍රයක් කරලා ඔබේ දක්ෂතාව තවත් ඔප්නංවමු."
+      };
+
+      // Time-based Greeting, Date/Day & Cartoon Student Holding Books
+      function getTimeTheme(now = new Date()) {
+        const hour = now.getHours();
+        if (hour >= 5 && hour < 12) {
+          return {
+            key: "morning",
+            greeting: "Good Morning ☀️",
+            moodChip: "Morning Focus",
+            bgTop: "#312e81",
+            bgBottom: "#0f172a",
+            hoodieMain: "#7c3aed",
+            hoodieShade: "#5b21b6",
+            hairColor: "#1a1423",
+            hairHighlight: "#3f2e63",
+            skinBase: "#f4bfa0",
+            skinShadow: "#dfa382",
+            bookTop: "#60a5fa",
+            bookMid: "#a855f7",
+            bookBot: "#22d3ee",
+            skyBadge: "☀️",
+            haloBg: "radial-gradient(circle, rgba(167, 139, 250, 0.45), rgba(56, 189, 248, 0.16) 65%, transparent 80%)"
+          };
+        }
+        if (hour >= 12 && hour < 17) {
+          return {
+            key: "afternoon",
+            greeting: "Good Afternoon 🌤️",
+            moodChip: "Afternoon Sharp",
+            bgTop: "#1d4ed8",
+            bgBottom: "#090d1a",
+            hoodieMain: "#2563eb",
+            hoodieShade: "#1e40af",
+            hairColor: "#141824",
+            hairHighlight: "#2c3654",
+            skinBase: "#f2bb9b",
+            skinShadow: "#db9f7d",
+            bookTop: "#38bdf8",
+            bookMid: "#818cf8",
+            bookBot: "#34d399",
+            skyBadge: "🌤️",
+            haloBg: "radial-gradient(circle, rgba(96, 165, 250, 0.45), rgba(34, 211, 238, 0.16) 65%, transparent 80%)"
+          };
+        }
+        if (hour >= 17 && hour < 21) {
+          return {
+            key: "evening",
+            greeting: "Good Evening 🌇",
+            moodChip: "Evening Revision",
+            bgTop: "#5b21b6",
+            bgBottom: "#0b0d1b",
+            hoodieMain: "#8b5cf6",
+            hoodieShade: "#5b21b6",
+            hairColor: "#161124",
+            hairHighlight: "#3b2861",
+            skinBase: "#f0b696",
+            skinShadow: "#d89a78",
+            bookTop: "#c084fc",
+            bookMid: "#60a5fa",
+            bookBot: "#f472b6",
+            skyBadge: "🌇",
+            haloBg: "radial-gradient(circle, rgba(192, 132, 252, 0.45), rgba(59, 130, 246, 0.18) 65%, transparent 80%)"
+          };
+        }
+        return {
+          key: "night",
+          greeting: "Good Night 🌙",
+          moodChip: "Night Calm",
+          bgTop: "#1e1b4b",
+          bgBottom: "#05070f",
+          hoodieMain: "#4f46e5",
+          hoodieShade: "#312e81",
+          hairColor: "#0c0f1d",
+          hairHighlight: "#252c4a",
+          skinBase: "#e8b092",
+          skinShadow: "#cf9374",
+          bookTop: "#818cf8",
+          bookMid: "#a855f7",
+          bookBot: "#22d3ee",
+          skyBadge: "🌙",
+          haloBg: "radial-gradient(circle, rgba(129, 140, 248, 0.42), rgba(37, 99, 235, 0.15) 65%, transparent 80%)"
+        };
+      }
+
+      // Cartoon Student Character Holding Books in Arms
+      function buildBookHolderCharacterSvg(t) {
+        return `
+          <svg viewBox="0 0 220 260" width="182" height="210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Student Holding Books">
+            <defs>
+              <linearGradient id="charBackdrop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${t.bgTop}" />
+                <stop offset="100%" stop-color="${t.bgBottom}" />
+              </linearGradient>
+              <linearGradient id="hoodieGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${t.hoodieMain}" />
+                <stop offset="100%" stop-color="${t.hoodieShade}" />
+              </linearGradient>
+              <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${t.skinBase}" />
+                <stop offset="100%" stop-color="${t.skinShadow}" />
+              </linearGradient>
+              <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${t.hairHighlight}" />
+                <stop offset="100%" stop-color="${t.hairColor}" />
+              </linearGradient>
+            </defs>
+
+            <rect x="14" y="10" width="192" height="240" rx="34" fill="url(#charBackdrop)" stroke="rgba(167,139,250,0.35)" stroke-width="2" />
+            <circle cx="174" cy="42" r="17" fill="rgba(255,255,255,0.09)" />
+            <text x="174" y="48" text-anchor="middle" font-size="17">${t.skyBadge}</text>
+
+            <path d="M40 245 C42 176, 72 152, 110 152 C148 152, 178 176, 180 245 Z" fill="url(#hoodieGrad)" />
+            <path d="M86 152 Q110 176 134 152" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round" />
+
+            <rect x="97" y="128" width="26" height="26" rx="11" fill="url(#skinGrad)" />
+            <path d="M97 139 Q110 148 123 139 L123 149 L97 149 Z" fill="${t.skinShadow}" opacity="0.55" />
+
+            <ellipse cx="72" cy="100" rx="7.5" ry="12" fill="url(#skinGrad)" />
+            <ellipse cx="148" cy="100" rx="7.5" ry="12" fill="url(#skinGrad)" />
+
+            <path d="M75 91 C75 58, 145 58, 145 91 C145 118, 131 135, 110 135 C89 135, 75 118, 75 91 Z" fill="url(#skinGrad)" />
+
+            <path d="M110 91 L107.5 106 L113.5 107" fill="none" stroke="${t.skinShadow}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            <ellipse cx="88" cy="108" rx="7.5" ry="4" fill="#fb7185" opacity="0.16" />
+            <ellipse cx="132" cy="108" rx="7.5" ry="4" fill="#fb7185" opacity="0.16" />
+
+            <path d="M85 86 Q93 82 101 85" fill="none" stroke="${t.hairColor}" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M119 85 Q127 82 135 86" fill="none" stroke="${t.hairColor}" stroke-width="2.8" stroke-linecap="round" />
+
+            <ellipse cx="93" cy="96" rx="6" ry="4.8" fill="#ffffff" />
+            <circle cx="93.5" cy="96" r="3.4" fill="#1e293b" />
+            <circle cx="94.7" cy="94.6" r="1.3" fill="#ffffff" />
+
+            <ellipse cx="127" cy="96" rx="6" ry="4.8" fill="#ffffff" />
+            <circle cx="126.5" cy="96" r="3.4" fill="#1e293b" />
+            <circle cx="127.7" cy="94.6" r="1.3" fill="#ffffff" />
+
+            <path d="M100 116 Q110 124 120 116" fill="none" stroke="#9f1239" stroke-width="2.6" stroke-linecap="round" />
+
+            <path d="M73 91 C70 53, 99 34, 122 38 C142 41, 152 59, 147 91 C143 73, 133 64, 120 63 C113 72, 103 78, 93 76 C84 75, 78 81, 73 91 Z" fill="url(#hairGrad)" />
+
+            <g>
+              <rect x="58" y="206" width="104" height="16" rx="4" fill="${t.bookBot}" stroke="#e2e8f0" stroke-width="1.2" />
+              <rect x="64" y="209" width="90" height="4" rx="2" fill="#f8fafc" opacity="0.8" />
+
+              <rect x="62" y="191" width="96" height="15" rx="4" fill="${t.bookMid}" stroke="#e2e8f0" stroke-width="1.2" />
+              <rect x="68" y="194" width="82" height="4" rx="2" fill="#f8fafc" opacity="0.8" />
+
+              <rect x="66" y="175" width="88" height="16" rx="4" fill="${t.bookTop}" stroke="#e2e8f0" stroke-width="1.2" />
+              <rect x="72" y="178" width="74" height="4" rx="2" fill="#f8fafc" opacity="0.85" />
+            </g>
+
+            <path d="M56 168 C46 184, 48 206, 66 214" fill="none" stroke="url(#hoodieGrad)" stroke-width="14" stroke-linecap="round" />
+            <path d="M164 168 C174 184, 172 206, 154 214" fill="none" stroke="url(#hoodieGrad)" stroke-width="14" stroke-linecap="round" />
+
+            <ellipse cx="66" cy="214" rx="9" ry="7" fill="url(#skinGrad)" />
+            <ellipse cx="154" cy="214" rx="9" ry="7" fill="url(#skinGrad)" />
+          </svg>
+        `;
+      }
+
+      let activeThemeKey = null;
+      function refreshProfileClockAndCharacter() {
+        if (__secLocked) return;
+        const now = new Date();
+        const theme = getTimeTheme(now);
+
+        document.getElementById("timeGreeting").textContent = theme.greeting;
+        document.getElementById("timeMoodChip").textContent = theme.moodChip;
+        document.getElementById("characterHalo").style.background = theme.haloBg;
+
+        const dayEnglish = now.toLocaleDateString("en-US", { weekday: "long" });
+        const dateFormatted = now.toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+        document.getElementById("currentDateDayInfo").innerHTML =
+          `<i class="bi bi-calendar-event me-1"></i> ${dayEnglish}, ${dateFormatted}`;
+
+        const motivationLine =
+          DAILY_MOTIVATION_LINES[dayEnglish] || "✨ අද දවසේ ගණිතය පාඩම් සාර්ථකව නිම කරන්න!";
+        document.getElementById("dailyMotivationText").textContent = motivationLine;
+
+        if (activeThemeKey !== theme.key) {
+          activeThemeKey = theme.key;
+          document.getElementById("realisticCharacterBox").innerHTML = buildBookHolderCharacterSvg(theme);
+        }
+      }
+
+      refreshProfileClockAndCharacter();
+      setInterval(refreshProfileClockAndCharacter, 30000);
 
       // Fetch Recordings with Access Filtering Logic
       async function loadRecordings() {
-        let studentSubCourses = { theory: true, paper: true }; // Default Access
+        if (__secLocked) return;
+        let studentSubCourses = { theory: true, paper: true };
 
-        // 1. Fetch logged-in student's subCourses access from Firebase
         if (studentClassId) {
           try {
             const userSnap = await get(ref(db, `users/${studentClassId}`));
@@ -190,19 +734,26 @@
               if (userData.subCourses) {
                 studentSubCourses = userData.subCourses;
               }
+              const parts = [];
+              if (studentSubCourses.theory) parts.push("Theory");
+              if (studentSubCourses.paper) parts.push("Paper");
+              const label = parts.length ? parts.join(" & ") : "Standard";
+              document.getElementById("studentClassInfo").innerHTML =
+                `<i class="bi bi-layers-fill me-1"></i> Class: ${label}`;
             }
           } catch (err) {
             console.error("Error fetching student profile:", err);
           }
         }
 
-        // 2. Listen to Videos and filter based on category and student access
-        onValue(ref(db, "grades/grade06"), (snapshot) => {
+        const recRef = ref(db, "grades/grade06");
+        const recUnsub = onValue(recRef, (snapshot) => {
+          if (__secLocked) return;
           const data = snapshot.val();
-          recSection.innerHTML = ""; 
+          recSection.innerHTML = "";
 
           if (!data) {
-            recSection.innerHTML = "<div class='p-5 text-muted'>දැනට පටිගත කිරීම් කිසිවක් නොමැත.</div>";
+            recSection.innerHTML = "<div class='p-5 text-center text-muted'>දැනට පටිගත කිරීම් කිසිවක් නොමැත.</div>";
             return;
           }
 
@@ -210,9 +761,8 @@
 
           Object.keys(data).forEach((key) => {
             const item = data[key];
-            const videoCategory = item.category || "both"; // 'theory', 'paper', or 'both'
+            const videoCategory = item.category || "both";
 
-            // Check if student has access to this video
             let canAccess = false;
             if (videoCategory === "both") {
               canAccess = true;
@@ -224,13 +774,16 @@
 
             if (item.active && canAccess) {
               hasAccessibleVideos = true;
+              const safeTitle = String(item.title || "").replace(/"/g, "&quot;");
+              const safeUrl = String(item.url || "").replace(/'/g, "\\'");
+
               const card = document.createElement("div");
-              card.className = "card overflow-hidden shadow-sm rounded-4 border-0 mb-4";
+              card.className = "recording-card overflow-hidden mb-4";
               card.innerHTML = `
-                <div class="card-body p-4 text-center">
-                  <h2 class="fw-bolder mb-3">${item.title}</h2>
-                  <button class="btn btn-outline-primary rounded-pill px-4" onclick="window.handleMediaLink('${item.url}')">
-                    <i class="bi bi-play-circle-fill"></i> View Video
+                <div class="p-4 text-center">
+                  <h3 class="fw-bold text-white mb-3">${safeTitle}</h3>
+                  <button class="btn btn-watch-pro rounded-pill px-4" onclick="window.handleMediaLink('${safeUrl}')">
+                    <i class="bi bi-play-circle-fill me-1"></i> View Video
                   </button>
                 </div>`;
               recSection.appendChild(card);
@@ -238,31 +791,23 @@
           });
 
           if (!hasAccessibleVideos) {
-            recSection.innerHTML = "<div class='p-5 text-muted'>ඔබට අදාළ පන්ති පටිගත කිරීම් කිසිවක් නොමැත.</div>";
+            recSection.innerHTML = "<div class='p-5 text-center text-muted'>ඔබට අදාළ පන්ති පටිගත කිරීම් කිසිවක් නොමැත.</div>";
           }
         });
+
+        __activeUnsubs.push(() => recRef.off("value", recUnsub));
       }
 
-      // Fetch Live Zoom Link Dynamic Routing
-      onValue(ref(db, "liveLinks/grade06"), (snapshot) => {
-        const linkData = snapshot.val();
-        const goLiveBtn = document.getElementById("goLiveBtn");
-        if (linkData && linkData.url) {
-          goLiveBtn.onclick = () => window.handleMediaLink(linkData.url);
-        } else {
-          goLiveBtn.onclick = () => alert("තවම සජීවී පන්තියේ ලින්ක් එක එකතු කර නැත.");
-        }
-      });
-
-      // Initialize Recordings Filter
       loadRecordings();
 
-      // Notifications Listener with Unread State Tracking
+      // Notifications Listener with Red Dot Indicator & Modal
       const notifList = document.getElementById("notifList");
       const redLightDot = document.getElementById("redLightDot");
       const notifBellBtn = document.getElementById("notifBellBtn");
 
-      onValue(ref(db, "notifications"), (snapshot) => {
+      const notifRef = ref(db, "notifications");
+      const notifUnsub = onValue(notifRef, (snapshot) => {
+        if (__secLocked) return;
         const data = snapshot.val();
         if (!data) {
           redLightDot.style.display = "none";
@@ -275,11 +820,11 @@
         let activeItems = [];
         let hasUnread = false;
 
-        const lastSeenTime = parseInt(localStorage.getItem("notifLastSeenTime") || "0");
+        const lastSeenTime = parseInt(localStorage.getItem("notifLastSeenTime") || "0", 10);
 
         const processItems = (itemsObj, pathPrefix) => {
           if (!itemsObj) return;
-          Object.keys(itemsObj).forEach(key => {
+          Object.keys(itemsObj).forEach((key) => {
             const item = itemsObj[key];
             const created = item.createdAt || item.timestamp || 0;
 
@@ -294,42 +839,36 @@
           });
         };
 
-        // 1. Global Notifications
         processItems(data.global, "global");
-
-        // 2. Grade 06 Notifications (supports grade06 & grade6 paths)
         processItems(data.grade06, "grade06");
         processItems(data.grade6, "grade6");
-
-        // 3. Student Specific Notifications
         if (studentClassId && data.students && data.students[studentClassId]) {
           processItems(data.students[studentClassId], `students/${studentClassId}`);
         }
 
-        // Render Red Light Dot
-        if (hasUnread) {
-          redLightDot.style.display = "block";
-        } else {
-          redLightDot.style.display = "none";
-        }
+        redLightDot.style.display = hasUnread ? "block" : "none";
 
-        // Render Items inside Modal
         if (activeItems.length > 0) {
           activeItems.sort((a, b) => (b.createdAt || b.timestamp || 0) - (a.createdAt || a.timestamp || 0));
           notifList.innerHTML = "";
 
-          activeItems.forEach(n => {
+          activeItems.forEach((n) => {
             const timeVal = n.createdAt || n.timestamp;
-            const dateStr = timeVal ? new Date(timeVal).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '';
-            const linkBtn = n.link ? `<br/><button onclick="window.handleMediaLink('${n.link}')" class="btn btn-sm btn-primary mt-2 rounded-pill">Open Link</button>` : '';
+            const dateStr = timeVal
+              ? new Date(timeVal).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+              : "";
+            const safeLink = n.link ? String(n.link).replace(/'/g, "\\'") : "";
+            const linkBtn = n.link
+              ? `<br/><button onclick="window.handleMediaLink('${safeLink}')" class="btn btn-sm btn-watch-pro mt-2 rounded-pill">Open Link</button>`
+              : "";
 
             notifList.innerHTML += `
-              <div class="border-bottom pb-2 mb-2 text-start">
+              <div class="pb-3 mb-3 text-start" style="border-bottom: 1px solid rgba(148,163,184,0.15);">
                 <div class="d-flex justify-content-between align-items-center">
-                  <strong class="text-dark">${n.title}</strong>
+                  <strong class="text-white">${n.title || "Notification"}</strong>
                   <small class="text-muted" style="font-size: 11px;">${dateStr}</small>
                 </div>
-                <p class="mb-1 text-secondary small">${n.message}</p>
+                <p class="mb-1 small" style="color: #cbd5e1;">${n.message || ""}</p>
                 ${linkBtn}
               </div>
             `;
@@ -339,27 +878,13 @@
         }
       });
 
-      // Clear Red Light when clicking Bell Button and save timestamp
+      __activeUnsubs.push(() => notifRef.off("value", notifUnsub));
+
       notifBellBtn.addEventListener("click", () => {
+        if (__secLocked) return;
         redLightDot.style.display = "none";
         localStorage.setItem("notifLastSeenTime", Date.now().toString());
       });
-
-      // View Switcher
-      toLive.onclick = () => {
-        recSection.style.display = "none";
-        liveSection.style.display = "block";
-        toLive.style.display = "none";
-        toRec.style.display = "inline-block";
-      };
-      toRec.onclick = () => {
-        recSection.style.display = "block";
-        liveSection.style.display = "none";
-        toLive.style.display = "inline-block";
-        toRec.style.display = "none";
-      };
-
-      document.getElementById("darkModeToggle").onclick = () => document.body.classList.toggle("dark-mode");
     </script>
   </body>
 </html>
