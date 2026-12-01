@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="ආදරණීය ගණිතය පන්තිය - K. Malinda Sri Athugalpura Next-Gen LMS Platform" />
     <meta name="author" content="K. Malinda Sri Athugalpura" />
-    <meta name="theme-color" content="#00f2fe" />
+    <meta name="theme-color" content="#0a0c10" />
 
     <!-- Apple iOS & Windows PWA Meta -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="WebMaths" />
     <meta name="msapplication-TileImage" content="pic2.jpg" />
@@ -55,8 +56,13 @@
     <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
 
     <style>
+        :root {
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
         html {
-            scroll-padding-top: 92px;
+            scroll-padding-top: calc(96px + var(--safe-top));
             overflow-x: hidden;
             overflow-x: clip;
         }
@@ -70,18 +76,40 @@
             -webkit-user-select: none;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
             touch-action: manipulation;
         }
 
         section[id] {
-            scroll-margin-top: 92px;
+            scroll-margin-top: calc(96px + var(--safe-top));
+        }
+
+        .apple-top-header {
+            padding-top: calc(0.5rem + var(--safe-top));
+        }
+
+        .hero-safe-top {
+            padding-top: calc(6.75rem + var(--safe-top));
+        }
+
+        @media (min-width: 640px) {
+            .hero-safe-top {
+                padding-top: calc(8rem + var(--safe-top));
+            }
+        }
+
+        @media (min-width: 768px) {
+            .hero-safe-top {
+                padding-top: calc(10.5rem + var(--safe-top));
+            }
         }
 
         .glass-nav {
-            background: rgba(10, 12, 16, 0.88);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(12, 15, 22, 0.86);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.65);
         }
 
         .glass-card {
@@ -104,9 +132,53 @@
             }
         }
 
+        .recordings-modern-shell {
+            position: relative;
+            background: linear-gradient(180deg, rgba(16, 20, 30, 0.82) 0%, rgba(11, 14, 21, 0.92) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 2px solid rgba(0, 242, 254, 0.45);
+            border-radius: 24px;
+            padding: 1rem;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 50px -24px rgba(0, 0, 0, 0.8);
+        }
+
+        @media (min-width: 640px) {
+            .recordings-modern-shell {
+                padding: 1.5rem;
+            }
+        }
+
+        .recordings-scroll-area {
+            max-height: 530px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0, 242, 254, 0.35) transparent;
+        }
+
+        .recordings-scroll-area::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .recordings-scroll-area::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.35);
+            border-radius: 9999px;
+        }
+
+        .recordings-scroll-area::-webkit-scrollbar-thumb {
+            background: rgba(0, 242, 254, 0.35);
+            border-radius: 9999px;
+        }
+
+        .recordings-scroll-area::-webkit-scrollbar-thumb:hover {
+            background: #00f2fe;
+        }
+
         .text-gradient {
             background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
@@ -139,7 +211,7 @@
         }
 
         .mobile-bottom-wrap {
-            padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+            padding-bottom: calc(0.5rem + var(--safe-bottom));
         }
 
         ::-webkit-scrollbar {
@@ -174,12 +246,12 @@
         </button>
     </div>
 
-    <!-- Header Navigation -->
-    <header class="fixed top-2 sm:top-3 left-0 right-0 z-50 px-2.5 sm:px-4 max-w-7xl mx-auto">
-        <nav class="glass-nav rounded-2xl-custom px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between shadow-2xl gap-2 min-w-0">
+    <!-- Header Navigation (Apple Safe-Area Ready) -->
+    <header class="apple-top-header fixed top-0 left-0 right-0 z-50 px-2.5 sm:px-4 max-w-7xl mx-auto">
+        <nav class="glass-nav rounded-2xl-custom px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 min-w-0">
             <a href="#home" class="flex items-center gap-2 min-w-0 flex-1 lg:flex-initial">
                 <img src="pic2.jpg" alt="Logo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover border border-primary/40 shadow-lg shadow-primary/15 shrink-0" />
-                <span class="text-xs xs:text-sm sm:text-lg md:text-xl font-extrabold text-white tracking-tight truncate">
+                <span class="text-xs sm:text-lg md:text-xl font-extrabold text-white tracking-tight truncate">
                     ආද❤️ණීය <span class="text-gradient">ගණිතය පන්තිය</span>
                 </span>
             </a>
@@ -208,7 +280,7 @@
 
     <main id="mainPortalContainer" class="min-w-0">
         <!-- Hero Section -->
-        <section id="home" class="relative pt-28 sm:pt-32 md:pt-44 pb-16 sm:pb-20 px-4 max-w-7xl mx-auto">
+        <section id="home" class="hero-safe-top relative pb-16 sm:pb-20 px-4 max-w-7xl mx-auto">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
                 <div class="space-y-5 sm:space-y-6 text-center lg:text-left reveal min-w-0">
                     <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/90 border border-primary/30 text-primary text-[11px] sm:text-xs font-bold uppercase tracking-wider max-w-full">
@@ -323,21 +395,36 @@
 
         <!-- 3. Recordings & 4. Featured Videos Section -->
         <section id="videos" class="py-16 sm:py-20 px-4 max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-4 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4 reveal">
                 <div>
-                    <span id="recordingsBadge" class="text-xs font-bold text-primary uppercase tracking-widest">Class Recordings</span>
-                    <h2 id="recordingsHeading" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mt-1">පාඩම් Recordings</h2>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-[11px] font-bold uppercase tracking-widest mb-2">
+                        <i class="fa-solid fa-clapperboard"></i>
+                        <span id="recordingsBadge">Class Recordings</span>
+                    </div>
+                    <h2 id="recordingsHeading" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">පාඩම් Recordings</h2>
                     <p id="recordingsSubheading" class="text-slate-400 mt-1 text-sm sm:text-base">ඔබට අවශ්‍ය පාඩම තෝරාගෙන නැරඹීම ආරම්භ කරන්න.</p>
                 </div>
-                <div class="w-full md:w-72">
+                <div class="w-full md:w-80">
                     <div class="relative">
                         <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                        <input type="text" id="lessonSearch" placeholder="පාඩම සොයන්න (උදා: භාග)..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary" />
+                        <input type="text" id="lessonSearch" placeholder="පාඩම සොයන්න (උදා: භාග)..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-900/90 border border-slate-700/90 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary shadow-inner" />
                     </div>
                 </div>
             </div>
 
-            <div id="recordingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-10 sm:mb-16"></div>
+            <!-- Modern Fixed-Height Scrollable Recordings Tray -->
+            <div class="recordings-modern-shell mb-10 sm:mb-14 reveal">
+                <div class="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-slate-800/90 text-xs text-slate-400">
+                    <span class="inline-flex items-center gap-2 font-semibold text-slate-300">
+                        <span class="w-2 h-2 rounded-full bg-primary"></span>
+                        <span>Lesson Archive Tray</span>
+                    </span>
+                    <span id="recordingsCountBadge" class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-bold text-primary">
+                        Scrollable List
+                    </span>
+                </div>
+                <div id="recordingsGrid" class="recordings-scroll-area grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 pr-1"></div>
+            </div>
 
             <a href="papers.html" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold shadow-xl shadow-primary/25 hover:scale-[1.03] active:scale-[0.98] transition flex items-center justify-center gap-2 text-sm sm:text-base">
                 <i class="fa-solid fa-file-pdf"></i>
@@ -1005,6 +1092,7 @@
             document.getElementById("recordingsSubheading").textContent = r.subheading;
 
             const grid = document.getElementById("recordingsGrid");
+            const countBadge = document.getElementById("recordingsCountBadge");
             const query = filterText.trim().toLowerCase();
 
             const filtered = r.items.filter((item) => {
@@ -1016,9 +1104,13 @@
                 );
             });
 
+            if (countBadge) {
+                countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? "Lesson" : "Lessons"}`;
+            }
+
             if (filtered.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full glass-card p-8 rounded-2xl-custom text-center text-slate-400 text-sm">
+                    <div class="col-span-full rounded-2xl bg-slate-900/70 border border-slate-800/90 p-8 text-center text-slate-400 text-sm">
                         "${filterText}" සඳහා ගැලපෙන පාඩමක් හමු නොවීය.
                     </div>`;
                 return;
@@ -1027,17 +1119,18 @@
             grid.innerHTML = filtered
                 .map(
                     (item) => `
-                    <div class="glass-card p-5 sm:p-6 rounded-2xl-custom flex flex-col justify-between min-w-0">
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-800/90 hover:border-primary/40 p-5 flex flex-col justify-between min-w-0 transition duration-300 hover:-translate-y-0.5 shadow-lg shadow-black/25">
                         <div>
                             ${item.image ? `<img src="${item.image}" alt="${item.title}" loading="lazy" class="w-full h-36 object-cover rounded-xl mb-4 border border-slate-800" />` : ""}
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">${item.code || "Lesson"}</span>
-                                ${item.tag ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[11px] font-semibold">${item.tag}</span>` : `<i class="fa-solid fa-play text-primary"></i>`}
+                                <span class="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[11px] font-bold tracking-wide">${item.code || "Lesson"}</span>
+                                ${item.tag ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-800/90 text-slate-300 text-[11px] font-semibold">${item.tag}</span>` : `<span class="w-7 h-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-xs"><i class="fa-solid fa-play"></i></span>`}
                             </div>
-                            <h3 class="font-bold text-white text-lg sm:text-xl mb-5">${item.title}</h3>
+                            <h3 class="font-bold text-white text-base sm:text-lg leading-snug mb-5">${item.title}</h3>
                         </div>
-                        <a href="javascript:void(0)" data-ext-url="${xEnc(item.url)}" class="rec-open-btn w-full block py-3 text-center rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-sm hover:opacity-90 transition">
-                            Watch Recording
+                        <a href="javascript:void(0)" data-ext-url="${xEnc(item.url)}" class="rec-open-btn w-full py-2.5 px-4 text-center rounded-xl bg-slate-800/90 hover:bg-gradient-to-r hover:from-primary hover:to-secondary text-white hover:text-black border border-slate-700/80 hover:border-transparent font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle-play"></i>
+                            <span>Watch Recording</span>
                         </a>
                     </div>`
                 )
