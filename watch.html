@@ -37,6 +37,14 @@
         -webkit-tap-highlight-color: transparent;
       }
 
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        background-color: var(--bg-base);
+      }
+
       body {
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         background-color: var(--bg-base);
@@ -50,8 +58,6 @@
         -moz-user-select: none;
         -ms-user-select: none;
         overflow-x: hidden;
-        margin: 0;
-        padding: 0;
         min-height: 100vh;
         min-height: 100dvh;
         display: flex;
@@ -89,13 +95,46 @@
         animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
 
-      body.ios-cinema-mode .player-header {
+      /* Fullscreen / Theater mode for iOS Safari & Chrome without cropping */
+      body.ios-fullscreen-active {
+        background: #000000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      body.ios-fullscreen-active .player-header {
         display: none;
       }
 
-      body.ios-cinema-mode .main-container {
+      body.ios-fullscreen-active .main-container {
         max-width: 100%;
-        padding: 8px;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      body.ios-fullscreen-active .player-container {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      body.ios-fullscreen-active .video-wrapper {
+        width: 100%;
+        padding-bottom: 0;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        max-height: 92dvh;
+      }
+
+      @media (orientation: landscape) {
+        body.ios-fullscreen-active .video-wrapper {
+          width: 100%;
+          height: 100dvh;
+          max-height: 100dvh;
+          aspect-ratio: auto;
+        }
       }
 
       .player-header {
@@ -153,10 +192,6 @@
         border-radius: 24px;
         overflow: hidden;
         box-shadow: 0 24px 54px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(139, 92, 246, 0.25);
-      }
-
-      body.ios-cinema-mode .player-container {
-        border-radius: 14px;
       }
 
       .video-wrapper {
@@ -493,10 +528,11 @@
     <script>
       let __playerLocked = false;
       let isSeeking = false;
-      let iosCinemaActive = false;
+      let iosFullscreenActive = false;
 
+      // Covers iPhone/iPad Safari, Chrome on iOS (CriOS), and iOS WebViews
       const isIOSDevice =
-        /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        /iPad|iPhone|iPod|CriOS/.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
       document.addEventListener("contextmenu", (e) => {
@@ -772,22 +808,17 @@
       function syncFullscreenIcon() {
         const fsIcon = document.getElementById("fsIcon");
         const isNativeFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-        const active = isNativeFs || iosCinemaActive;
+        const active = isNativeFs || iosFullscreenActive;
         if (fsIcon) {
           fsIcon.className = active ? "bi bi-fullscreen-exit" : "bi bi-fullscreen";
         }
         setTimeout(moveWatermark, 120);
       }
 
-      function tryIOSVideoNativeFullscreen() {
-        try {
-          const iframe = document.querySelector("#videoWrapper iframe");
-          if (iframe && typeof iframe.webkitEnterFullscreen === "function") {
-            iframe.webkitEnterFullscreen();
-            return true;
-          }
-        } catch (_) {}
-        return false;
+      function setIOSFullscreen(enable) {
+        iosFullscreenActive = Boolean(enable);
+        document.body.classList.toggle("ios-fullscreen-active", iosFullscreenActive);
+        syncFullscreenIcon();
       }
 
       function toggleCustomFullScreen() {
@@ -797,21 +828,14 @@
         if (isNativeFs) {
           if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
           else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-          iosCinemaActive = false;
-          document.body.classList.remove("ios-cinema-mode");
-          syncFullscreenIcon();
+          setIOSFullscreen(false);
           showControls();
           return;
         }
 
-        // iOS: try native video fullscreen first; if blocked on YouTube iframe, toggle clean cinema view (no crop)
+        // iPhone Safari & iPhone Chrome: use clean non-cropping mode
         if (isIOSDevice) {
-          const openedNative = tryIOSVideoNativeFullscreen();
-          if (!openedNative) {
-            iosCinemaActive = !iosCinemaActive;
-            document.body.classList.toggle("ios-cinema-mode", iosCinemaActive);
-            syncFullscreenIcon();
-          }
+          setIOSFullscreen(!iosFullscreenActive);
           showControls();
           return;
         }
@@ -822,15 +846,14 @@
             const res = reqFs.call(container);
             if (res && typeof res.catch === "function") {
               res.catch(() => {
-                iosCinemaActive = !iosCinemaActive;
-                document.body.classList.toggle("ios-cinema-mode", iosCinemaActive);
-                syncFullscreenIcon();
+                setIOSFullscreen(!iosFullscreenActive);
               });
             }
           } catch (_) {
-            iosCinemaActive = !iosCinemaActive;
-            document.body.classList.toggle("ios-cinema-mode", iosCinemaActive);
+            setIOSFullscreen(!iosFullscreenActive);
           }
+        } else {
+          setIOSFullscreen(!iosFullscreenActive);
         }
 
         syncFullscreenIcon();
