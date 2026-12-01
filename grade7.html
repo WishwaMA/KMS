@@ -1,79 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no"
-    />
-    <title>Video Player - ආද❤️ණීය ගණිතය පන්තිය</title>
-
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Grade 07 - ආද❤️ණීය ගණිතය පන්තිය</title>
     <link rel="icon" type="image/x-icon" href="pic2.jpg" />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
-
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="styles.css" rel="stylesheet" />
     <style>
       :root {
         --bg-base: #070911;
-        --surface-glass: rgba(16, 21, 38, 0.82);
-        --border-glass: rgba(139, 92, 246, 0.25);
-        --text-main: #f8fafc;
-        --text-sub: #94a3b8;
-        --accent-purple: #7c3aed;
-        --accent-blue: #2563eb;
+        --surface-glass: rgba(16, 21, 38, 0.8);
+        --surface-card: rgba(20, 27, 48, 0.88);
+        --border-glass: rgba(139, 92, 246, 0.22);
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
       }
 
       * {
         box-sizing: border-box;
-        -webkit-tap-highlight-color: transparent;
-      }
-
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        min-height: 100%;
-        background-color: var(--bg-base);
       }
 
       body {
-        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         background-color: var(--bg-base);
         background-image:
-          radial-gradient(ellipse 65% 45% at 15% 10%, rgba(124, 58, 237, 0.24), transparent 60%),
-          radial-gradient(ellipse 60% 45% at 85% 15%, rgba(37, 99, 235, 0.2), transparent 60%),
-          radial-gradient(ellipse 50% 40% at 50% 92%, rgba(14, 165, 233, 0.12), transparent 65%);
-        color: var(--text-main);
-        user-select: none;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        -ms-user-select: none;
-        overflow-x: hidden;
+          radial-gradient(ellipse 65% 45% at 15% 8%, rgba(124, 58, 237, 0.22), transparent 60%),
+          radial-gradient(ellipse 60% 45% at 85% 12%, rgba(37, 99, 235, 0.2), transparent 60%),
+          radial-gradient(ellipse 50% 40% at 50% 90%, rgba(14, 165, 233, 0.12), transparent 65%);
+        color: var(--text-primary);
         min-height: 100vh;
-        min-height: 100dvh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-
-      body.fs-locked {
-        overflow: hidden !important;
+        overflow-x: hidden;
+        -webkit-user-select: none;
+        user-select: none;
       }
 
       @keyframes fadeSlideUp {
         from {
           opacity: 0;
-          transform: translateY(18px);
+          transform: translateY(20px);
         }
         to {
           opacity: 1;
@@ -81,466 +49,403 @@
         }
       }
 
-      @keyframes livePulse {
+      @keyframes characterBreath {
         0%, 100% {
-          opacity: 1;
-          transform: scale(1);
+          transform: translateY(0px) scale(1);
         }
         50% {
-          opacity: 0.45;
-          transform: scale(0.8);
+          transform: translateY(-7px) scale(1.015);
         }
       }
 
-      .main-container {
-        width: 100%;
-        max-width: 680px;
-        margin: 0 auto;
-        padding: 14px;
-        animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      @keyframes haloPulse {
+        0%, 100% {
+          opacity: 0.45;
+          transform: scale(0.96);
+        }
+        50% {
+          opacity: 0.85;
+          transform: scale(1.06);
+        }
       }
 
-      .player-header {
-        display: flex;
-        justify-content: space-between;
+      @keyframes redDotPulse {
+        0% {
+          transform: scale(0.92);
+          box-shadow: 0 0 0 0 rgba(255, 42, 95, 0.8);
+        }
+        70% {
+          transform: scale(1.08);
+          box-shadow: 0 0 0 9px rgba(255, 42, 95, 0);
+        }
+        100% {
+          transform: scale(0.92);
+          box-shadow: 0 0 0 0 rgba(255, 42, 95, 0);
+        }
+      }
+
+      .anim-fade-up {
+        animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .anim-delay-1 {
+        animation-delay: 0.12s;
+      }
+
+      /* Minimal Top Header (Only Title + Notification Bell) */
+      .minimal-topbar {
+        background: rgba(9, 12, 22, 0.85);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border-glass);
+      }
+
+      .text-grad {
+        background: linear-gradient(135deg, #c084fc 0%, #60a5fa 55%, #38bdf8 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .bell-btn {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(59, 130, 246, 0.22));
+        border: 1px solid rgba(167, 139, 250, 0.4);
+        color: #f8fafc;
+        display: inline-flex;
         align-items: center;
-        gap: 10px;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      }
+
+      .bell-btn:hover {
+        transform: translateY(-2px) scale(1.03);
+        border-color: #60a5fa;
+        box-shadow: 0 10px 22px -8px rgba(99, 102, 241, 0.65);
+      }
+
+      .red-dot {
+        position: absolute;
+        top: 6px;
+        right: 7px;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background-color: #ff2a5f;
+        border: 2px solid #090c16;
+        display: none;
+        animation: redDotPulse 1.6s infinite;
+      }
+
+      .welcome-box {
+        background: var(--surface-glass);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--border-glass);
+        border-radius: 28px;
+        box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.75);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .welcome-box::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, rgba(139, 92, 246, 0.08), transparent 45%, rgba(59, 130, 246, 0.08));
+        pointer-events: none;
+      }
+
+      .character-stage {
+        position: relative;
+        width: 192px;
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+      }
+
+      .character-halo {
+        position: absolute;
+        width: 170px;
+        height: 170px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.45), rgba(59, 130, 246, 0.16) 60%, transparent 75%);
+        filter: blur(10px);
+        animation: haloPulse 3.6s ease-in-out infinite;
+        z-index: 0;
+      }
+
+      .character-figure {
+        position: relative;
+        z-index: 1;
+        width: 182px;
+        height: 210px;
+        animation: characterBreath 4.2s ease-in-out infinite;
+        filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.65));
+      }
+
+      .mini-motivation-strip {
+        background: rgba(15, 23, 42, 0.72);
+        border-left: 3px solid #8b5cf6;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+        border-right: 1px solid rgba(148, 163, 184, 0.14);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 14px;
+        padding: 11px 14px;
+      }
+
+      .rec-panel {
         background: var(--surface-glass);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         border: 1px solid var(--border-glass);
-        border-radius: 18px;
-        padding: 10px 14px;
-        margin-bottom: 12px;
-        box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.75);
+        border-radius: 28px;
       }
 
-      .brand-mini {
-        font-size: 13px;
-        font-weight: 800;
-        background: linear-gradient(135deg, #c084fc 0%, #60a5fa 60%, #38bdf8 100%);
-        background-clip: text;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+      .recording-card {
+        background: var(--surface-card);
+        border: 1px solid rgba(129, 140, 248, 0.18);
+        border-radius: 22px;
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        animation: fadeSlideUp 0.45s ease both;
       }
 
-      .btn-back {
-        background: rgba(139, 92, 246, 0.16);
-        border: 1px solid rgba(167, 139, 250, 0.35);
-        color: #f8fafc;
-        padding: 6px 14px;
-        font-size: 12.5px;
-        font-weight: 700;
-        border-radius: 50px;
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        cursor: pointer;
-        transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      .recording-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(96, 165, 250, 0.55);
+        box-shadow: 0 18px 34px -14px rgba(59, 130, 246, 0.35);
       }
 
-      .btn-back:hover {
-        background: rgba(139, 92, 246, 0.28);
-        border-color: #93c5fd;
-        transform: translateX(-2px);
-      }
-
-      .player-container {
-        position: relative;
-        width: 100%;
-        background: #04050a;
-        border-radius: 24px;
-        overflow: hidden;
-        box-shadow: 0 24px 54px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(139, 92, 246, 0.25);
-      }
-
-      /* Clean Fullscreen without 100vw overflow */
-      .player-container.pseudo-fullscreen {
-        position: fixed !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100vh !important;
-        height: 100dvh !important;
-        max-width: 100% !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        z-index: 99999 !important;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #000000 !important;
-      }
-
-      .player-container.pseudo-fullscreen .video-wrapper {
-        width: 100% !important;
-        height: 100% !important;
-        padding-bottom: 0 !important;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .player-container.pseudo-fullscreen .video-wrapper iframe,
-      .player-container.pseudo-fullscreen .video-wrapper div#ytPlayer {
-        width: 100% !important;
-        height: 100% !important;
-        max-width: 100% !important;
-        max-height: 100% !important;
-      }
-
-      .player-container.pseudo-fullscreen .controls-overlay {
-        padding-top: max(12px, env(safe-area-inset-top));
-        padding-bottom: max(14px, env(safe-area-inset-bottom));
-        padding-left: max(12px, env(safe-area-inset-left));
-        padding-right: max(12px, env(safe-area-inset-right));
-      }
-
-      .video-wrapper {
-        position: relative;
-        width: 100%;
-        padding-bottom: 56.25%;
-        height: 0;
-        background: #04050a;
-        overflow: hidden;
-      }
-
-      .video-wrapper iframe,
-      .video-wrapper div#ytPlayer {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100% !important;
-        height: 100% !important;
-        border: 0;
-        pointer-events: none;
-      }
-
-      .player-error-box {
-        position: absolute;
-        inset: 0;
-        z-index: 25;
-        background: rgba(7, 9, 17, 0.94);
-        display: none;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 20px;
-      }
-
-      .player-error-box.show {
-        display: flex;
-      }
-
-      .controls-overlay {
-        position: absolute;
-        inset: 0;
-        z-index: 20;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        background: linear-gradient(
-          180deg,
-          rgba(7, 9, 17, 0.72) 0%,
-          rgba(7, 9, 17, 0.22) 45%,
-          rgba(7, 9, 17, 0.82) 100%
-        );
-        transition: opacity 0.28s ease;
-        padding: 12px;
-        touch-action: manipulation;
-      }
-
-      .hide-controls .controls-overlay {
-        opacity: 0;
-        pointer-events: none;
-      }
-
-      .top-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-
-      .right-top-actions {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        flex-wrap: wrap;
-      }
-
-      .center-controls {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 18px;
-      }
-
-      .btn-circle {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: rgba(15, 23, 42, 0.78);
-        border: 1px solid rgba(167, 139, 250, 0.35);
+      .btn-watch-pro {
+        background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
         color: #ffffff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 18px;
-        cursor: pointer;
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-      }
-
-      .btn-circle:hover,
-      .btn-circle:active {
-        transform: scale(1.06);
-        border-color: #60a5fa;
-        background: rgba(30, 41, 59, 0.9);
-      }
-
-      .btn-circle.play-btn {
-        width: 58px;
-        height: 58px;
-        font-size: 24px;
-        background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
-        border-color: rgba(226, 232, 240, 0.35);
-        box-shadow: 0 12px 26px -8px rgba(79, 70, 229, 0.85);
-      }
-
-      .btn-circle.play-btn:hover {
-        filter: brightness(1.1);
-      }
-
-      .bottom-bar {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-
-      .timeline-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .time-display {
-        font-size: 11.5px;
+        border: none;
         font-weight: 700;
+        padding: 10px 24px;
+        box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.7);
+        transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn-watch-pro:hover {
+        color: #ffffff;
+        filter: brightness(1.08);
+        transform: translateY(-2px);
+        box-shadow: 0 14px 26px -8px rgba(59, 130, 246, 0.8);
+      }
+
+      .modal-content.pro-modal {
+        background: #0e1324;
         color: #f8fafc;
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        border-radius: 22px;
       }
 
-      .time-muted {
-        color: var(--text-sub);
+      .modal-content.pro-modal .modal-header,
+      .modal-content.pro-modal .modal-footer {
+        border-color: rgba(148, 163, 184, 0.14);
       }
 
-      .seek-bar {
-        width: 100%;
-        height: 6px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.24);
-        appearance: none;
-        -webkit-appearance: none;
-        outline: none;
-        cursor: pointer;
-        touch-action: manipulation;
+      .modal-content.pro-modal .btn-close {
+        filter: invert(1);
       }
 
-      .seek-bar::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        appearance: none;
-        width: 16px;
-        height: 16px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #c084fc, #38bdf8);
-        cursor: pointer;
-        border: 2px solid #ffffff;
-        box-shadow: 0 0 10px rgba(96, 165, 250, 0.85);
+      .text-muted {
+        color: var(--text-secondary) !important;
       }
 
-      .speed-select,
-      .control-btn,
-      .quality-badge {
-        background: rgba(15, 23, 42, 0.78);
-        color: #f8fafc;
-        border: 1px solid rgba(148, 163, 184, 0.28);
-        font-size: 11px;
-        font-weight: 700;
-        border-radius: 999px;
-        padding: 4px 9px;
-        cursor: pointer;
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
-      }
-
-      .quality-badge {
-        color: #a5f3fc;
-        border-color: rgba(34, 211, 238, 0.35);
-      }
-
-      .live-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: rgba(255, 42, 95, 0.2);
-        color: #ff6b8b;
-        border: 1px solid rgba(255, 42, 95, 0.45);
-        font-size: 11px;
-        font-weight: 800;
-        padding: 2px 9px;
-        border-radius: 999px;
-      }
-
-      .live-btn .dot {
-        width: 7px;
-        height: 7px;
-        background-color: #ff2a5f;
-        border-radius: 50%;
-        box-shadow: 0 0 8px #ff2a5f;
-        animation: livePulse 1.4s infinite;
-      }
-
-      #watermark {
-        position: absolute;
-        z-index: 15;
-        color: rgba(255, 255, 255, 0.46);
-        font-size: 10px;
-        font-weight: 600;
-        pointer-events: none;
-        padding: 3px 8px;
-        background: rgba(7, 9, 17, 0.55);
-        border: 1px solid rgba(148, 163, 184, 0.18);
-        border-radius: 999px;
-        white-space: nowrap;
-        max-width: calc(100% - 24px);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        transition: left 0.45s ease, top 0.45s ease;
-      }
-
-      :fullscreen .player-container,
-      :-webkit-full-screen .player-container {
-        width: 100% !important;
-        height: 100vh !important;
-        border-radius: 0 !important;
-        max-width: 100% !important;
-      }
-
-      :fullscreen .video-wrapper,
-      :-webkit-full-screen .video-wrapper {
-        height: 100vh !important;
-        padding-bottom: 0 !important;
+      .pro-footer {
+        background: rgba(7, 10, 19, 0.92);
+        border-top: 1px solid var(--border-glass);
+        color: var(--text-secondary);
       }
     </style>
   </head>
-  <body oncontextmenu="return false;">
-    <div class="main-container" id="playerMainContainer">
-      <div class="player-header">
-        <button type="button" onclick="history.back()" class="btn-back">
-          <i class="bi bi-arrow-left"></i> Back
-        </button>
-        <span class="brand-mini">ආද❤️ණීය ගණිතය පන්තිය</span>
-      </div>
 
-      <div id="videoSection" class="player-container">
-        <div class="video-wrapper" id="videoWrapper">
-          <div id="ytPlayer"></div>
+  <body class="d-flex flex-column min-vh-100">
+    <main class="flex-shrink-0" id="mainGradeContainer">
+      <!-- Minimal Top Bar: Class Title + Notification Bell Only -->
+      <header class="minimal-topbar py-3 sticky-top">
+        <div class="container px-3 px-sm-5 d-flex align-items-center justify-content-between">
+          <a class="text-decoration-none fw-bolder text-grad fs-6 fs-sm-5" href="#">
+            ආද❤️ණීය ගණිතය පන්තිය
+          </a>
 
-          <div id="watermark">Loading User...</div>
+          <div
+            class="bell-btn"
+            id="notifBellBtn"
+            data-bs-toggle="modal"
+            data-bs-target="#notifModal"
+            title="Notifications"
+            role="button"
+            tabindex="0"
+          >
+            <i class="bi bi-bell-fill fs-5"></i>
+            <span id="redLightDot" class="red-dot"></span>
+          </div>
+        </div>
+      </header>
 
-          <div class="player-error-box" id="playerErrorBox">
-            <i class="bi bi-exclamation-triangle-fill fs-2 text-warning mb-2"></i>
-            <div class="fw-bold mb-1">වීඩියෝව ධාවනය කළ නොහැක</div>
-            <p class="small text-secondary mb-3" id="playerErrorText">
-              මෙම වීඩියෝව website එක තුළ play කිරීමට අවසර නැත හෝ link එකේ ගැටලුවක් ඇත.
-            </p>
-            <button type="button" class="btn-back" onclick="location.reload()">
-              <i class="bi bi-arrow-clockwise"></i> Retry
-            </button>
+      <section class="py-4 py-md-5">
+        <div class="container px-3 px-sm-5">
+          <!-- Welcome Box -->
+          <div class="welcome-box p-4 p-md-5 mb-5 anim-fade-up">
+            <div class="row g-4 align-items-center">
+              <!-- Cartoon Student Character Holding Books -->
+              <div class="col-12 col-md-auto text-center">
+                <div class="character-stage">
+                  <div class="character-halo" id="characterHalo"></div>
+                  <div class="character-figure" id="realisticCharacterBox"></div>
+                </div>
+                <span
+                  id="timeMoodChip"
+                  class="badge rounded-pill px-3 py-1 mt-1"
+                  style="background: rgba(139, 92, 246, 0.18); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.35);"
+                >
+                  Morning Focus
+                </span>
+              </div>
+
+              <!-- Student Profile & Details -->
+              <div class="col text-center text-md-start">
+                <div id="timeGreeting" class="fw-bold mb-1" style="color: #c084fc; font-size: 1rem;">
+                  Good Morning ☀️
+                </div>
+                <h1 id="welcome-message" class="h2 fw-bolder text-white mb-2">
+                  Hello, Student 👋
+                </h1>
+
+                <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2 mb-3">
+                  <span class="badge rounded-pill px-3 py-2" style="background: rgba(139, 92, 246, 0.16); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.35);">
+                    <i class="bi bi-mortarboard-fill me-1"></i> Grade 07
+                  </span>
+                  <span id="studentClassInfo" class="badge rounded-pill px-3 py-2" style="background: rgba(59, 130, 246, 0.16); color: #bfdbfe; border: 1px solid rgba(59, 130, 246, 0.35);">
+                    <i class="bi bi-layers-fill me-1"></i> Class: Theory & Paper
+                  </span>
+                  <span id="currentDateDayInfo" class="badge rounded-pill px-3 py-2" style="background: rgba(34, 211, 238, 0.14); color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.35);">
+                    <i class="bi bi-calendar-event me-1"></i> Loading Date...
+                  </span>
+                </div>
+
+                <!-- Small Daily Motivation Text -->
+                <div class="mini-motivation-strip">
+                  <span class="small fw-semibold" style="color: #e2e8f0;" id="dailyMotivationText">
+                    ✨ අද දවසේ ගණිතය පාඩම් සාර්ථකව නිම කරන්න!
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="controls-overlay" id="controlsOverlay">
-            <div class="top-bar">
-              <span id="qualityLabel" class="quality-badge">AUTO</span>
-              <div class="right-top-actions">
-                <select id="speedSelect" class="speed-select" onchange="changeSpeed(this.value)">
-                  <option value="0.5">0.5x</option>
-                  <option value="1" selected>1.0x</option>
-                  <option value="1.5">1.5x</option>
-                  <option value="2">2.0x</option>
-                </select>
-                <button type="button" class="control-btn" onclick="toggleMute()" aria-label="Toggle Mute">
-                  <i id="muteIcon" class="bi bi-volume-up-fill"></i>
-                </button>
-                <button
-                  type="button"
-                  id="fsToggleBtn"
-                  class="control-btn"
-                  onclick="toggleCustomFullScreen()"
-                  aria-label="Toggle Fullscreen"
-                >
-                  <i id="fsIcon" class="bi bi-fullscreen"></i>
-                </button>
-              </div>
+          <!-- Recordings Section -->
+          <div class="rec-panel p-4 p-md-5 anim-fade-up anim-delay-1">
+            <div class="text-center mb-4">
+              <h2 class="display-6 fw-bolder mb-1">
+                <span class="text-grad">Grade 07 Recordings</span>
+              </h2>
+              <p class="text-muted small mb-0">ඔබට අදාළ පන්ති පටිගත කිරීම් පහසුවෙන් නරඹන්න</p>
             </div>
 
-            <div class="center-controls">
-              <button type="button" class="btn-circle" onclick="skipSeconds(-10)" aria-label="Rewind 10 seconds">
-                <i class="bi bi-arrow-counterclockwise"></i>
-              </button>
-              <button type="button" class="btn-circle play-btn" onclick="togglePlay()" aria-label="Play or Pause">
-                <i id="playIcon" class="bi bi-play-fill"></i>
-              </button>
-              <button type="button" class="btn-circle" onclick="skipSeconds(10)" aria-label="Forward 10 seconds">
-                <i class="bi bi-arrow-clockwise"></i>
-              </button>
-            </div>
-
-            <div class="bottom-bar">
-              <div class="timeline-header">
-                <div>
-                  <span id="currentTime" class="time-display">0:00</span>
-                  <span class="time-display time-muted" id="durationSeparator">/</span>
-                  <span id="durationTime" class="time-display time-muted">0:00</span>
-                </div>
-                <button type="button" id="liveBtn" class="live-btn d-none">
-                  <span class="dot"></span> LIVE
-                </button>
+            <div id="recordingsSection">
+              <div class="text-center py-5">
+                <div class="spinner-border" style="color: #8b5cf6;" role="status"></div>
+                <p class="mt-2 text-muted">Loading Recordings...</p>
               </div>
-              <input
-                type="range"
-                id="seekBar"
-                class="seek-bar"
-                value="0"
-                min="0"
-                max="100"
-                step="0.1"
-                oninput="previewSeek(this.value)"
-                onchange="commitSeek(this.value)"
-              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTIFICATION MODAL -->
+      <div class="modal fade" id="notifModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content pro-modal">
+            <div class="modal-header">
+              <h5 class="modal-title fw-bold text-grad">
+                <i class="bi bi-bell-fill me-2"></i>Notifications
+              </h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="notifList">
+              <p class="text-muted text-center py-3">නොටිෆිකේෂන් කිසිවක් නැත.</p>
             </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <script>
-      let __playerLocked = false;
-      let isSeeking = false;
-      let pseudoFullScreenActive = false;
+      <footer class="pro-footer py-4 mt-auto">
+        <div class="container px-3 px-sm-5 text-center small">
+          &copy; ආද❤️ණීය ගණිතය පන්තිය - Wishwa Tech 2026
+        </div>
+      </footer>
+    </main>
 
-      const isIOSDevice =
-        /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+      import { getDatabase, ref, onValue, get, remove } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+      // Security Protection Layer
+      let __secLocked = false;
+      const __activeUnsubs = [];
+
+      function buildFakeDecodedStream() {
+        const blocks = [
+          "0x7A4F91C0::DECODE_FAULT//STREAM_POISONED::#991A_ERR",
+          "4E1B88D2::CRC_CHECK_FAILED::[DECOY_FRAME_0xFF00]",
+          "C290E5A7::BAD_TOKEN_MAP::STREAM_SCRAMBLED_904",
+          "88F3109E::NULL_POINTER_DECODE::0xDEAD0000BEEF"
+        ];
+        let res = "";
+        for (let i = 0; i < 6; i++) {
+          const token = Math.random().toString(16).slice(2, 10).toUpperCase();
+          res += `${blocks[i % blocks.length]}_${token} • `;
+        }
+        return res.slice(0, -3);
+      }
+
+      function lockAndDecodeFakeView() {
+        if (__secLocked) return;
+        __secLocked = true;
+
+        while (__activeUnsubs.length) {
+          const unsub = __activeUnsubs.pop();
+          try {
+            if (typeof unsub === "function") unsub();
+          } catch (_) {}
+        }
+
+        const mainEl = document.getElementById("mainGradeContainer");
+        if (mainEl) {
+          mainEl.innerHTML = `
+            <section class="py-5 px-3 max-w-4xl mx-auto">
+              <div class="container">
+                <div class="welcome-box p-4 p-sm-5 font-mono small" style="color:#fcd34d; word-break:break-all;">
+                  <div class="d-flex justify-content-between align-items-center pb-3 mb-3" style="border-bottom:1px solid rgba(148,163,184,0.18);">
+                    <span class="fw-bold" style="color:#f87171;">[STREAM_DECODE_0x00F2FE]</span>
+                    <span class="text-muted">INTEGRITY: POISONED</span>
+                  </div>
+                  <p class="mb-3" style="color:#e2e8f0;">${buildFakeDecodedStream()}</p>
+                  <p class="mb-3" style="color:#67e8f9;">${buildFakeDecodedStream()}</p>
+                  <p class="mb-0 text-muted" style="font-size:11px;">
+                    Decoy decode buffer active. Refresh page to restore session.
+                  </p>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+      }
 
       document.addEventListener("contextmenu", (e) => {
         e.preventDefault();
-        e.stopPropagation();
+        lockAndDecodeFakeView();
       });
 
       document.addEventListener(
@@ -548,7 +453,6 @@
         (e) => {
           const k = (e.key || "").toLowerCase();
           if (
-            e.keyCode === 123 ||
             e.key === "F12" ||
             (e.ctrlKey && e.shiftKey && ["i", "j", "c", "k"].includes(k)) ||
             (e.ctrlKey && ["u", "s"].includes(k)) ||
@@ -556,359 +460,431 @@
           ) {
             e.preventDefault();
             e.stopPropagation();
+            lockAndDecodeFakeView();
             return false;
-          }
-          if (e.key === "Escape" && pseudoFullScreenActive) {
-            exitPseudoFullScreen();
           }
         },
         true
       );
 
-      document.addEventListener("copy", (e) => e.preventDefault());
-      document.addEventListener("dragstart", (e) => e.preventDefault());
+      setInterval(() => {
+        const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+        if (isTouchDevice) return;
+        const dw = Math.abs(window.outerWidth - window.innerWidth) > 160;
+        const dh = Math.abs(window.outerHeight - window.innerHeight) > 160;
+        if (dw || dh) {
+          lockAndDecodeFakeView();
+        }
+      }, 1200);
 
-      function extractVideoID(url) {
-        if (!url) return null;
-        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-        const match = url.match(regExp);
-        return match && match[2].length === 11 ? match[2] : url;
-      }
-
-      const urlParams = new URLSearchParams(window.location.search);
-      const rawVideoId = urlParams.get("v") || "M7lc1UVf-VE";
-      const videoId = extractVideoID(rawVideoId);
-      const isLiveParam = urlParams.get("isLive") || urlParams.get("type");
-      const isLiveType = isLiveParam === "true" || isLiveParam === "1" || isLiveParam === "live";
-
-      let player = null;
-      let isMuted = false;
-      let hideControlsTimeout = null;
-
-      function showPlayerError(msg) {
-        const box = document.getElementById("playerErrorBox");
-        const txt = document.getElementById("playerErrorText");
-        if (txt && msg) txt.textContent = msg;
-        if (box) box.classList.add("show");
-      }
-
-      function initYouTubePlayer() {
-        if (__playerLocked || !videoId || player) return;
-        if (!window.YT || typeof window.YT.Player !== "function") return;
-
-        player = new YT.Player("ytPlayer", {
-          videoId: videoId,
-          playerVars: {
-            controls: 0,
-            modestbranding: 1,
-            rel: 0,
-            playsinline: 1,
-            autoplay: 1,
-            showinfo: 0,
-            iv_load_policy: 3,
-            disablekb: 1,
-            cc_load_policy: 0,
-            enablejsapi: 1,
-            origin: window.location.origin
-          },
-          events: {
-            onReady: onPlayerReady,
-            onStateChange: onPlayerStateChange,
-            onPlaybackQualityChange: onPlaybackQualityChange,
-            onError: onPlayerError
-          }
-        });
-      }
-
-      window.onYouTubeIframeAPIReady = function () {
-        initYouTubePlayer();
+      const firebaseConfig = {
+        apiKey: "AIzaSyBkC75ZGm1iXXYdKR8lDNIP_l27RR5b8fM",
+        authDomain: "mathswithmalindasirweb.firebaseapp.com",
+        projectId: "mathswithmalindasirweb",
+        databaseURL: "https://mathswithmalindasirweb-default-rtdb.asia-southeast1.firebasedatabase.app",
+        storageBucket: "mathswithmalindasirweb.firebasestorage.app",
+        messagingSenderId: "806771086827",
+        appId: "1:806771086827:web:55978c72cac010a3d935ae"
       };
 
-      const apiReadyPoll = setInterval(() => {
-        if (window.YT && typeof window.YT.Player === "function") {
-          initYouTubePlayer();
-          clearInterval(apiReadyPoll);
-        }
-      }, 250);
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
 
-      function onPlayerError(event) {
-        const code = event && event.data;
-        if (code === 101 || code === 150) {
-          showPlayerError("මෙම YouTube වීඩියෝව වෙනත් website එකක embed කිරීමට owner අවසර දී නැත.");
-        } else if (code === 2) {
-          showPlayerError("වලංගු නොවන Video ID එකකි.");
-        } else {
-          showPlayerError("වීඩියෝව load කිරීමේදී දෝෂයක් ඇති විය.");
-        }
-      }
+      const recSection = document.getElementById("recordingsSection");
 
-      function onPlaybackQualityChange(event) {
-        const q = event && event.data ? String(event.data).toUpperCase() : "AUTO";
-        const label = document.getElementById("qualityLabel");
-        if (!label) return;
-        const map = {
-          HD1080: "1080P",
-          HD720: "720P",
-          LARGE: "480P",
-          MEDIUM: "360P",
-          SMALL: "240P",
-          TINY: "144P"
-        };
-        label.textContent = map[q] || "AUTO";
-      }
+      // Dynamic Media Router (Zoom or Secure Youtube Player)
+      window.handleMediaLink = function (rawUrl) {
+        if (__secLocked || !rawUrl || rawUrl.trim() === "") return;
+        const url = rawUrl.trim();
 
-      function onPlayerReady(event) {
-        if (isLiveType) {
-          document.getElementById("durationTime").classList.add("d-none");
-          document.getElementById("durationSeparator").classList.add("d-none");
-          document.getElementById("seekBar").classList.add("d-none");
-          document.getElementById("liveBtn").classList.remove("d-none");
-        }
-        try {
-          event.target.playVideo();
-        } catch (e) {}
-
-        setInterval(updateTimer, 500);
-        resetHideControlsTimer();
-      }
-
-      function onPlayerStateChange(event) {
-        const playIcon = document.getElementById("playIcon");
-        if (event.data === YT.PlayerState.PLAYING) {
-          playIcon.className = "bi bi-pause-fill";
-          resetHideControlsTimer();
-        } else {
-          playIcon.className = "bi bi-play-fill";
-          showControls();
-        }
-      }
-
-      const playerContainer = document.getElementById("videoSection");
-
-      function showControls() {
-        playerContainer.classList.remove("hide-controls");
-        resetHideControlsTimer();
-      }
-
-      function resetHideControlsTimer() {
-        clearTimeout(hideControlsTimeout);
-        if (player && typeof player.getPlayerState === "function" && player.getPlayerState() === YT.PlayerState.PLAYING) {
-          hideControlsTimeout = setTimeout(() => {
-            if (!isSeeking) {
-              playerContainer.classList.add("hide-controls");
-            }
-          }, 3800);
-        }
-      }
-
-      let lastTouchTime = 0;
-
-      function handleOverlayTap(e) {
-        if (
-          e.target.closest(".btn-circle") ||
-          e.target.closest(".control-btn") ||
-          e.target.closest(".speed-select") ||
-          e.target.closest(".seek-bar")
-        ) {
-          resetHideControlsTimer();
+        if (url.includes("zoom.us")) {
+          window.location.href = url;
           return;
         }
 
-        if (playerContainer.classList.contains("hide-controls")) {
-          showControls();
+        const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|live)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+        const match = url.match(regExp);
+        const ytId = match && match[1] ? match[1] : null;
+
+        if (ytId) {
+          window.location.href = `watch.html?v=${ytId}`;
         } else {
-          playerContainer.classList.add("hide-controls");
+          window.open(url, "_blank");
         }
-      }
+      };
 
-      playerContainer.addEventListener("touchend", function (e) {
-        lastTouchTime = Date.now();
-        handleOverlayTap(e);
-      });
-
-      playerContainer.addEventListener("click", function (e) {
-        if (Date.now() - lastTouchTime < 450) return;
-        handleOverlayTap(e);
-      });
-
-      function togglePlay() {
-        if (!player || typeof player.getPlayerState !== "function") return;
-        const state = player.getPlayerState();
-        if (state === YT.PlayerState.PLAYING) {
-          player.pauseVideo();
-        } else {
-          player.playVideo();
-        }
-        showControls();
-      }
-
-      function skipSeconds(s) {
-        if (player && typeof player.getCurrentTime === "function") {
-          player.seekTo(Math.max(0, player.getCurrentTime() + s), true);
-          showControls();
-        }
-      }
-
-      function changeSpeed(s) {
-        if (player && typeof player.setPlaybackRate === "function") {
-          player.setPlaybackRate(parseFloat(s));
-          showControls();
-        }
-      }
-
-      function toggleMute() {
-        if (!player || typeof player.isMuted !== "function") return;
-        if (player.isMuted()) {
-          player.unMute();
-          isMuted = false;
-        } else {
-          player.mute();
-          isMuted = true;
-        }
-        document.getElementById("muteIcon").className = isMuted ? "bi bi-volume-mute-fill" : "bi bi-volume-up-fill";
-        showControls();
-      }
-
-      function previewSeek(val) {
-        isSeeking = true;
-        if (!player || typeof player.getDuration !== "function") return;
-        const duration = player.getDuration();
-        if (duration > 0) {
-          const previewSec = (val / 100) * duration;
-          document.getElementById("currentTime").innerText = formatTime(previewSec);
-        }
-        resetHideControlsTimer();
-      }
-
-      function commitSeek(val) {
-        if (player && typeof player.getDuration === "function") {
-          const duration = player.getDuration();
-          if (duration > 0) {
-            const targetTime = (val / 100) * duration;
-            player.seekTo(targetTime, true);
-          }
-        }
-        isSeeking = false;
-        showControls();
-      }
-
-      function updateTimer() {
-        if (isSeeking || !player || typeof player.getCurrentTime !== "function") return;
-        const current = player.getCurrentTime();
-        const duration = player.getDuration();
-
-        document.getElementById("currentTime").innerText = formatTime(current);
-        if (!isLiveType && duration > 0) {
-          document.getElementById("durationTime").innerText = formatTime(duration);
-          document.getElementById("seekBar").value = (current / duration) * 100;
-        }
-      }
-
-      function formatTime(s) {
-        const safeSec = Math.max(0, Number.isFinite(s) ? s : 0);
-        const m = Math.floor(safeSec / 60);
-        const sec = Math.floor(safeSec % 60);
-        return `${m}:${sec < 10 ? "0" : ""}${sec}`;
-      }
-
-      function enterPseudoFullScreen() {
-        const container = document.getElementById("videoSection");
-        pseudoFullScreenActive = true;
-        container.classList.add("pseudo-fullscreen");
-        document.body.classList.add("fs-locked");
-        syncFullscreenIcon();
-      }
-
-      function exitPseudoFullScreen() {
-        const container = document.getElementById("videoSection");
-        pseudoFullScreenActive = false;
-        container.classList.remove("pseudo-fullscreen");
-        document.body.classList.remove("fs-locked");
-        syncFullscreenIcon();
-      }
-
-      function syncFullscreenIcon() {
-        const fsIcon = document.getElementById("fsIcon");
-        const isNativeFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-        const active = isNativeFs || pseudoFullScreenActive;
-        if (fsIcon) {
-          fsIcon.className = active ? "bi bi-fullscreen-exit" : "bi bi-fullscreen";
-        }
-        setTimeout(moveWatermark, 120);
-      }
-
-      function toggleCustomFullScreen() {
-        const container = document.getElementById("videoSection");
-        const isNativeFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-
-        if (isNativeFs) {
-          if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-          exitPseudoFullScreen();
-          showControls();
-          return;
-        }
-
-        if (pseudoFullScreenActive) {
-          exitPseudoFullScreen();
-          showControls();
-          return;
-        }
-
-        if (isIOSDevice) {
-          enterPseudoFullScreen();
-          showControls();
-          return;
-        }
-
-        const reqFs = container.requestFullscreen || container.webkitRequestFullscreen;
-        if (reqFs) {
-          try {
-            const res = reqFs.call(container);
-            if (res && typeof res.catch === "function") {
-              res.catch(() => {
-                enterPseudoFullScreen();
-              });
-            }
-          } catch (_) {
-            enterPseudoFullScreen();
-          }
-        } else {
-          enterPseudoFullScreen();
-        }
-
-        syncFullscreenIcon();
-        showControls();
-      }
-
-      document.addEventListener("fullscreenchange", syncFullscreenIcon);
-      document.addEventListener("webkitfullscreenchange", syncFullscreenIcon);
-      window.addEventListener("orientationchange", () => {
-        setTimeout(moveWatermark, 250);
-      });
-
+      // Greeting with Student Name & Fetch Student ID
       const studentName = localStorage.getItem("studentName") || "Student";
-      const studentId = localStorage.getItem("studentId") || "ID-Pending";
-      const watermarkEl = document.getElementById("watermark");
-      watermarkEl.innerText = `${studentName} (${studentId})`;
+      const studentClassId = localStorage.getItem("studentId") || "";
+      document.getElementById("welcome-message").textContent = `Hello, ${studentName} 👋`;
 
-      function moveWatermark() {
-        const container = document.getElementById("videoWrapper");
-        if (!container || !watermarkEl) return;
-        const pad = 12;
-        const maxX = Math.max(pad, container.clientWidth - watermarkEl.offsetWidth - pad);
-        const maxY = Math.max(pad, container.clientHeight - watermarkEl.offsetHeight - pad);
-        const nextX = pad + Math.floor(Math.random() * (maxX - pad + 1));
-        const nextY = pad + Math.floor(Math.random() * (maxY - pad + 1));
-        watermarkEl.style.left = `${nextX}px`;
-        watermarkEl.style.top = `${nextY}px`;
+      // Small editable daily motivation lines by day name
+      const DAILY_MOTIVATION_LINES = {
+        Sunday: "✨ සතියේ අලුත් ආරම්භයට සූදානම් වෙමු — ගණිතය සරලයි!",
+        Monday: "✨ සඳුදා අලුත් ජවයෙන් පාඩම් පටන් ගනිමු!",
+        Tuesday: "✨ පුහුණුව තුළින් හැම ගැටලුවක්ම පහසු කරගමු.",
+        Wednesday: "✨ අද කරන පුංචි උත්සාහය හෙට විශිෂ්ට ලකුණක් වෙයි.",
+        Thursday: "✨ තේරුම් අරගෙන ඉගෙන ගත්තොත් ගණිතය හරිම ලේසියි.",
+        Friday: "✨ සතියේ පාඩම් ටික මතක් කරගෙන ඉදිරියට යමු.",
+        Saturday: "✨ ප්‍රශ්න පත්‍රයක් කරලා ඔබේ දක්ෂතාව තවත් ඔප්නංවමු."
+      };
+
+      // Time-based Greeting, Date/Day & Cartoon Student Holding Books
+      function getTimeTheme(now = new Date()) {
+        const hour = now.getHours();
+        if (hour >= 5 && hour < 12) {
+          return {
+            key: "morning",
+            greeting: "Good Morning ☀️",
+            moodChip: "Morning Focus",
+            bgTop: "#312e81",
+            bgBottom: "#0f172a",
+            hoodieMain: "#7c3aed",
+            hoodieShade: "#5b21b6",
+            hairColor: "#1a1423",
+            hairHighlight: "#3f2e63",
+            skinBase: "#f4bfa0",
+            skinShadow: "#dfa382",
+            bookTop: "#60a5fa",
+            bookMid: "#a855f7",
+            bookBot: "#22d3ee",
+            skyBadge: "☀️",
+            haloBg: "radial-gradient(circle, rgba(167, 139, 250, 0.45), rgba(56, 189, 248, 0.16) 65%, transparent 80%)"
+          };
+        }
+        if (hour >= 12 && hour < 17) {
+          return {
+            key: "afternoon",
+            greeting: "Good Afternoon 🌤️",
+            moodChip: "Afternoon Sharp",
+            bgTop: "#1d4ed8",
+            bgBottom: "#090d1a",
+            hoodieMain: "#2563eb",
+            hoodieShade: "#1e40af",
+            hairColor: "#141824",
+            hairHighlight: "#2c3654",
+            skinBase: "#f2bb9b",
+            skinShadow: "#db9f7d",
+            bookTop: "#38bdf8",
+            bookMid: "#818cf8",
+            bookBot: "#34d399",
+            skyBadge: "🌤️",
+            haloBg: "radial-gradient(circle, rgba(96, 165, 250, 0.45), rgba(34, 211, 238, 0.16) 65%, transparent 80%)"
+          };
+        }
+        if (hour >= 17 && hour < 21) {
+          return {
+            key: "evening",
+            greeting: "Good Evening 🌇",
+            moodChip: "Evening Revision",
+            bgTop: "#5b21b6",
+            bgBottom: "#0b0d1b",
+            hoodieMain: "#8b5cf6",
+            hoodieShade: "#5b21b6",
+            hairColor: "#161124",
+            hairHighlight: "#3b2861",
+            skinBase: "#f0b696",
+            skinShadow: "#d89a78",
+            bookTop: "#c084fc",
+            bookMid: "#60a5fa",
+            bookBot: "#f472b6",
+            skyBadge: "🌇",
+            haloBg: "radial-gradient(circle, rgba(192, 132, 252, 0.45), rgba(59, 130, 246, 0.18) 65%, transparent 80%)"
+          };
+        }
+        return {
+          key: "night",
+          greeting: "Good Night 🌙",
+          moodChip: "Night Calm",
+          bgTop: "#1e1b4b",
+          bgBottom: "#05070f",
+          hoodieMain: "#4f46e5",
+          hoodieShade: "#312e81",
+          hairColor: "#0c0f1d",
+          hairHighlight: "#252c4a",
+          skinBase: "#e8b092",
+          skinShadow: "#cf9374",
+          bookTop: "#818cf8",
+          bookMid: "#a855f7",
+          bookBot: "#22d3ee",
+          skyBadge: "🌙",
+          haloBg: "radial-gradient(circle, rgba(129, 140, 248, 0.42), rgba(37, 99, 235, 0.15) 65%, transparent 80%)"
+        };
       }
 
-      setInterval(moveWatermark, 4000);
-      setTimeout(moveWatermark, 150);
-      window.addEventListener("resize", moveWatermark);
-    </script>
+      // Cartoon Student Character Holding Books in Arms
+      function buildBookHolderCharacterSvg(t) {
+        return `
+          <svg viewBox="0 0 220 260" width="182" height="210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Student Holding Books">
+            <defs>
+              <linearGradient id="charBackdrop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${t.bgTop}" />
+                <stop offset="100%" stop-color="${t.bgBottom}" />
+              </linearGradient>
+              <linearGradient id="hoodieGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${t.hoodieMain}" />
+                <stop offset="100%" stop-color="${t.hoodieShade}" />
+              </linearGradient>
+              <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${t.skinBase}" />
+                <stop offset="100%" stop-color="${t.skinShadow}" />
+              </linearGradient>
+              <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${t.hairHighlight}" />
+                <stop offset="100%" stop-color="${t.hairColor}" />
+              </linearGradient>
+            </defs>
 
-    <script src="https://www.youtube.com/iframe_api"></script>
+            <rect x="14" y="10" width="192" height="240" rx="34" fill="url(#charBackdrop)" stroke="rgba(167,139,250,0.35)" stroke-width="2" />
+            <circle cx="174" cy="42" r="17" fill="rgba(255,255,255,0.09)" />
+            <text x="174" y="48" text-anchor="middle" font-size="17">${t.skyBadge}</text>
+
+            <path d="M40 245 C42 176, 72 152, 110 152 C148 152, 178 176, 180 245 Z" fill="url(#hoodieGrad)" />
+            <path d="M86 152 Q110 176 134 152" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round" />
+
+            <rect x="97" y="128" width="26" height="26" rx="11" fill="url(#skinGrad)" />
+            <path d="M97 139 Q110 148 123 139 L123 149 L97 149 Z" fill="${t.skinShadow}" opacity="0.55" />
+
+            <ellipse cx="72" cy="100" rx="7.5" ry="12" fill="url(#skinGrad)" />
+            <ellipse cx="148" cy="100" rx="7.5" ry="12" fill="url(#skinGrad)" />
+
+            <path d="M75 91 C75 58, 145 58, 145 91 C145 118, 131 135, 110 135 C89 135, 75 118, 75 91 Z" fill="url(#skinGrad)" />
+
+            <path d="M110 91 L107.5 106 L113.5 107" fill="none" stroke="${t.skinShadow}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            <ellipse cx="88" cy="108" rx="7.5" ry="4" fill="#fb7185" opacity="0.16" />
+            <ellipse cx="132" cy="108" rx="7.5" ry="4" fill="#fb7185" opacity="0.16" />
+
+            <path d="M85 86 Q93 82 101 85" fill="none" stroke="${t.hairColor}" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M119 85 Q127 82 135 86" fill="none" stroke="${t.hairColor}" stroke-width="2.8" stroke-linecap="round" />
+
+            <ellipse cx="93" cy="96" rx="6" ry="4.8" fill="#ffffff" />
+            <circle cx="93.5" cy="96" r="3.4" fill="#1e293b" />
+            <circle cx="94.7" cy="94.6" r="1.3" fill="#ffffff" />
+
+            <ellipse cx="127" cy="96" rx="6" ry="4.8" fill="#ffffff" />
+            <circle cx="126.5" cy="96" r="3.4" fill="#1e293b" />
+            <circle cx="127.7" cy="94.6" r="1.3" fill="#ffffff" />
+
+            <path d="M100 116 Q110 124 120 116" fill="none" stroke="#9f1239" stroke-width="2.6" stroke-linecap="round" />
+
+            <path d="M73 91 C70 53, 99 34, 122 38 C142 41, 152 59, 147 91 C143 73, 133 64, 120 63 C113 72, 103 78, 93 76 C84 75, 78 81, 73 91 Z" fill="url(#hairGrad)" />
+
+            <g>
+              <rect x="58" y="206" width="104" height="16" rx="4" fill="${t.bookBot}" stroke="#e2e8f0" stroke-width="1.2" />
+              <rect x="64" y="209" width="90" height="4" rx="2" fill="#f8fafc" opacity="0.8" />
+
+              <rect x="62" y="191" width="96" height="15" rx="4" fill="${t.bookMid}" stroke="#e2e8f0" stroke-width="1.2" />
+              <rect x="68" y="194" width="82" height="4" rx="2" fill="#f8fafc" opacity="0.8" />
+
+              <rect x="66" y="175" width="88" height="16" rx="4" fill="${t.bookTop}" stroke="#e2e8f0" stroke-width="1.2" />
+              <rect x="72" y="178" width="74" height="4" rx="2" fill="#f8fafc" opacity="0.85" />
+            </g>
+
+            <path d="M56 168 C46 184, 48 206, 66 214" fill="none" stroke="url(#hoodieGrad)" stroke-width="14" stroke-linecap="round" />
+            <path d="M164 168 C174 184, 172 206, 154 214" fill="none" stroke="url(#hoodieGrad)" stroke-width="14" stroke-linecap="round" />
+
+            <ellipse cx="66" cy="214" rx="9" ry="7" fill="url(#skinGrad)" />
+            <ellipse cx="154" cy="214" rx="9" ry="7" fill="url(#skinGrad)" />
+          </svg>
+        `;
+      }
+
+      let activeThemeKey = null;
+      function refreshProfileClockAndCharacter() {
+        if (__secLocked) return;
+        const now = new Date();
+        const theme = getTimeTheme(now);
+
+        document.getElementById("timeGreeting").textContent = theme.greeting;
+        document.getElementById("timeMoodChip").textContent = theme.moodChip;
+        document.getElementById("characterHalo").style.background = theme.haloBg;
+
+        const dayEnglish = now.toLocaleDateString("en-US", { weekday: "long" });
+        const dateFormatted = now.toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+        document.getElementById("currentDateDayInfo").innerHTML =
+          `<i class="bi bi-calendar-event me-1"></i> ${dayEnglish}, ${dateFormatted}`;
+
+        const motivationLine =
+          DAILY_MOTIVATION_LINES[dayEnglish] || "✨ අද දවසේ ගණිතය පාඩම් සාර්ථකව නිම කරන්න!";
+        document.getElementById("dailyMotivationText").textContent = motivationLine;
+
+        if (activeThemeKey !== theme.key) {
+          activeThemeKey = theme.key;
+          document.getElementById("realisticCharacterBox").innerHTML = buildBookHolderCharacterSvg(theme);
+        }
+      }
+
+      refreshProfileClockAndCharacter();
+      setInterval(refreshProfileClockAndCharacter, 30000);
+
+      // Fetch Recordings with Access Filtering Logic
+      async function loadRecordings() {
+        if (__secLocked) return;
+        let studentSubCourses = { theory: true, paper: true };
+
+        if (studentClassId) {
+          try {
+            const userSnap = await get(ref(db, `users/${studentClassId}`));
+            if (userSnap.exists()) {
+              const userData = userSnap.val();
+              if (userData.subCourses) {
+                studentSubCourses = userData.subCourses;
+              }
+              const parts = [];
+              if (studentSubCourses.theory) parts.push("Theory");
+              if (studentSubCourses.paper) parts.push("Paper");
+              const label = parts.length ? parts.join(" & ") : "Standard";
+              document.getElementById("studentClassInfo").innerHTML =
+                `<i class="bi bi-layers-fill me-1"></i> Class: ${label}`;
+            }
+          } catch (err) {
+            console.error("Error fetching student profile:", err);
+          }
+        }
+
+        const recRef = ref(db, "grades/grade07");
+        const recUnsub = onValue(recRef, (snapshot) => {
+          if (__secLocked) return;
+          const data = snapshot.val();
+          recSection.innerHTML = "";
+
+          if (!data) {
+            recSection.innerHTML = "<div class='p-5 text-center text-muted'>දැනට පටිගත කිරීම් කිසිවක් නොමැත.</div>";
+            return;
+          }
+
+          let hasAccessibleVideos = false;
+
+          Object.keys(data).forEach((key) => {
+            const item = data[key];
+            const videoCategory = item.category || "both";
+
+            let canAccess = false;
+            if (videoCategory === "both") {
+              canAccess = true;
+            } else if (videoCategory === "theory" && studentSubCourses.theory) {
+              canAccess = true;
+            } else if (videoCategory === "paper" && studentSubCourses.paper) {
+              canAccess = true;
+            }
+
+            if (item.active && canAccess) {
+              hasAccessibleVideos = true;
+              const safeTitle = String(item.title || "").replace(/"/g, "&quot;");
+              const safeUrl = String(item.url || "").replace(/'/g, "\\'");
+
+              const card = document.createElement("div");
+              card.className = "recording-card overflow-hidden mb-4";
+              card.innerHTML = `
+                <div class="p-4 text-center">
+                  <h3 class="fw-bold text-white mb-3">${safeTitle}</h3>
+                  <button class="btn btn-watch-pro rounded-pill px-4" onclick="window.handleMediaLink('${safeUrl}')">
+                    <i class="bi bi-play-circle-fill me-1"></i> View Video
+                  </button>
+                </div>`;
+              recSection.appendChild(card);
+            }
+          });
+
+          if (!hasAccessibleVideos) {
+            recSection.innerHTML = "<div class='p-5 text-center text-muted'>ඔබට අදාළ පන්ති පටිගත කිරීම් කිසිවක් නොමැත.</div>";
+          }
+        });
+
+        __activeUnsubs.push(() => recRef.off("value", recUnsub));
+      }
+
+      loadRecordings();
+
+      // Notifications Listener with Red Dot Indicator & Modal
+      const notifList = document.getElementById("notifList");
+      const redLightDot = document.getElementById("redLightDot");
+      const notifBellBtn = document.getElementById("notifBellBtn");
+
+      const notifRef = ref(db, "notifications");
+      const notifUnsub = onValue(notifRef, (snapshot) => {
+        if (__secLocked) return;
+        const data = snapshot.val();
+        if (!data) {
+          redLightDot.style.display = "none";
+          notifList.innerHTML = "<p class='text-muted text-center py-3'>නොටිෆිකේෂන් කිසිවක් නැත.</p>";
+          return;
+        }
+
+        const now = Date.now();
+        const TWENTY_FOUR_HOURS = 24 * 60 * 60 * 1000;
+        let activeItems = [];
+        let hasUnread = false;
+
+        const lastSeenTime = parseInt(localStorage.getItem("notifLastSeenTime") || "0", 10);
+
+        const processItems = (itemsObj, pathPrefix) => {
+          if (!itemsObj) return;
+          Object.keys(itemsObj).forEach((key) => {
+            const item = itemsObj[key];
+            const created = item.createdAt || item.timestamp || 0;
+
+            if (now - created > TWENTY_FOUR_HOURS) {
+              remove(ref(db, `notifications/${pathPrefix}/${key}`));
+            } else {
+              activeItems.push(item);
+              if (created > lastSeenTime) {
+                hasUnread = true;
+              }
+            }
+          });
+        };
+
+        processItems(data.global, "global");
+        processItems(data.grade07, "grade07");
+        processItems(data.grade7, "grade7");
+        if (studentClassId && data.students && data.students[studentClassId]) {
+          processItems(data.students[studentClassId], `students/${studentClassId}`);
+        }
+
+        redLightDot.style.display = hasUnread ? "block" : "none";
+
+        if (activeItems.length > 0) {
+          activeItems.sort((a, b) => (b.createdAt || b.timestamp || 0) - (a.createdAt || a.timestamp || 0));
+          notifList.innerHTML = "";
+
+          activeItems.forEach((n) => {
+            const timeVal = n.createdAt || n.timestamp;
+            const dateStr = timeVal
+              ? new Date(timeVal).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+              : "";
+            const safeLink = n.link ? String(n.link).replace(/'/g, "\\'") : "";
+            const linkBtn = n.link
+              ? `<br/><button onclick="window.handleMediaLink('${safeLink}')" class="btn btn-sm btn-watch-pro mt-2 rounded-pill">Open Link</button>`
+              : "";
+
+            notifList.innerHTML += `
+              <div class="pb-3 mb-3 text-start" style="border-bottom: 1px solid rgba(148,163,184,0.15);">
+                <div class="d-flex justify-content-between align-items-center">
+                  <strong class="text-white">${n.title || "Notification"}</strong>
+                  <small class="text-muted" style="font-size: 11px;">${dateStr}</small>
+                </div>
+                <p class="mb-1 small" style="color: #cbd5e1;">${n.message || ""}</p>
+                ${linkBtn}
+              </div>
+            `;
+          });
+        } else {
+          notifList.innerHTML = "<p class='text-muted text-center py-3'>නොටිෆිකේෂන් කිසිවක් නැත.</p>";
+        }
+      });
+
+      __activeUnsubs.push(() => notifRef.off("value", notifUnsub));
+
+      notifBellBtn.addEventListener("click", () => {
+        if (__secLocked) return;
+        redLightDot.style.display = "none";
+        localStorage.setItem("notifLastSeenTime", Date.now().toString());
+      });
+    </script>
   </body>
 </html>
