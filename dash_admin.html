@@ -44,30 +44,42 @@
       </div>
 
       <!-- Mobile Tabs Bar (Easy Thumb Tap on Mobile) -->
-      <div class="flex md:hidden gap-1.5 mt-3 pt-2.5 border-t border-slate-800/80">
+      <div class="grid grid-cols-4 gap-1.5 mt-3 pt-2.5 border-t border-slate-800/80 md:hidden">
         <button
+          type="button"
           onclick="switchTab('students')"
           id="btn-tab-students-mobile"
-          class="px-2.5 py-2 rounded-xl font-semibold text-xs transition bg-cyan-600 text-white shadow-md shadow-cyan-600/20 flex-1 flex items-center justify-center gap-1.5"
+          class="px-2 py-2 rounded-xl font-semibold text-xs transition bg-cyan-600 text-white shadow-md shadow-cyan-600/20 flex items-center justify-center gap-1"
         >
           <i class="fa-solid fa-users"></i>
-          <span>Students</span>
+          <span class="truncate">Students</span>
         </button>
         <button
+          type="button"
           onclick="switchTab('payments')"
           id="btn-tab-payments-mobile"
-          class="px-2.5 py-2 rounded-xl font-semibold text-xs transition bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 flex-1 flex items-center justify-center gap-1.5"
+          class="px-2 py-2 rounded-xl font-semibold text-xs transition bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 flex items-center justify-center gap-1"
         >
           <i class="fa-solid fa-credit-card"></i>
-          <span>Payments</span>
+          <span class="truncate">Pay</span>
         </button>
         <button
+          type="button"
           onclick="switchTab('notifications')"
           id="btn-tab-notifications-mobile"
-          class="px-2.5 py-2 rounded-xl font-semibold text-xs transition bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 flex-1 flex items-center justify-center gap-1.5"
+          class="px-2 py-2 rounded-xl font-semibold text-xs transition bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 flex items-center justify-center gap-1"
         >
           <i class="fa-solid fa-bell"></i>
-          <span>Notif</span>
+          <span class="truncate">Notif</span>
+        </button>
+        <button
+          type="button"
+          onclick="switchTab('admins')"
+          id="btn-tab-admins-mobile"
+          class="px-2 py-2 rounded-xl font-semibold text-xs transition bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 flex items-center justify-center gap-1"
+        >
+          <i class="fa-solid fa-user-shield"></i>
+          <span class="truncate">Admins</span>
         </button>
       </div>
     </header>
@@ -81,6 +93,7 @@
         </div>
 
         <button
+          type="button"
           onclick="switchTab('students')"
           id="btn-tab-students"
           class="w-full px-3.5 py-2.5 rounded-xl font-semibold text-sm transition bg-cyan-600 text-white shadow-md shadow-cyan-600/20 flex items-center gap-3 text-left"
@@ -90,6 +103,7 @@
         </button>
 
         <button
+          type="button"
           onclick="switchTab('payments')"
           id="btn-tab-payments"
           class="w-full px-3.5 py-2.5 rounded-xl font-semibold text-sm transition bg-transparent border border-transparent text-slate-300 hover:bg-slate-800/80 hover:text-white flex items-center gap-3 text-left"
@@ -99,12 +113,23 @@
         </button>
 
         <button
+          type="button"
           onclick="switchTab('notifications')"
           id="btn-tab-notifications"
           class="w-full px-3.5 py-2.5 rounded-xl font-semibold text-sm transition bg-transparent border border-transparent text-slate-300 hover:bg-slate-800/80 hover:text-white flex items-center gap-3 text-left"
         >
           <i class="fa-solid fa-bell w-4 text-center"></i>
           <span>Send Notif</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="switchTab('admins')"
+          id="btn-tab-admins"
+          class="w-full px-3.5 py-2.5 rounded-xl font-semibold text-sm transition bg-transparent border border-transparent text-slate-300 hover:bg-slate-800/80 hover:text-white flex items-center gap-3 text-left"
+        >
+          <i class="fa-solid fa-user-shield w-4 text-center"></i>
+          <span>Admin &amp; Staff Access</span>
         </button>
       </aside>
 
@@ -115,10 +140,11 @@
           <div class="bg-slate-900/80 border border-slate-800 p-5 sm:p-6 rounded-2xl shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
               <h2 class="text-xl sm:text-2xl font-bold text-white">Student Management</h2>
-              <p class="text-slate-400 text-sm">Add students and manage user accounts.</p>
+              <p class="text-slate-400 text-sm">Add students and manage user accounts for Student Portal.</p>
             </div>
             <div class="flex gap-3 w-full sm:w-auto">
               <button
+                type="button"
                 onclick="openModal('addStudentModal')"
                 class="flex-1 sm:flex-none px-5 py-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold rounded-xl flex items-center justify-center gap-2 transition shadow-lg shadow-cyan-500/20"
               >
@@ -139,6 +165,20 @@
                   class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-11 pr-4 py-2.5 text-slate-200 focus:outline-none focus:border-cyan-500"
                 />
               </div>
+              <select
+                id="studentGradeFilter"
+                onchange="filterStudents()"
+                class="bg-slate-950 border border-slate-800 text-slate-200 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-cyan-500"
+              >
+                <option value="ALL">All Grades</option>
+                <option value="6">Grade 06</option>
+                <option value="7">Grade 07</option>
+                <option value="8">Grade 08</option>
+                <option value="9">Grade 09</option>
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11</option>
+                <option value="12">O/L Completed (12+)</option>
+              </select>
             </div>
 
             <div class="overflow-x-auto">
@@ -148,7 +188,7 @@
                     <th class="p-4">Class ID</th>
                     <th class="p-4">Name</th>
                     <th class="p-4">Passcode</th>
-                    <th class="p-4">Grade & Page</th>
+                    <th class="p-4">Grade &amp; Portal</th>
                     <th class="p-4">Institute</th>
                     <th class="p-4">Status</th>
                     <th class="p-4 text-right">Actions</th>
@@ -163,13 +203,16 @@
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div>
                 <h3 class="text-lg font-bold text-red-400 flex items-center gap-2">
-                  <i class="fa-solid fa-triangle-exclamation"></i> Academic Year Roll-Over
+                  <i class="fa-solid fa-triangle-exclamation"></i> Academic Year Roll-Over (1-Year Promotion)
                 </h3>
-                <p class="text-slate-400 text-xs mt-1">Promotes Grade 6-10 to the next Grade page.</p>
+                <p class="text-slate-400 text-xs mt-1">
+                  Updates student <code class="text-cyan-300">grade</code> (6&rarr;7 ... 11&rarr;12) and <code class="text-cyan-300">portal: "student.html"</code> so students automatically receive next-grade recordings &amp; notifications.
+                </p>
               </div>
               <button
+                type="button"
                 onclick="triggerYearPast()"
-                class="w-full md:w-auto px-6 py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl transition"
+                class="w-full md:w-auto px-6 py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl transition shrink-0"
               >
                 Execute 1 Year Promotion
               </button>
@@ -236,11 +279,11 @@
                 <tr>
                   <th class="p-4">Student ID</th>
                   <th class="p-4">Name</th>
-                  <th class="p-4">Grade & Institute</th>
+                  <th class="p-4">Grade &amp; Institute</th>
                   <th class="p-4">Courses</th>
                   <th class="p-4">Lock State</th>
                   <th class="p-4">Payment</th>
-                  <th class="p-4 text-center">Toggle Pay & Auto Notif</th>
+                  <th class="p-4 text-center">Toggle Pay &amp; Auto Notif</th>
                   <th class="p-4 text-center">Temp Access Toggle</th>
                 </tr>
               </thead>
@@ -269,13 +312,13 @@
                     class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white focus:outline-none focus:border-cyan-500"
                   >
                     <option value="global">All Grades (Global)</option>
-                    <option value="grade11" selected>Grade 11 Only</option>
-                    <option value="grade10">Grade 10 Only</option>
-                    <option value="grade9">Grade 9 Only</option>
-                    <option value="grade8">Grade 8 Only</option>
-                    <option value="grade7">Grade 7 Only</option>
-                    <option value="grade6">Grade 6 Only</option>
-                    <option value="SINGLE_STUDENT" class="text-yellow-400 font-bold">👤 Specific Student Only</option>
+                    <option value="grade11" selected>Grade 11 Only (grade11)</option>
+                    <option value="grade10">Grade 10 Only (grade10)</option>
+                    <option value="grade9">Grade 9 Only (grade9)</option>
+                    <option value="grade8">Grade 8 Only (grade8)</option>
+                    <option value="grade7">Grade 7 Only (grade7)</option>
+                    <option value="grade6">Grade 6 Only (grade6)</option>
+                    <option value="SINGLE_STUDENT" class="text-yellow-400 font-bold">Specific Student Only</option>
                   </select>
                 </div>
 
@@ -318,6 +361,7 @@
                 </div>
 
                 <button
+                  type="button"
                   id="sendNotifBtn"
                   onclick="sendQuickNotification()"
                   class="w-full py-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl transition shadow-lg shadow-cyan-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
@@ -338,6 +382,46 @@
               <div id="adminNotifList" class="space-y-3 overflow-y-auto custom-scroll pr-2 touch-pan-y overscroll-contain flex-1">
                 <p class="text-slate-500 text-sm text-center py-4">Loading active notifications...</p>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: ADMIN & STAFF ACCESS MANAGEMENT -->
+        <div id="section-admins" class="space-y-6 hidden">
+          <div class="bg-slate-900/80 border border-slate-800 p-5 sm:p-6 rounded-2xl shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-shield text-cyan-400"></i> Admin &amp; Staff Accounts
+              </h2>
+              <p class="text-slate-400 text-sm mt-1">
+                සීමිත පිරිසකට පමණක් Grades හෝ <code class="text-cyan-300">admin1.html</code> වෙත පිවිසීමට අවසර ලබාදෙන්න.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="openStaffModal()"
+              class="w-full sm:w-auto px-5 py-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl flex items-center justify-center gap-2 transition shadow-lg shadow-cyan-500/20"
+            >
+              <i class="fa-solid fa-user-plus"></i> Add Admin / Staff
+            </button>
+          </div>
+
+          <div class="bg-slate-900/80 rounded-2xl border border-slate-800 shadow-xl p-4 sm:p-6">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm text-slate-300">
+                <thead class="bg-slate-950/70 text-slate-400 uppercase text-xs border-b border-slate-800">
+                  <tr>
+                    <th class="p-4">Staff ID</th>
+                    <th class="p-4">Name &amp; Role</th>
+                    <th class="p-4">Passcode</th>
+                    <th class="p-4">Allowed Grades</th>
+                    <th class="p-4">Pages Access</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="staffTableBody"></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -488,6 +572,7 @@
               <option value="9">Grade 9</option>
               <option value="10">Grade 10</option>
               <option value="11">Grade 11</option>
+              <option value="12">O/L Completed (12)</option>
             </select>
           </div>
           <div>
@@ -582,6 +667,139 @@
       </div>
     </div>
 
+    <!-- MODAL 5: ADD / EDIT ADMIN OR STAFF -->
+    <div id="staffModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4 overflow-y-auto">
+      <div class="bg-slate-900 border border-slate-700 w-full max-w-lg rounded-2xl p-6 shadow-2xl space-y-4 my-auto">
+        <div class="flex items-center justify-between">
+          <h3 id="staffModalTitle" class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-user-shield text-cyan-400"></i> Add Admin / Staff Account
+          </h3>
+          <button type="button" onclick="closeModal('staffModal')" class="text-slate-400 hover:text-white">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="staffForm" onsubmit="saveStaffAccount(event)" class="space-y-4">
+          <input type="hidden" id="staffEditMode" value="create" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">LOGIN ID (UNIQUE)</label>
+              <input
+                type="text"
+                id="staffId"
+                required
+                placeholder="e.g. ADM01 or STAFF02"
+                class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white focus:outline-none focus:border-cyan-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">PASSCODE</label>
+              <input
+                type="text"
+                id="staffPasscode"
+                required
+                placeholder="e.g. sec@99"
+                class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white focus:outline-none focus:border-cyan-500"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">FULL NAME</label>
+              <input
+                type="text"
+                id="staffName"
+                required
+                placeholder="e.g. Kasun Perera"
+                class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white focus:outline-none focus:border-cyan-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">ROLE TYPE</label>
+              <select
+                id="staffRole"
+                class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white focus:outline-none focus:border-cyan-500"
+              >
+                <option value="admin">Admin</option>
+                <option value="staff">Staff / Assistant</option>
+                <option value="moderator">Moderator</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-800 pt-3">
+            <div class="flex items-center justify-between mb-2">
+              <label class="block text-xs font-semibold text-slate-400">ALLOWED GRADES (FULL VIEW)</label>
+              <label class="flex items-center gap-1.5 text-xs font-bold text-cyan-400 cursor-pointer">
+                <input type="checkbox" id="staffAllGrades" onchange="toggleAllGradesCheckboxes()" class="accent-cyan-500 w-4 h-4" />
+                <span>All Grades (6–11)</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+              <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                <input type="checkbox" name="staffGradeOpt" value="6" class="accent-cyan-500 w-4 h-4" /> Grade 06
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                <input type="checkbox" name="staffGradeOpt" value="7" class="accent-cyan-500 w-4 h-4" /> Grade 07
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                <input type="checkbox" name="staffGradeOpt" value="8" class="accent-cyan-500 w-4 h-4" /> Grade 08
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                <input type="checkbox" name="staffGradeOpt" value="9" class="accent-cyan-500 w-4 h-4" /> Grade 09
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                <input type="checkbox" name="staffGradeOpt" value="10" class="accent-cyan-500 w-4 h-4" /> Grade 10
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                <input type="checkbox" name="staffGradeOpt" value="11" class="accent-cyan-500 w-4 h-4" /> Grade 11
+              </label>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-800 pt-3 space-y-2.5">
+            <label class="block text-xs font-semibold text-slate-400">PORTAL &amp; ADMIN PAGES ACCESS</label>
+
+            <label class="flex items-center justify-between bg-slate-950/70 p-3 rounded-xl border border-slate-800 cursor-pointer">
+              <div>
+                <p class="text-sm font-semibold text-white">Allow Access to <code class="text-cyan-300">admin1.html</code></p>
+                <p class="text-[11px] text-slate-400">Portal selector එකේ Admin1 button එක පෙන්වයි.</p>
+              </div>
+              <input type="checkbox" id="staffAllowAdmin1" class="accent-cyan-500 w-5 h-5" />
+            </label>
+
+            <label class="flex items-center justify-between bg-slate-950/50 p-3 rounded-xl border border-slate-800/80 cursor-pointer">
+              <div>
+                <p class="text-xs font-semibold text-slate-300">Future Team Page (<code class="text-slate-400">future_team</code>)</p>
+                <p class="text-[11px] text-slate-500">ඉදිරියේදී අලුත් කණ්ඩායම් පිටුවක් එකතු කළ විට භාවිතයට.</p>
+              </div>
+              <input type="checkbox" id="staffAllowFutureTeam" class="accent-cyan-500 w-4 h-4" />
+            </label>
+          </div>
+
+          <div class="flex justify-end gap-3 pt-3">
+            <button
+              type="button"
+              onclick="closeModal('staffModal')"
+              class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              id="btnSaveStaff"
+              class="px-5 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl disabled:opacity-50"
+            >
+              Save Account
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <script>
       const firebaseConfig = {
         apiKey: "AIzaSyBkC75ZGm1iXXYdKR8lDNIP_l27RR5b8fM",
@@ -600,6 +818,11 @@
       const DEFAULT_INSTITUTES = ["The Tutor", "Nimthera", "Hope", "Aps", "Online"];
       const INSTITUTES_STORAGE_KEY = "malinda_lms_institutes_v1";
 
+      function isStaffUser(userObj) {
+        const r = String((userObj && userObj.role) || "student").toLowerCase();
+        return r === "admin" || r === "staff" || r === "moderator" || r === "co-admin";
+      }
+
       function getInstitutesList() {
         let saved = [];
         try {
@@ -616,7 +839,9 @@
         });
 
         Object.keys(allStudents || {}).forEach((k) => {
-          const inst = allStudents[k] && String(allStudents[k].institute || "").trim();
+          const u = allStudents[k];
+          if (!u || isStaffUser(u)) return;
+          const inst = String(u.institute || "").trim();
           if (inst && !merged.some((x) => x.toLowerCase() === inst.toLowerCase())) {
             merged.push(inst);
           }
@@ -711,6 +936,7 @@
         populateInstituteSelects();
         renderStudentsTable();
         renderPaymentTable();
+        renderStaffTable();
       });
 
       function getCurrentMonthKey() {
@@ -718,7 +944,15 @@
         return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
       }
 
+      function formatGradeBadgeText(rawGrade) {
+        const num = parseInt(String(rawGrade || "").replace(/\D+/g, ""), 10);
+        if (Number.isNaN(num)) return "Grade -";
+        if (num >= 6 && num <= 11) return `Grade ${String(num).padStart(2, "0")}`;
+        return `Grade ${num} (O/L Done)`;
+      }
+
       function isStudentLocked(student, isPaid) {
+        if (String(student.status || "active").toLowerCase() === "blocked") return true;
         if (isPaid) return false;
         if (new Date().getDate() <= 14) return false;
         const now = Date.now();
@@ -766,17 +1000,24 @@
         const classId = document.getElementById("newClassId").value.trim();
         const name = document.getElementById("newStudentName").value.trim();
         const passcode = document.getElementById("newPasscode").value.trim();
-        const grade = parseInt(document.getElementById("newGrade").value);
+        const grade = parseInt(document.getElementById("newGrade").value, 10);
         const institute = document.getElementById("newInstitute").value;
         const subTheory = document.getElementById("subTheory").checked;
         const subPaper = document.getElementById("subPaper").checked;
 
+        if (!classId || !name || !passcode) {
+          alert("⚠️ Please fill all required student fields.");
+          btn.disabled = false;
+          return;
+        }
+
         const newStudentObj = {
           name,
           classId,
+          role: "student",
           passcode,
           grade,
-          page: `grade${grade}.html`,
+          portal: "student.html",
           institute,
           status: "active",
           subCourses: { theory: subTheory, paper: subPaper },
@@ -806,7 +1047,7 @@
         document.getElementById("editClassId").value = student.classId || classId;
         document.getElementById("editStudentName").value = student.name || "";
         document.getElementById("editPasscode").value = student.passcode || "";
-        document.getElementById("editGrade").value = student.grade || "6";
+        document.getElementById("editGrade").value = String(student.grade || "6");
 
         const instSelect = document.getElementById("editInstitute");
         if (student.institute && !Array.from(instSelect.options).some((o) => o.value === student.institute)) {
@@ -831,16 +1072,17 @@
         const classId = document.getElementById("editOriginalClassId").value;
         const name = document.getElementById("editStudentName").value.trim();
         const passcode = document.getElementById("editPasscode").value.trim();
-        const grade = parseInt(document.getElementById("editGrade").value);
+        const grade = parseInt(document.getElementById("editGrade").value, 10);
         const institute = document.getElementById("editInstitute").value;
         const subTheory = document.getElementById("editSubTheory").checked;
         const subPaper = document.getElementById("editSubPaper").checked;
 
         const updatedData = {
           name,
+          role: "student",
           passcode,
           grade,
-          page: `grade${grade}.html`,
+          portal: "student.html",
           institute,
           subCourses: { theory: subTheory, paper: subPaper }
         };
@@ -861,7 +1103,7 @@
       }
 
       function removeStudent(classId) {
-        if (confirm(`Delete student ID: ${classId}?`)) usersRef.child(classId).remove();
+        if (confirm(`Delete account ID: ${classId}?`)) usersRef.child(classId).remove();
       }
 
       function togglePayment(classId, isPaid, checkboxElem) {
@@ -901,28 +1143,64 @@
       function renderStudentsTable() {
         const tbody = document.getElementById("studentTableBody");
         tbody.innerHTML = "";
-        const search = (document.getElementById("studentSearch")?.value || "").toLowerCase();
+        const search = (document.getElementById("studentSearch")?.value || "").toLowerCase().trim();
+        const gradeFilter = document.getElementById("studentGradeFilter")?.value || "ALL";
 
-        Object.keys(allStudents).forEach((key) => {
+        const keys = Object.keys(allStudents || {}).filter((k) => !isStaffUser(allStudents[k]));
+        if (keys.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500">No students found.</td></tr>`;
+          return;
+        }
+
+        let renderedCount = 0;
+        keys.forEach((key) => {
           const s = allStudents[key];
           if (!s) return;
-          if ((s.name || "").toLowerCase().includes(search) || (s.classId || key).toLowerCase().includes(search)) {
+
+          const stId = s.classId || key;
+          const stName = s.name || "N/A";
+          const gradeNum = parseInt(String(s.grade || ""), 10);
+
+          const matchesSearch =
+            !search ||
+            stName.toLowerCase().includes(search) ||
+            stId.toLowerCase().includes(search);
+
+          let matchesGrade = true;
+          if (gradeFilter !== "ALL") {
+            if (gradeFilter === "12") {
+              matchesGrade = !Number.isNaN(gradeNum) && gradeNum >= 12;
+            } else {
+              matchesGrade = String(gradeNum) === gradeFilter;
+            }
+          }
+
+          if (matchesSearch && matchesGrade) {
+            renderedCount++;
+            const portalTarget = s.portal || "student.html";
             tbody.innerHTML += `
               <tr class="border-b border-slate-800/70 hover:bg-slate-800/30">
-                <td class="p-4 font-mono text-cyan-400 font-bold">${s.classId || key}</td>
-                <td class="p-4">${s.name || "N/A"}</td>
+                <td class="p-4 font-mono text-cyan-400 font-bold">${stId}</td>
+                <td class="p-4">${stName}</td>
                 <td class="p-4 font-mono text-yellow-400">${s.passcode || "N/A"}</td>
-                <td class="p-4"><span class="bg-cyan-950 text-cyan-300 border border-cyan-800 px-2 py-1 rounded text-xs">Grade ${s.grade || "-"}</span></td>
+                <td class="p-4">
+                  <span class="bg-cyan-950 text-cyan-300 border border-cyan-800 px-2 py-1 rounded text-xs">${formatGradeBadgeText(s.grade)}</span>
+                  <span class="block text-[11px] text-slate-500 mt-1">${portalTarget}</span>
+                </td>
                 <td class="p-4">${s.institute || "N/A"}</td>
-                <td class="p-4">${s.status === "blocked" ? `<span class="text-red-400">Blocked</span>` : `<span class="text-emerald-400">Active</span>`}</td>
+                <td class="p-4">${s.status === "blocked" ? `<span class="text-red-400 font-semibold">Blocked</span>` : `<span class="text-emerald-400 font-semibold">Active</span>`}</td>
                 <td class="p-4 text-right flex justify-end gap-2">
-                  <button onclick="editStudent('${s.classId || key}')" class="px-3 py-1 bg-amber-600/80 hover:bg-amber-600 text-white text-xs rounded transition"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>
-                  <button onclick="toggleBlockStatus('${s.classId || key}', '${s.status}')" class="px-3 py-1 bg-slate-800 text-xs rounded">${s.status === "blocked" ? "Unblock" : "Block"}</button>
-                  <button onclick="removeStudent('${s.classId || key}')" class="px-3 py-1 bg-red-900/40 text-red-300 text-xs rounded">Delete</button>
+                  <button type="button" onclick="editStudent('${stId}')" class="px-3 py-1 bg-amber-600/80 hover:bg-amber-600 text-white text-xs rounded transition"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>
+                  <button type="button" onclick="toggleBlockStatus('${stId}', '${s.status || "active"}')" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-xs rounded">${s.status === "blocked" ? "Unblock" : "Block"}</button>
+                  <button type="button" onclick="removeStudent('${stId}')" class="px-3 py-1 bg-red-900/40 hover:bg-red-900/60 text-red-300 text-xs rounded">Delete</button>
                 </td>
               </tr>`;
           }
         });
+
+        if (renderedCount === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500">No matching students found.</td></tr>`;
+        }
       }
 
       function renderPaymentTable() {
@@ -934,12 +1212,12 @@
         const monthKey = getCurrentMonthKey();
         const instFilter = document.getElementById("instituteFilter").value;
         const gradeFilter = document.getElementById("gradeFilter").value;
-        const search = (document.getElementById("paymentSearch")?.value || "").toLowerCase();
+        const search = (document.getElementById("paymentSearch")?.value || "").toLowerCase().trim();
         const now = Date.now();
 
-        Object.keys(allStudents).forEach((key) => {
+        Object.keys(allStudents || {}).forEach((key) => {
           const s = allStudents[key];
-          if (!s) return;
+          if (!s || isStaffUser(s)) return;
           if (instFilter !== "ALL" && s.institute !== instFilter) return;
           if (gradeFilter !== "ALL" && String(s.grade) !== gradeFilter) return;
           if (search && !(s.classId || key).toLowerCase().includes(search) && !(s.name || "").toLowerCase().includes(search)) return;
@@ -964,13 +1242,13 @@
             <tr class="border-b border-slate-800/70 hover:bg-slate-800/30">
               <td class="p-4 font-mono text-cyan-400">${targetId}</td>
               <td class="p-4">${s.name || "N/A"}</td>
-              <td class="p-4">${s.institute} (Gr. ${s.grade || "-"})</td>
+              <td class="p-4">${s.institute || "N/A"} (${formatGradeBadgeText(s.grade)})</td>
               <td class="p-4 text-xs">Theory: ${s.subCourses?.theory ? "Yes" : "No"} | Paper: ${s.subCourses?.paper ? "Yes" : "No"}</td>
               <td class="p-4">${statusHTML}</td>
               <td class="p-4">${isPaid ? `<span class="text-emerald-400 font-bold">PAID</span>` : `<span class="text-red-400 font-bold">NOT PAID</span>`}</td>
               <td class="p-4 text-center"><input type="checkbox" ${isPaid ? "checked" : ""} onchange="togglePayment('${targetId}', this.checked, this)" class="w-6 h-6 accent-cyan-500 cursor-pointer"></td>
               <td class="p-4 text-center">
-                <button onclick="toggleTempAccess('${targetId}', ${s.tempAccessUntil || 0}, this)" class="px-3 py-1.5 border text-xs font-semibold rounded-lg ${tempBtnClass} disabled:opacity-50">
+                <button type="button" onclick="toggleTempAccess('${targetId}', ${s.tempAccessUntil || 0}, this)" class="px-3 py-1.5 border text-xs font-semibold rounded-lg ${tempBtnClass} disabled:opacity-50">
                   ${tempBtnText}
                 </button>
               </td>
@@ -982,7 +1260,7 @@
                 <div>
                   <span class="text-xs font-mono text-cyan-400 font-bold">${targetId}</span>
                   <h3 class="text-base font-bold text-white">${s.name || "N/A"}</h3>
-                  <p class="text-xs text-slate-400">${s.institute} - Grade ${s.grade || "-"}</p>
+                  <p class="text-xs text-slate-400">${s.institute || "N/A"} - ${formatGradeBadgeText(s.grade)}</p>
                 </div>
                 <div>${statusHTML}</div>
               </div>
@@ -1003,7 +1281,7 @@
               </div>
 
               <div class="pt-1">
-                <button onclick="toggleTempAccess('${targetId}', ${s.tempAccessUntil || 0}, this)" class="w-full py-2 border text-xs font-semibold rounded-lg ${tempBtnClass} disabled:opacity-50">
+                <button type="button" onclick="toggleTempAccess('${targetId}', ${s.tempAccessUntil || 0}, this)" class="w-full py-2 border text-xs font-semibold rounded-lg ${tempBtnClass} disabled:opacity-50">
                   ${tempBtnText}
                 </button>
               </div>
@@ -1013,6 +1291,162 @@
         if (mobileCards.children.length === 0) {
           mobileCards.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">No payment records found.</div>`;
         }
+      }
+
+      /* ADMIN / STAFF ACCESS MANAGEMENT */
+      function toggleAllGradesCheckboxes() {
+        const allChecked = document.getElementById("staffAllGrades").checked;
+        document.querySelectorAll('input[name="staffGradeOpt"]').forEach((cb) => {
+          cb.checked = allChecked;
+        });
+      }
+
+      function openStaffModal(existingId = null) {
+        const form = document.getElementById("staffForm");
+        form.reset();
+
+        const modeInput = document.getElementById("staffEditMode");
+        const idInput = document.getElementById("staffId");
+        const titleEl = document.getElementById("staffModalTitle");
+
+        if (existingId && allStudents[existingId]) {
+          const u = allStudents[existingId];
+          const acc = u.staffAccess || {};
+          const grades = Array.isArray(acc.allowedGrades) ? acc.allowedGrades.map(String) : [];
+
+          modeInput.value = "edit";
+          idInput.value = existingId;
+          idInput.readOnly = true;
+          idInput.classList.add("text-slate-400", "cursor-not-allowed");
+          titleEl.innerHTML = `<i class="fa-solid fa-user-pen text-cyan-400"></i> Edit Admin / Staff Account`;
+
+          document.getElementById("staffPasscode").value = u.passcode || "";
+          document.getElementById("staffName").value = u.name || "";
+          document.getElementById("staffRole").value = u.role || "staff";
+          document.getElementById("staffAllowAdmin1").checked = !!acc.allowAdmin1;
+          document.getElementById("staffAllowFutureTeam").checked = !!(acc.extraPages && acc.extraPages.future_team);
+
+          document.querySelectorAll('input[name="staffGradeOpt"]').forEach((cb) => {
+            cb.checked = grades.includes(cb.value);
+          });
+          document.getElementById("staffAllGrades").checked =
+            [6, 7, 8, 9, 10, 11].every((g) => grades.includes(String(g)));
+        } else {
+          modeInput.value = "create";
+          idInput.readOnly = false;
+          idInput.classList.remove("text-slate-400", "cursor-not-allowed");
+          titleEl.innerHTML = `<i class="fa-solid fa-user-shield text-cyan-400"></i> Add Admin / Staff Account`;
+        }
+
+        openModal("staffModal");
+      }
+
+      function saveStaffAccount(e) {
+        e.preventDefault();
+        const btn = document.getElementById("btnSaveStaff");
+        btn.disabled = true;
+
+        const staffId = document.getElementById("staffId").value.trim();
+        const passcode = document.getElementById("staffPasscode").value.trim();
+        const name = document.getElementById("staffName").value.trim();
+        const role = document.getElementById("staffRole").value;
+        const allowAdmin1 = document.getElementById("staffAllowAdmin1").checked;
+        const allowFutureTeam = document.getElementById("staffAllowFutureTeam").checked;
+
+        const selectedGrades = Array.from(document.querySelectorAll('input[name="staffGradeOpt"]:checked'))
+          .map((cb) => parseInt(cb.value, 10))
+          .filter((n) => !Number.isNaN(n))
+          .sort((a, b) => a - b);
+
+        if (!staffId || !passcode || !name) {
+          alert("⚠️ Please fill Staff ID, Name, and Passcode.");
+          btn.disabled = false;
+          return;
+        }
+
+        if (selectedGrades.length === 0 && !allowAdmin1 && !allowFutureTeam) {
+          alert("⚠️ Select at least one Grade or page permission (like admin1.html).");
+          btn.disabled = false;
+          return;
+        }
+
+        const existingObj = allStudents[staffId] || {};
+        const payload = {
+          ...existingObj,
+          classId: staffId,
+          name,
+          passcode,
+          role,
+          portal: "portal-select.html",
+          status: existingObj.status || "active",
+          staffAccess: {
+            allowedGrades: selectedGrades,
+            allowAdmin1,
+            extraPages: {
+              future_team: allowFutureTeam
+            }
+          }
+        };
+
+        usersRef.child(staffId).set(payload, (err) => {
+          btn.disabled = false;
+          if (!err) {
+            closeModal("staffModal");
+            alert(`✅ Staff/Admin account saved for ID: ${staffId}`);
+          } else {
+            alert(`Error saving account: ${err.message}`);
+          }
+        });
+      }
+
+      function renderStaffTable() {
+        const tbody = document.getElementById("staffTableBody");
+        if (!tbody) return;
+        tbody.innerHTML = "";
+
+        const staffKeys = Object.keys(allStudents || {}).filter((k) => isStaffUser(allStudents[k]));
+        if (staffKeys.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500">No Admin / Staff accounts added yet.</td></tr>`;
+          return;
+        }
+
+        staffKeys.forEach((key) => {
+          const u = allStudents[key];
+          const acc = u.staffAccess || {};
+          const grades = Array.isArray(acc.allowedGrades) ? acc.allowedGrades : [];
+
+          const gradesBadge =
+            grades.length === 6
+              ? `<span class="px-2 py-0.5 rounded text-xs bg-cyan-950 text-cyan-300 border border-cyan-800">All Grades (6–11)</span>`
+              : grades.length > 0
+              ? `<span class="px-2 py-0.5 rounded text-xs bg-cyan-950 text-cyan-300 border border-cyan-800">${grades.map((g) => `G${String(g).padStart(2, "0")}`).join(", ")}</span>`
+              : `<span class="text-xs text-slate-500">None</span>`;
+
+          const pagesList = [];
+          if (acc.allowAdmin1) pagesList.push(`<span class="px-2 py-0.5 rounded text-xs bg-indigo-950 text-indigo-300 border border-indigo-700">admin1.html</span>`);
+          if (acc.extraPages && acc.extraPages.future_team) {
+            pagesList.push(`<span class="px-2 py-0.5 rounded text-xs bg-purple-950 text-purple-300 border border-purple-700">future_team</span>`);
+          }
+          const pagesHtml = pagesList.length ? pagesList.join(" ") : `<span class="text-xs text-slate-500">Grades Only</span>`;
+
+          tbody.innerHTML += `
+            <tr class="border-b border-slate-800/70 hover:bg-slate-800/30">
+              <td class="p-4 font-mono text-cyan-400 font-bold">${key}</td>
+              <td class="p-4">
+                <div class="font-semibold text-white">${u.name || "N/A"}</div>
+                <span class="text-[11px] uppercase px-2 py-0.5 rounded bg-slate-800 text-amber-300 font-bold">${u.role || "staff"}</span>
+              </td>
+              <td class="p-4 font-mono text-yellow-400">${u.passcode || "N/A"}</td>
+              <td class="p-4">${gradesBadge}</td>
+              <td class="p-4 space-y-1">${pagesHtml}</td>
+              <td class="p-4">${u.status === "blocked" ? `<span class="text-red-400 font-semibold">Blocked</span>` : `<span class="text-emerald-400 font-semibold">Active</span>`}</td>
+              <td class="p-4 text-right flex justify-end gap-2">
+                <button type="button" onclick="openStaffModal('${key}')" class="px-3 py-1 bg-amber-600/80 hover:bg-amber-600 text-white text-xs rounded transition"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>
+                <button type="button" onclick="toggleBlockStatus('${key}', '${u.status || "active"}')" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-xs rounded">${u.status === "blocked" ? "Unblock" : "Block"}</button>
+                <button type="button" onclick="removeStudent('${key}')" class="px-3 py-1 bg-red-900/40 hover:bg-red-900/60 text-red-300 text-xs rounded">Delete</button>
+              </td>
+            </tr>`;
+        });
       }
 
       function toggleStudentIdInput() {
@@ -1031,15 +1465,21 @@
           return;
         }
 
+        let path = "";
+        if (target === "SINGLE_STUDENT") {
+          const stId = document.getElementById("notifStudentId").value.trim();
+          if (!stId) {
+            alert("⚠️ Enter Student Class ID");
+            return;
+          }
+          path = `notifications/students/${stId}`;
+        } else if (target === "global") {
+          path = "notifications/global";
+        } else {
+          path = `notifications/${target}`;
+        }
+
         btn.disabled = true;
-
-        let path =
-          target === "SINGLE_STUDENT"
-            ? `notifications/students/${document.getElementById("notifStudentId").value.trim()}`
-            : target === "global"
-            ? "notifications/global"
-            : `notifications/${target}`;
-
         db.ref(path).push({ title, message, link: link || "", createdAt: Date.now() }, (err) => {
           btn.disabled = false;
           if (!err) {
@@ -1068,30 +1508,38 @@
         }
 
         const now = Date.now();
-        const processGroup = (obj, path, name) => {
+        const processGroup = (obj, path, labelName) => {
           if (!obj) return;
           Object.keys(obj).forEach((k) => {
             const item = obj[k];
-            if (now - (item.createdAt || 0) > 86400000) db.ref(`${path}/${k}`).remove();
-            else {
+            if (!item) return;
+            if (now - (item.createdAt || item.timestamp || 0) > 86400000) {
+              db.ref(`${path}/${k}`).remove();
+            } else {
               container.innerHTML += `
                 <div class="bg-slate-950/80 border border-slate-800 p-3 rounded-xl flex justify-between items-center gap-2">
                   <div class="overflow-hidden">
-                    <span class="bg-cyan-950 text-cyan-400 text-[10px] px-2 py-0.5 rounded border border-cyan-800">${name}</span>
-                    <h4 class="text-sm font-bold text-white truncate">${item.title}</h4>
+                    <span class="bg-cyan-950 text-cyan-400 text-[10px] px-2 py-0.5 rounded border border-cyan-800">${labelName}</span>
+                    <h4 class="text-sm font-bold text-white truncate mt-1">${item.title || "Notification"}</h4>
                   </div>
-                  <button onclick="deleteNotification('${path}/${k}')" class="px-3 py-1.5 bg-red-950/60 text-red-300 text-xs rounded shrink-0">Delete</button>
+                  <button type="button" onclick="deleteNotification('${path}/${k}')" class="px-3 py-1.5 bg-red-950/60 hover:bg-red-900/70 text-red-300 text-xs rounded shrink-0">Delete</button>
                 </div>`;
             }
           });
         };
 
-        ["global", "grade6", "grade7", "grade8", "grade9", "grade10", "grade11"].forEach((g) => data[g] && processGroup(data[g], `notifications/${g}`, g));
+        ["global", "grade06", "grade07", "grade08", "grade09", "grade10", "grade11", "grade6", "grade7", "grade8", "grade9"].forEach((g) => {
+          if (data[g]) processGroup(data[g], `notifications/${g}`, g);
+        });
 
         if (data.students) {
           Object.keys(data.students).forEach((stId) => {
             processGroup(data.students[stId], `notifications/students/${stId}`, `Student: ${stId}`);
           });
+        }
+
+        if (!container.innerHTML.trim()) {
+          container.innerHTML = `<p class="text-slate-500 text-sm text-center py-4">No active notifications</p>`;
         }
       });
 
@@ -1112,21 +1560,38 @@
           return;
         }
 
-        if (confirm("Are you sure you want to promote all students to the next grade?")) {
+        if (confirm("Promote all Grade 6-11 students by +1 grade into student.html portal?")) {
           const updates = {};
-          Object.keys(allStudents).forEach((k) => {
-            const g = parseInt(allStudents[k].grade);
-            if (g < 11) {
-              updates[`/users/${k}/grade`] = g + 1;
-              updates[`/users/${k}/page`] = `grade${g + 1}.html`;
+          let promotedCount = 0;
+          Object.keys(allStudents || {}).forEach((k) => {
+            const st = allStudents[k];
+            if (!st || isStaffUser(st)) return;
+            const g = parseInt(String(st.grade || ""), 10);
+            if (!Number.isNaN(g) && g >= 6 && g <= 11) {
+              const targetKey = st.classId || k;
+              updates[`/users/${targetKey}/grade`] = g + 1;
+              updates[`/users/${targetKey}/portal`] = "student.html";
+              promotedCount++;
             }
           });
-          db.ref().update(updates, () => alert("Promotion finished!"));
+
+          if (promotedCount === 0) {
+            alert("No Grade 6-11 students found to promote.");
+            return;
+          }
+
+          db.ref().update(updates, (err) => {
+            if (!err) {
+              alert(`Promotion finished! ${promotedCount} student(s) promoted.`);
+            } else {
+              alert(`Promotion failed: ${err.message}`);
+            }
+          });
         }
       }
 
       function switchTab(tab) {
-        ["students", "payments", "notifications"].forEach((t) => {
+        ["students", "payments", "notifications", "admins"].forEach((t) => {
           document.getElementById(`section-${t}`).classList.toggle("hidden", tab !== t);
 
           const desktopBtn = document.getElementById(`btn-tab-${t}`);
@@ -1141,8 +1606,8 @@
           if (mobileBtn) {
             mobileBtn.className =
               tab === t
-                ? "px-2.5 py-2 rounded-xl font-semibold text-xs transition bg-cyan-600 text-white shadow-md shadow-cyan-600/20 flex-1 flex items-center justify-center gap-1.5"
-                : "px-2.5 py-2 rounded-xl font-semibold text-xs transition bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 flex-1 flex items-center justify-center gap-1.5";
+                ? "px-2 py-2 rounded-xl font-semibold text-xs transition bg-cyan-600 text-white shadow-md shadow-cyan-600/20 flex items-center justify-center gap-1"
+                : "px-2 py-2 rounded-xl font-semibold text-xs transition bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 flex items-center justify-center gap-1";
           }
         });
       }

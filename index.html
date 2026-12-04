@@ -308,7 +308,7 @@
                             <span>Recordings බලන්න</span>
                         </a>
 
-                        <a href="#contact" class="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-slate-200 font-bold hover:bg-slate-800 transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <a href="#contact" class="w-full sm:w-auto px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-slate-200 font-bold hover:bg-slate-800 transition flex items-center justify-center gap-2 text-sm sm:text-base">
                             <i class="fa-solid fa-comments text-secondary"></i>
                             <span>සම්බන්ධ වන්න</span>
                         </a>
@@ -544,7 +544,7 @@
         </div>
     </div>
 
-    <!-- STUDENT LOGIN MODAL -->
+    <!-- STUDENT & STAFF LOGIN MODAL -->
     <div id="loginModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md overflow-y-auto">
         <div class="glass-card w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl-custom p-5 sm:p-8 border border-slate-700 shadow-2xl relative my-auto">
             <button type="button" id="closeLoginModal" aria-label="Close Login Modal" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center absolute top-4 right-4 sm:top-5 sm:right-5">
@@ -555,19 +555,19 @@
                 <div class="w-12 h-12 rounded-2xl bg-primary/15 text-primary flex items-center justify-center text-xl mx-auto mb-3">
                     <i class="fa-solid fa-lock"></i>
                 </div>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-white">Student Log In</h3>
-                <p class="text-xs text-slate-400 mt-1">ඔබගේ Student ID සහ Passcode ඇතුළත් කර පිවිසෙන්න</p>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white">Portal Log In</h3>
+                <p class="text-xs text-slate-400 mt-1">ඔබගේ ID සහ Passcode ඇතුළත් කර පිවිසෙන්න</p>
             </div>
 
             <form id="firebaseLoginForm" class="space-y-4">
                 <div>
-                    <label for="loginStudentName" class="block text-xs font-bold text-slate-300 mb-1.5">Name</label>
-                    <input type="text" id="loginStudentName" required placeholder="ඔබගේ නම" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary" />
+                    <label for="loginStudentName" class="block text-xs font-bold text-slate-300 mb-1.5">Name (Optional for ID Login)</label>
+                    <input type="text" id="loginStudentName" placeholder="ඔබගේ නම" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary" />
                 </div>
 
                 <div>
-                    <label for="loginStudentId" class="block text-xs font-bold text-slate-300 mb-1.5">Student ID</label>
-                    <input type="text" id="loginStudentId" required placeholder="උදා: STU001" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary" />
+                    <label for="loginStudentId" class="block text-xs font-bold text-slate-300 mb-1.5">Student / Staff ID</label>
+                    <input type="text" id="loginStudentId" required placeholder="උදා: STU001 හෝ STAFF01" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary" />
                 </div>
 
                 <div>
@@ -1414,7 +1414,7 @@
         document.getElementById("closePwaModal").addEventListener("click", () => toggleModal(pwaModal, false));
         pwaModal.addEventListener("click", (e) => { if (e.target === pwaModal) toggleModal(pwaModal, false); });
 
-        // Student Firebase Login
+        // Student & Staff Firebase Login
         const loginForm = document.getElementById("firebaseLoginForm");
         const loginErrorMsg = document.getElementById("loginErrorMsg");
         const loginSubmitBtn = document.getElementById("loginSubmitBtn");
@@ -1422,6 +1422,11 @@
         function showLoginError(msg) {
             loginErrorMsg.textContent = msg;
             loginErrorMsg.classList.remove("hidden");
+        }
+
+        function isStaffRole(roleVal) {
+            const r = String(roleVal || "student").toLowerCase();
+            return r === "admin" || r === "staff" || r === "moderator" || r === "co-admin";
         }
 
         loginForm.addEventListener("submit", function (e) {
@@ -1434,7 +1439,7 @@
             const passcode = document.getElementById("loginPasscode").value.trim();
 
             if (!username || !passcode) {
-                showLoginError("❌ කරුණාකර Student ID සහ Passcode ඇතුළත් කරන්න.");
+                showLoginError("❌ කරුණාකර ID සහ Passcode ඇතුළත් කරන්න.");
                 return;
             }
 
@@ -1458,7 +1463,29 @@
                             showLoginError("❌ Your account has been blocked by the Admin. Please contact Sir.");
                             return;
                         }
-                        if (data.passcode === passcode) {
+                        if (String(data.passcode) === passcode) {
+                            userRef.update({ last_active: new Date().toLocaleString() });
+
+                            // Staff / Admin / Co-Admin / Moderator routing -> portal-select.html
+                            if (isStaffRole(data.role)) {
+                                const staffPayload = {
+                                    id: username,
+                                    name: studentName || data.name || username,
+                                    role: data.role || "staff",
+                                    staffAccess: data.staffAccess || {
+                                        allowedGrades: [],
+                                        allowAdmin1: false,
+                                        extraPages: {}
+                                    },
+                                    loginAt: Date.now()
+                                };
+                                sessionStorage.setItem("malinda_staff_session", JSON.stringify(staffPayload));
+                                localStorage.setItem("malinda_staff_session", JSON.stringify(staffPayload));
+                                window.location.replace("portal-select.html");
+                                return;
+                            }
+
+                            // Regular Student flow
                             const today = new Date();
                             const currentMonthKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
                             const isPaid =
@@ -1473,15 +1500,16 @@
 
                             localStorage.setItem("studentName", studentName || data.name || "");
                             localStorage.setItem("studentId", username);
+                            if (data.grade !== undefined && data.grade !== null) {
+                                localStorage.setItem("studentGrade", String(data.grade));
+                            }
 
-                            userRef.update({ last_active: new Date().toLocaleString() });
-                            const targetPage = data.page || `grade${data.grade}.html`;
-                            window.location.replace(targetPage);
+                            window.location.replace("student.html");
                         } else {
                             showLoginError("❌ Incorrect Passcode!");
                         }
                     } else {
-                        showLoginError("❌ Student ID Not Found!");
+                        showLoginError("❌ ID Not Found!");
                     }
                 })
                 .catch((err) => {

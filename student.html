@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title id="pageTitle">Student Portal - ආද❤️ණීය ගණිතය පන්තිය</title>
+    <link rel="icon" type="image/x-icon" href="pic2.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="styles.css" rel="stylesheet" />
+    <style>
+      :root {
+        --bg-base: #070911;
+        --surface-glass: rgba(16, 21, 38, 0.8);
+        --surface-card: rgba(20, 27, 48, 0.88);
+        --border-glass: rgba(139, 92, 246, 0.22);
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: var(--bg-base);
+        background-image:
+          radial-gradient(ellipse 65% 45% at 15% 8%, rgba(124, 58, 237, 0.22), transparent 60%),
+          radial-gradient(ellipse 60% 45% at 85% 12%, rgba(37, 99, 235, 0.2), transparent 60%),
+          radial-gradient(ellipse 50% 40% at 50% 90%, rgba(14, 165, 233, 0.12), transparent 65%);
+        color: var(--text-primary);
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes redDotPulse {
+        0% {
+          transform: scale(0.92);
+          box-shadow: 0 0 0 0 rgba(255, 42, 95, 0.8);
+        }
+        70% {
+          transform: scale(1.08);
+          box-shadow: 0 0 0 9px rgba(255, 42, 95, 0);
+        }
+        100% {
+          transform: scale(0.92);
+          box-shadow: 0 0 0 0 rgba(255, 42, 95, 0);
+        }
+      }
+
+      .anim-fade-up {
+        animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .anim-delay-1 {
+        animation-delay: 0.12s;
+      }
+
+      .minimal-topbar {
+        background: rgba(9, 12, 22, 0.85);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border-glass);
+      }
+
+      .text-grad {
+        background: linear-gradient(135deg, #c084fc 0%, #60a5fa 55%, #38bdf8 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .bell-btn {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(59, 130, 246, 0.22));
+        border: 1px solid rgba(167, 139, 250, 0.4);
+        color: #f8fafc;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      }
+
+      .bell-btn:hover {
+        transform: translateY(-2px) scale(1.03);
+        border-color: #60a5fa;
+        box-shadow: 0 10px 22px -8px rgba(99, 102, 241, 0.65);
+      }
+
+      .logout-btn {
+        border-radius: 14px;
+        background: rgba(239, 68, 68, 0.14);
+        border: 1px solid rgba(248, 113, 113, 0.35);
+        color: #fca5a5;
+        font-weight: 700;
+        font-size: 0.85rem;
+        padding: 9px 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .logout-btn:hover {
+        background: rgba(239, 68, 68, 0.26);
+        color: #ffffff;
+        border-color: rgba(248, 113, 113, 0.65);
+      }
+
+      .red-dot {
+        position: absolute;
+        top: 6px;
+        right: 7px;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background-color: #ff2a5f;
+        border: 2px solid #090c16;
+        display: none;
+        animation: redDotPulse 1.6s infinite;
+      }
+
+      .welcome-box {
+        background: var(--surface-glass);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--border-glass);
+        border-radius: 28px;
+        box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.75);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .welcome-box::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, rgba(139, 92, 246, 0.08), transparent 45%, rgba(59, 130, 246, 0.08));
+        pointer-events: none;
+      }
+
+      .mini-motivation-strip {
+        background: rgba(15, 23, 42, 0.72);
+        border-left: 3px solid #8b5cf6;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+        border-right: 1px solid rgba(148, 163, 184, 0.14);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 14px;
+        padding: 11px 14px;
+      }
+
+      .rec-panel {
+        background: var(--surface-glass);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border-glass);
+        border-radius: 28px;
+      }
+
+      .filter-control {
+        background: rgba(15, 23, 42, 0.85) !important;
+        border: 1px solid rgba(148, 163, 184, 0.24) !important;
+        color: #f8fafc !important;
+        border-radius: 14px !important;
+      }
+
+      .filter-control::placeholder {
+        color: #64748b !important;
+      }
+
+      .filter-control:focus {
+        border-color: #8b5cf6 !important;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2) !important;
+      }
+
+      .live-class-card {
+        background: linear-gradient(135deg, rgba(127, 29, 29, 0.38), rgba(20, 27, 48, 0.95));
+        border: 1px solid rgba(248, 113, 113, 0.6);
+        border-radius: 22px;
+        box-shadow: 0 16px 34px -14px rgba(239, 68, 68, 0.45);
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        animation: fadeSlideUp 0.45s ease both;
+      }
+
+      .live-class-card:hover {
+        transform: translateY(-4px);
+        border-color: #f87171;
+        box-shadow: 0 20px 40px -12px rgba(239, 68, 68, 0.65);
+      }
+
+      .btn-live-pro {
+        background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+        color: #ffffff;
+        border: none;
+        font-weight: 700;
+        padding: 10px 24px;
+        box-shadow: 0 10px 22px -8px rgba(220, 38, 38, 0.75);
+        transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn-live-pro:hover {
+        color: #ffffff;
+        filter: brightness(1.08);
+        transform: translateY(-2px);
+      }
+
+      .recording-card {
+        background: var(--surface-card);
+        border: 1px solid rgba(129, 140, 248, 0.18);
+        border-radius: 22px;
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        animation: fadeSlideUp 0.45s ease both;
+      }
+
+      .recording-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(96, 165, 250, 0.55);
+        box-shadow: 0 18px 34px -14px rgba(59, 130, 246, 0.35);
+      }
+
+      .btn-watch-pro {
+        background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+        color: #ffffff;
+        border: none;
+        font-weight: 700;
+        padding: 10px 24px;
+        box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.7);
+        transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn-watch-pro:hover {
+        color: #ffffff;
+        filter: brightness(1.08);
+        transform: translateY(-2px);
+        box-shadow: 0 14px 26px -8px rgba(59, 130, 246, 0.8);
+      }
+
+      .modal-content.pro-modal {
+        background: #0e1324;
+        color: #f8fafc;
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        border-radius: 22px;
+      }
+
+      .modal-content.pro-modal .modal-header,
+      .modal-content.pro-modal .modal-footer {
+        border-color: rgba(148, 163, 184, 0.14);
+      }
+
+      .modal-content.pro-modal .btn-close {
+        filter: invert(1);
+      }
+
+      .text-muted {
+        color: var(--text-secondary) !important;
+      }
+
+      .pro-footer {
+        background: rgba(7, 10, 19, 0.92);
+        border-top: 1px solid var(--border-glass);
+        color: var(--text-secondary);
+      }
+    </style>
+
+    <!-- Immediate Direct-URL Guard before rendering portal content -->
+    <script>
+      (function guardDirectUrlAccess() {
+        const sid = (localStorage.getItem("studentId") || "").trim();
+        const sname = (localStorage.getItem("studentName") || "").trim();
+        if (!sid || !sname) {
+          localStorage.removeItem("studentId");
+          localStorage.removeItem("studentName");
+          localStorage.removeItem("studentGrade");
+          window.location.replace("index.html");
+        }
+      })();
+    </script>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100">
+    <main class="flex-shrink-0" id="mainGradeContainer">
+      <header class="minimal-topbar py-3 sticky-top">
+        <div class="container px-3 px-sm-5 d-flex align-items-center justify-content-between gap-2">
+          <a class="text-decoration-none fw-bolder text-grad fs-6 fs-sm-5 text-truncate" href="#">
+            ආද❤️ණීය ගණිතය පන්තිය
+          </a>
+
+          <div class="d-flex align-items-center gap-2 shrink-0">
+            <div
+              class="bell-btn"
+              id="notifBellBtn"
+              data-bs-toggle="modal"
+              data-bs-target="#notifModal"
+              title="Notifications"
+              role="button"
+              tabindex="0"
+            >
+              <i class="bi bi-bell-fill fs-5"></i>
+              <span id="redLightDot" class="red-dot"></span>
+            </div>
+
+            <button type="button" id="logoutBtn" class="logout-btn" title="Log Out">
+              <i class="bi bi-box-arrow-right"></i>
+              <span class="d-none d-sm-inline">Logout</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="py-4 py-md-5">
+        <div class="container px-3 px-sm-5">
+          <!-- Session Header (No Default Profile) -->
+          <div class="welcome-box p-4 p-md-5 mb-5 anim-fade-up">
+            <div id="timeGreeting" class="fw-bold mb-1" style="color: #c084fc; font-size: 1rem;"></div>
+            <h1 id="welcome-message" class="h2 fw-bolder text-white mb-3"></h1>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span id="studentIdBadge" class="badge rounded-pill px-3 py-2" style="background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35);">
+                <i class="bi bi-person-badge-fill me-1"></i> ID: --
+              </span>
+              <span id="studentGradeBadge" class="badge rounded-pill px-3 py-2" style="background: rgba(139, 92, 246, 0.16); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.35);">
+                <i class="bi bi-mortarboard-fill me-1"></i> Grade --
+              </span>
+              <span id="studentClassInfo" class="badge rounded-pill px-3 py-2" style="background: rgba(59, 130, 246, 0.16); color: #bfdbfe; border: 1px solid rgba(59, 130, 246, 0.35);">
+                <i class="bi bi-layers-fill me-1"></i> Class: --
+              </span>
+              <span id="currentDateDayInfo" class="badge rounded-pill px-3 py-2" style="background: rgba(34, 211, 238, 0.14); color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.35);">
+                <i class="bi bi-calendar-event me-1"></i> --
+              </span>
+            </div>
+
+            <div class="mini-motivation-strip">
+              <span class="small fw-semibold" style="color: #e2e8f0;" id="dailyMotivationText"></span>
+            </div>
+          </div>
+
+          <div class="rec-panel p-4 p-md-5 anim-fade-up anim-delay-1">
+            <div class="text-center mb-4">
+              <h2 class="display-6 fw-bolder mb-1">
+                <span id="recordingsSectionHeading" class="text-grad">Class Recordings</span>
+              </h2>
+              <p class="text-muted small mb-0">ඔබට අදාළ Live පන්ති සහ පන්ති පටිගත කිරීම් පහසුවෙන් නරඹන්න</p>
+            </div>
+
+            <!-- Search & Category Filter Bar -->
+            <div class="row g-2 mb-4">
+              <div class="col-12 col-md-8">
+                <div class="input-group">
+                  <span class="input-group-text filter-control border-end-0">
+                    <i class="bi bi-search text-muted"></i>
+                  </span>
+                  <input
+                    type="text"
+                    id="recordingSearchInput"
+                    class="form-control filter-control border-start-0"
+                    placeholder="පාඩමේ නම සොයන්න..."
+                  />
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <select id="recordingCategoryFilter" class="form-select filter-control">
+                  <option value="all">All Lessons</option>
+                  <option value="live">🔴 Live Classes</option>
+                  <option value="theory">Theory</option>
+                  <option value="paper">Paper</option>
+                  <option value="special">Special Access</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Dedicated Live Classes Section (Shown separately when my-admin sets isLive = true) -->
+            <div id="liveClassesWrapper" class="mb-4" style="display: none;">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h3 class="h5 fw-bolder mb-0 text-white">
+                  <span class="badge bg-danger rounded-pill me-2">🔴 LIVE</span> Live Class
+                </h3>
+                <span id="liveClassCountBadge" class="badge rounded-pill bg-danger bg-opacity-25 text-danger border border-danger">0 Live</span>
+              </div>
+              <div id="liveClassesSection" class="row g-3"></div>
+            </div>
+
+            <!-- Recordings Section -->
+            <div id="recordingsSection">
+              <div class="text-center py-5">
+                <div class="spinner-border" style="color: #8b5cf6;" role="status"></div>
+                <p class="mt-2 text-muted">Loading Recordings...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="modal fade" id="notifModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content pro-modal">
+            <div class="modal-header">
+              <h5 class="modal-title fw-bold text-grad">
+                <i class="bi bi-bell-fill me-2"></i>Notifications
+              </h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="notifList">
+              <p class="text-muted text-center py-3">නොටිෆිකේෂන් කිසිවක් නැත.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="pro-footer py-4 mt-auto">
+        <div class="container px-3 px-sm-5 text-center small">
+          &copy; ආද❤️ණීය ගණිතය පන්තිය - Wishwa Tech 2026
+        </div>
+      </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+      import { getDatabase, ref, onValue, remove } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+      let __secLocked = false;
+      let __isLoggingOut = false;
+      const __activeUnsubs = [];
+
+      function buildFakeDecodedStream() {
+        const blocks = [
+          "0x7A4F91C0::DECODE_FAULT//STREAM_POISONED::#991A_ERR",
+          "4E1B88D2::CRC_CHECK_FAILED::[DECOY_FRAME_0xFF00]",
+          "C290E5A7::BAD_TOKEN_MAP::STREAM_SCRAMBLED_904",
+          "88F3109E::NULL_POINTER_DECODE::0xDEAD0000BEEF"
+        ];
+        let res = "";
+        for (let i = 0; i < 6; i++) {
+          const token = Math.random().toString(16).slice(2, 10).toUpperCase();
+          res += `${blocks[i % blocks.length]}_${token} • `;
+        }
+        return res.slice(0, -3);
+      }
+
+      function lockAndDecodeFakeView() {
+        if (__secLocked) return;
+        __secLocked = true;
+
+        while (__activeUnsubs.length) {
+          const unsub = __activeUnsubs.pop();
+          try {
+            if (typeof unsub === "function") unsub();
+          } catch (_) {}
+        }
+
+        const mainEl = document.getElementById("mainGradeContainer");
+        if (mainEl) {
+          mainEl.innerHTML = `
+            <section class="py-5 px-3 max-w-4xl mx-auto">
+              <div class="container">
+                <div class="welcome-box p-4 p-sm-5 font-mono small" style="color:#fcd34d; word-break:break-all;">
+                  <div class="d-flex justify-content-between align-items-center pb-3 mb-3" style="border-bottom:1px solid rgba(148,163,184,0.18);">
+                    <span class="fw-bold" style="color:#f87171;">[STREAM_DECODE_0x00F2FE]</span>
+                    <span class="text-muted">INTEGRITY: POISONED</span>
+                  </div>
+                  <p class="mb-3" style="color:#e2e8f0;">${buildFakeDecodedStream()}</p>
+                  <p class="mb-3" style="color:#67e8f9;">${buildFakeDecodedStream()}</p>
+                  <p class="mb-0 text-muted" style="font-size:11px;">
+                    Decoy decode buffer active. Refresh page to restore session.
+                  </p>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+      }
+
+      document.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        lockAndDecodeFakeView();
+      });
+
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          const k = (e.key || "").toLowerCase();
+          if (
+            e.key === "F12" ||
+            (e.ctrlKey && e.shiftKey && ["i", "j", "c", "k"].includes(k)) ||
+            (e.ctrlKey && ["u", "s"].includes(k)) ||
+            (e.metaKey && e.altKey && ["i", "j", "c"].includes(k))
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+            lockAndDecodeFakeView();
+            return false;
+          }
+        },
+        true
+      );
+
+      setInterval(() => {
+        const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+        if (isTouchDevice) return;
+        const dw = Math.abs(window.outerWidth - window.innerWidth) > 160;
+        const dh = Math.abs(window.outerHeight - window.innerHeight) > 160;
+        if (dw || dh) {
+          lockAndDecodeFakeView();
+        }
+      }, 1200);
+
+      function forceRedirectToLogin(reasonMessage = "") {
+        if (__isLoggingOut) return;
+        __isLoggingOut = true;
+
+        while (__activeUnsubs.length) {
+          const unsub = __activeUnsubs.pop();
+          try {
+            if (typeof unsub === "function") unsub();
+          } catch (_) {}
+        }
+
+        localStorage.removeItem("studentId");
+        localStorage.removeItem("studentName");
+        localStorage.removeItem("studentGrade");
+
+        if (reasonMessage) {
+          alert(reasonMessage);
+        }
+        window.location.replace("index.html");
+      }
+
+      const studentNameStored = (localStorage.getItem("studentName") || "").trim();
+      const studentClassId = (localStorage.getItem("studentId") || "").trim();
+
+      if (!studentClassId || !studentNameStored) {
+        forceRedirectToLogin();
+      }
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        forceRedirectToLogin();
+      });
+
+      window.addEventListener("pageshow", (event) => {
+        const sid = (localStorage.getItem("studentId") || "").trim();
+        const sname = (localStorage.getItem("studentName") || "").trim();
+        if (event.persisted && (!sid || !sname)) {
+          forceRedirectToLogin();
+        }
+      });
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBkC75ZGm1iXXYdKR8lDNIP_l27RR5b8fM",
+        authDomain: "mathswithmalindasirweb.firebaseapp.com",
+        projectId: "mathswithmalindasirweb",
+        databaseURL: "https://mathswithmalindasirweb-default-rtdb.asia-southeast1.firebasedatabase.app",
+        storageBucket: "mathswithmalindasirweb.firebasestorage.app",
+        messagingSenderId: "806771086827",
+        appId: "1:806771086827:web:55978c72cac010a3d935ae"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+
+      const recSection = document.getElementById("recordingsSection");
+      const liveClassesWrapper = document.getElementById("liveClassesWrapper");
+      const liveClassesSection = document.getElementById("liveClassesSection");
+      const liveClassCountBadge = document.getElementById("liveClassCountBadge");
+      const searchInput = document.getElementById("recordingSearchInput");
+      const categoryFilter = document.getElementById("recordingCategoryFilter");
+
+      window.handleMediaLink = function (rawUrl) {
+        if (__secLocked || __isLoggingOut || !rawUrl || rawUrl.trim() === "") return;
+        const url = rawUrl.trim();
+
+        if (url.includes("zoom.us")) {
+          window.location.href = url;
+          return;
+        }
+
+        const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|live)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+        const match = url.match(regExp);
+        const ytId = match && match[1] ? match[1] : null;
+
+        if (ytId) {
+          window.location.href = `watch.html?v=${ytId}`;
+        } else {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+      };
+
+      if (studentNameStored) {
+        document.getElementById("welcome-message").textContent = `Hello, ${studentNameStored} 👋`;
+      }
+      if (studentClassId) {
+        document.getElementById("studentIdBadge").innerHTML =
+          `<i class="bi bi-person-badge-fill me-1"></i> ID: ${studentClassId}`;
+      }
+
+      const DAILY_MOTIVATION_LINES = {
+        Sunday: "✨ සතියේ අලුත් ආරම්භයට සූදානම් වෙමු — ගණිතය සරලයි!",
+        Monday: "✨ සඳුදා අලුත් ජවයෙන් පාඩම් පටන් ගනිමු!",
+        Tuesday: "✨ පුහුණුව තුළින් හැම ගැටලුවක්ම පහසු කරගමු.",
+        Wednesday: "✨ අද කරන පුංචි උත්සාහය හෙට විශිෂ්ට ලකුණක් වෙයි.",
+        Thursday: "✨ තේරුම් අරගෙන ඉගෙන ගත්තොත් ගණිතය හරිම ලේසියි.",
+        Friday: "✨ සතියේ පාඩම් ටික මතක් කරගෙන ඉදිරියට යමු.",
+        Saturday: "✨ ප්‍රශ්න පත්‍රයක් කරලා ඔබේ දක්ෂතාව තවත් ඔප්නංවමු."
+      };
+
+      function getGreetingText(hour) {
+        if (hour >= 5 && hour < 12) return "Good Morning ☀️";
+        if (hour >= 12 && hour < 17) return "Good Afternoon 🌤️";
+        if (hour >= 17 && hour < 21) return "Good Evening 🌇";
+        return "Good Night 🌙";
+      }
+
+      function refreshSessionClock() {
+        if (__secLocked || __isLoggingOut) return;
+        const now = new Date();
+        document.getElementById("timeGreeting").textContent = getGreetingText(now.getHours());
+
+        const dayEnglish = now.toLocaleDateString("en-US", { weekday: "long" });
+        const dateFormatted = now.toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+        document.getElementById("currentDateDayInfo").innerHTML =
+          `<i class="bi bi-calendar-event me-1"></i> ${dayEnglish}, ${dateFormatted}`;
+        document.getElementById("dailyMotivationText").textContent =
+          DAILY_MOTIVATION_LINES[dayEnglish] || "";
+      }
+
+      refreshSessionClock();
+      setInterval(refreshSessionClock, 30000);
+
+      function formatGradeKey(rawGrade) {
+        const num = parseInt(String(rawGrade || "").replace(/\D+/g, ""), 10);
+        if (!Number.isNaN(num) && num >= 6 && num <= 11) {
+          return {
+            num,
+            padded: String(num).padStart(2, "0"),
+            gradeKey: `grade${String(num).padStart(2, "0")}`,
+            legacyGradeKey: `grade${num}`
+          };
+        }
+        return {
+          num: null,
+          padded: "",
+          gradeKey: "",
+          legacyGradeKey: ""
+        };
+      }
+
+      function isStudentRecValid(rec) {
+        if (!rec || rec.active !== true) return false;
+        if (rec.isLifetime === true) return true;
+        if (!rec.expiresAt) return true;
+        return Date.now() <= Number(rec.expiresAt);
+      }
+
+      let resolvedGradeInfo = formatGradeKey(localStorage.getItem("studentGrade"));
+      let studentSubCourses = { theory: false, paper: false };
+      let latestGradeData = null;
+      let latestStudentUnlockedData = null;
+      let currentGradeRecRef = null;
+      let currentGradeRecUnsub = null;
+
+      function renderAllAvailableRecordings() {
+        if (__secLocked || __isLoggingOut) return;
+        recSection.innerHTML = "";
+        liveClassesSection.innerHTML = "";
+
+        const searchTerm = (searchInput.value || "").trim().toLowerCase();
+        const selectedCat = categoryFilter.value || "all";
+
+        const liveList = [];
+        const accessibleList = [];
+
+        if (latestGradeData) {
+          Object.keys(latestGradeData).forEach((key) => {
+            const item = latestGradeData[key];
+            if (!item || !item.active) return;
+
+            const videoCategory = (item.category || "both").toLowerCase();
+            let canAccess = false;
+            if (videoCategory === "both") {
+              canAccess = Boolean(studentSubCourses.theory || studentSubCourses.paper);
+            } else if (videoCategory === "theory") {
+              canAccess = Boolean(studentSubCourses.theory);
+            } else if (videoCategory === "paper") {
+              canAccess = Boolean(studentSubCourses.paper);
+            }
+
+            if (canAccess) {
+              const entry = {
+                title: String(item.title || "Class"),
+                url: String(item.url || ""),
+                categoryLabel:
+                  videoCategory === "theory"
+                    ? "Theory"
+                    : videoCategory === "paper"
+                    ? "Paper"
+                    : "Theory & Paper",
+                filterType: videoCategory,
+                isSpecial: false,
+                isLive: Boolean(item.isLive)
+              };
+
+              if (entry.isLive) {
+                liveList.push(entry);
+              } else {
+                accessibleList.push(entry);
+              }
+            }
+          });
+        }
+
+        if (studentClassId && latestStudentUnlockedData) {
+          Object.keys(latestStudentUnlockedData).forEach((recKey) => {
+            const rec = latestStudentUnlockedData[recKey];
+            if (!isStudentRecValid(rec)) return;
+
+            accessibleList.push({
+              title: String(rec.title || "Special Recording"),
+              url: String(rec.url || ""),
+              categoryLabel: rec.isLifetime ? "Lifetime Access" : "Special Access",
+              filterType: "special",
+              isSpecial: true,
+              isLive: false
+            });
+          });
+        }
+
+        const filteredLiveList = liveList.filter((entry) => {
+          const matchesSearch = !searchTerm || entry.title.toLowerCase().includes(searchTerm);
+          if (!matchesSearch) return false;
+          if (selectedCat === "all" || selectedCat === "live") return true;
+          if (selectedCat === "theory") return entry.filterType === "theory" || entry.filterType === "both";
+          if (selectedCat === "paper") return entry.filterType === "paper" || entry.filterType === "both";
+          return false;
+        });
+
+        if (filteredLiveList.length > 0) {
+          liveClassesWrapper.style.display = "block";
+          liveClassCountBadge.textContent = `${filteredLiveList.length} Live`;
+
+          filteredLiveList.forEach((entry) => {
+            const safeTitle = entry.title.replace(/"/g, "&quot;");
+            const safeUrl = entry.url.replace(/'/g, "\\'");
+
+            const col = document.createElement("div");
+            col.className = "col-12 col-md-6";
+            col.innerHTML = `
+              <div class="live-class-card p-4 h-100 d-flex flex-column justify-content-between text-center">
+                <div>
+                  <div class="d-flex justify-content-center align-items-center gap-2 mb-2">
+                    <span class="badge bg-danger rounded-pill px-3 py-1">🔴 LIVE NOW</span>
+                    <span class="badge rounded-pill px-3 py-1" style="background: rgba(248, 113, 113, 0.16); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.35);">${entry.categoryLabel}</span>
+                  </div>
+                  <h3 class="h5 fw-bold text-white mb-3">${safeTitle}</h3>
+                </div>
+                <div>
+                  <button type="button" class="btn btn-live-pro rounded-pill px-4" onclick="window.handleMediaLink('${safeUrl}')">
+                    <i class="bi bi-broadcast-pin me-1"></i> Join Live Class
+                  </button>
+                </div>
+              </div>`;
+            liveClassesSection.appendChild(col);
+          });
+        } else {
+          liveClassesWrapper.style.display = "none";
+        }
+
+        if (selectedCat === "live") {
+          if (filteredLiveList.length === 0) {
+            recSection.innerHTML =
+              "<div class='p-5 text-center text-muted'>දැනට Live පන්තියක් ක්‍රියාත්මක නැත.</div>";
+          }
+          return;
+        }
+
+        const filteredList = accessibleList.filter((entry) => {
+          const matchesSearch = !searchTerm || entry.title.toLowerCase().includes(searchTerm);
+          if (!matchesSearch) return false;
+
+          if (selectedCat === "all") return true;
+          if (selectedCat === "special") return entry.isSpecial;
+          if (selectedCat === "theory") return !entry.isSpecial && (entry.filterType === "theory" || entry.filterType === "both");
+          if (selectedCat === "paper") return !entry.isSpecial && (entry.filterType === "paper" || entry.filterType === "both");
+          return true;
+        });
+
+        if (filteredList.length === 0 && filteredLiveList.length === 0) {
+          recSection.innerHTML =
+            "<div class='p-5 text-center text-muted'>ඔබට අදාළ පන්ති පටිගත කිරීම් කිසිවක් නොමැත.</div>";
+          return;
+        }
+
+        filteredList.forEach((entry) => {
+          const safeTitle = entry.title.replace(/"/g, "&quot;");
+          const safeUrl = entry.url.replace(/'/g, "\\'");
+          const badgeStyle = entry.isSpecial
+            ? "background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35);"
+            : "background: rgba(139, 92, 246, 0.16); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.32);";
+
+          const card = document.createElement("div");
+          card.className = "recording-card overflow-hidden mb-4";
+          card.innerHTML = `
+            <div class="p-4 text-center">
+              <div class="mb-2">
+                <span class="badge rounded-pill px-3 py-1" style="${badgeStyle}">${entry.categoryLabel}</span>
+              </div>
+              <h3 class="fw-bold text-white mb-3">${safeTitle}</h3>
+              <button type="button" class="btn btn-watch-pro rounded-pill px-4" onclick="window.handleMediaLink('${safeUrl}')">
+                <i class="bi bi-play-circle-fill me-1"></i> View Video
+              </button>
+            </div>`;
+          recSection.appendChild(card);
+        });
+      }
+
+      searchInput.addEventListener("input", renderAllAvailableRecordings);
+      categoryFilter.addEventListener("change", renderAllAvailableRecordings);
+
+      function subscribeToGradeRecordings(nextGradeKey) {
+        if (currentGradeRecRef && currentGradeRecUnsub) {
+          try {
+            currentGradeRecRef.off("value", currentGradeRecUnsub);
+          } catch (_) {}
+          currentGradeRecRef = null;
+          currentGradeRecUnsub = null;
+        }
+
+        latestGradeData = null;
+
+        if (!nextGradeKey) {
+          renderAllAvailableRecordings();
+          return;
+        }
+
+        const recRef = ref(db, `grades/${nextGradeKey}`);
+        const recUnsub = onValue(recRef, (snapshot) => {
+          if (__secLocked || __isLoggingOut) return;
+          latestGradeData = snapshot.val();
+          renderAllAvailableRecordings();
+        });
+
+        currentGradeRecRef = recRef;
+        currentGradeRecUnsub = recUnsub;
+        __activeUnsubs.push(() => {
+          try {
+            recRef.off("value", recUnsub);
+          } catch (_) {}
+        });
+      }
+
+      function applyGradeUi(gradeInfo) {
+        if (gradeInfo.num) {
+          document.getElementById("studentGradeBadge").innerHTML =
+            `<i class="bi bi-mortarboard-fill me-1"></i> Grade ${gradeInfo.padded}`;
+          document.getElementById("recordingsSectionHeading").textContent =
+            `Grade ${gradeInfo.padded} Recordings`;
+          document.getElementById("pageTitle").textContent =
+            `Grade ${gradeInfo.padded} - ආද❤️ණීය ගණිතය පන්තිය`;
+        } else {
+          document.getElementById("studentGradeBadge").innerHTML =
+            `<i class="bi bi-mortarboard-fill me-1"></i> Grade --`;
+          document.getElementById("recordingsSectionHeading").textContent = "Class Recordings";
+        }
+      }
+
+      applyGradeUi(resolvedGradeInfo);
+      subscribeToGradeRecordings(resolvedGradeInfo.gradeKey);
+
+      if (studentClassId) {
+        const userRef = ref(db, `users/${studentClassId}`);
+        const userUnsub = onValue(userRef, (snapshot) => {
+          if (__secLocked || __isLoggingOut) return;
+
+          if (!snapshot.exists()) {
+            forceRedirectToLogin("❌ Student account not found.");
+            return;
+          }
+
+          const userData = snapshot.val() || {};
+          const userStatus = String(userData.status || "active").toLowerCase();
+          if (userStatus === "blocked") {
+            forceRedirectToLogin("❌ Your account has been blocked by the Admin. Please contact Sir.");
+            return;
+          }
+
+          const today = new Date();
+          const currentMonthKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
+          const isPaid =
+            userData.payments &&
+            userData.payments[currentMonthKey] &&
+            userData.payments[currentMonthKey].status === "paid";
+
+          if (today.getDate() > 14 && !isPaid) {
+            forceRedirectToLogin("❌ Payment required! Access is locked after the 2nd week of the month.");
+            return;
+          }
+
+          if (userData.name) {
+            document.getElementById("welcome-message").textContent = `Hello, ${userData.name} 👋`;
+            localStorage.setItem("studentName", userData.name);
+          }
+
+          if (userData.subCourses && typeof userData.subCourses === "object") {
+            studentSubCourses = {
+              theory: Boolean(userData.subCourses.theory),
+              paper: Boolean(userData.subCourses.paper)
+            };
+          } else {
+            studentSubCourses = { theory: false, paper: false };
+          }
+
+          const parts = [];
+          if (studentSubCourses.theory) parts.push("Theory");
+          if (studentSubCourses.paper) parts.push("Paper");
+          const label = parts.length ? parts.join(" & ") : "--";
+          document.getElementById("studentClassInfo").innerHTML =
+            `<i class="bi bi-layers-fill me-1"></i> Class: ${label}`;
+
+          const nextGradeInfo = formatGradeKey(userData.grade);
+          if (nextGradeInfo.gradeKey !== resolvedGradeInfo.gradeKey) {
+            resolvedGradeInfo = nextGradeInfo;
+            if (nextGradeInfo.num) {
+              localStorage.setItem("studentGrade", String(nextGradeInfo.num));
+            }
+            applyGradeUi(resolvedGradeInfo);
+            subscribeToGradeRecordings(resolvedGradeInfo.gradeKey);
+          }
+
+          latestStudentUnlockedData = userData.unlockedRecordings || null;
+          renderAllAvailableRecordings();
+        });
+
+        __activeUnsubs.push(() => {
+          try {
+            userRef.off("value", userUnsub);
+          } catch (_) {}
+        });
+      }
+
+      const notifList = document.getElementById("notifList");
+      const redLightDot = document.getElementById("redLightDot");
+      const notifBellBtn = document.getElementById("notifBellBtn");
+
+      const notifRef = ref(db, "notifications");
+      const notifUnsub = onValue(notifRef, (snapshot) => {
+        if (__secLocked || __isLoggingOut) return;
+        const data = snapshot.val();
+        if (!data) {
+          redLightDot.style.display = "none";
+          notifList.innerHTML = "<p class='text-muted text-center py-3'>නොටිෆිකේෂන් කිසිවක් නැත.</p>";
+          return;
+        }
+
+        const now = Date.now();
+        const TWENTY_FOUR_HOURS = 24 * 60 * 60 * 1000;
+        let activeItems = [];
+        let hasUnread = false;
+
+        const lastSeenTime = parseInt(localStorage.getItem("notifLastSeenTime") || "0", 10);
+
+        const processItems = (itemsObj, pathPrefix) => {
+          if (!itemsObj) return;
+          Object.keys(itemsObj).forEach((key) => {
+            const item = itemsObj[key];
+            const created = item.createdAt || item.timestamp || 0;
+
+            if (now - created > TWENTY_FOUR_HOURS) {
+              remove(ref(db, `notifications/${pathPrefix}/${key}`));
+            } else {
+              activeItems.push(item);
+              if (created > lastSeenTime) {
+                hasUnread = true;
+              }
+            }
+          });
+        };
+
+        processItems(data.global, "global");
+        if (resolvedGradeInfo.gradeKey) {
+          processItems(data[resolvedGradeInfo.gradeKey], resolvedGradeInfo.gradeKey);
+        }
+        if (resolvedGradeInfo.legacyGradeKey && resolvedGradeInfo.legacyGradeKey !== resolvedGradeInfo.gradeKey) {
+          processItems(data[resolvedGradeInfo.legacyGradeKey], resolvedGradeInfo.legacyGradeKey);
+        }
+        if (studentClassId && data.students && data.students[studentClassId]) {
+          processItems(data.students[studentClassId], `students/${studentClassId}`);
+        }
+
+        redLightDot.style.display = hasUnread ? "block" : "none";
+
+        if (activeItems.length > 0) {
+          activeItems.sort((a, b) => (b.createdAt || b.timestamp || 0) - (a.createdAt || a.timestamp || 0));
+          notifList.innerHTML = "";
+
+          activeItems.forEach((n) => {
+            const timeVal = n.createdAt || n.timestamp;
+            const dateStr = timeVal
+              ? new Date(timeVal).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+              : "";
+            const safeLink = n.link ? String(n.link).replace(/'/g, "\\'") : "";
+            const linkBtn = n.link
+              ? `<br/><button type="button" onclick="window.handleMediaLink('${safeLink}')" class="btn btn-sm btn-watch-pro mt-2 rounded-pill">Open Link</button>`
+              : "";
+
+            notifList.innerHTML += `
+              <div class="pb-3 mb-3 text-start" style="border-bottom: 1px solid rgba(148,163,184,0.15);">
+                <div class="d-flex justify-content-between align-items-center">
+                  <strong class="text-white">${n.title || "Notification"}</strong>
+                  <small class="text-muted" style="font-size: 11px;">${dateStr}</small>
+                </div>
+                <p class="mb-1 small" style="color: #cbd5e1;">${n.message || ""}</p>
+                ${linkBtn}
+              </div>
+            `;
+          });
+        } else {
+          notifList.innerHTML = "<p class='text-muted text-center py-3'>නොටිෆිකේෂන් කිසිවක් නැත.</p>";
+        }
+      });
+
+      __activeUnsubs.push(() => {
+        try {
+          notifRef.off("value", notifUnsub);
+        } catch (_) {}
+      });
+
+      notifBellBtn.addEventListener("click", () => {
+        if (__secLocked || __isLoggingOut) return;
+        redLightDot.style.display = "none";
+        localStorage.setItem("notifLastSeenTime", Date.now().toString());
+      });
+    </script>
+  </body>
+</html>

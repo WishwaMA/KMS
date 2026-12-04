@@ -721,7 +721,14 @@
       refreshProfileClockAndCharacter();
       setInterval(refreshProfileClockAndCharacter, 30000);
 
-      // Fetch Recordings with Access Filtering Logic
+      function isStudentRecValid(rec) {
+        if (!rec || rec.active !== true) return false;
+        if (rec.isLifetime === true) return true;
+        if (!rec.expiresAt) return true;
+        return Date.now() <= Number(rec.expiresAt);
+      }
+
+      // Fetch Recordings with Access Filtering Logic + Student-Specific Unlocked Recordings
       async function loadRecordings() {
         if (__secLocked) return;
         let studentSubCourses = { theory: true, paper: true };
@@ -746,56 +753,94 @@
           }
         }
 
-        const recRef = ref(db, "grades/grade06");
-        const recUnsub = onValue(recRef, (snapshot) => {
+        let latestGradeData = null;
+        let latestStudentUnlockedData = null;
+
+        function renderAllAvailableRecordings() {
           if (__secLocked) return;
-          const data = snapshot.val();
           recSection.innerHTML = "";
-
-          if (!data) {
-            recSection.innerHTML = "<div class='p-5 text-center text-muted'>දැනට පටිගත කිරීම් කිසිවක් නොමැත.</div>";
-            return;
-          }
-
           let hasAccessibleVideos = false;
 
-          Object.keys(data).forEach((key) => {
-            const item = data[key];
-            const videoCategory = item.category || "both";
+          // 1. Grade-level recordings
+          if (latestGradeData) {
+            Object.keys(latestGradeData).forEach((key) => {
+              const item = latestGradeData[key];
+              const videoCategory = item.category || "both";
 
-            let canAccess = false;
-            if (videoCategory === "both") {
-              canAccess = true;
-            } else if (videoCategory === "theory" && studentSubCourses.theory) {
-              canAccess = true;
-            } else if (videoCategory === "paper" && studentSubCourses.paper) {
-              canAccess = true;
-            }
+              let canAccess = false;
+              if (videoCategory === "both") {
+                canAccess = true;
+              } else if (videoCategory === "theory" && studentSubCourses.theory) {
+                canAccess = true;
+              } else if (videoCategory === "paper" && studentSubCourses.paper) {
+                canAccess = true;
+              }
 
-            if (item.active && canAccess) {
+              if (item.active && canAccess) {
+                hasAccessibleVideos = true;
+                const safeTitle = String(item.title || "").replace(/"/g, "&quot;");
+                const safeUrl = String(item.url || "").replace(/'/g, "\\'");
+
+                const card = document.createElement("div");
+                card.className = "recording-card overflow-hidden mb-4";
+                card.innerHTML = `
+                  <div class="p-4 text-center">
+                    <h3 class="fw-bold text-white mb-3">${safeTitle}</h3>
+                    <button class="btn btn-watch-pro rounded-pill px-4" onclick="window.handleMediaLink('${safeUrl}')">
+                      <i class="bi bi-play-circle-fill me-1"></i> View Video
+                    </button>
+                  </div>`;
+                recSection.appendChild(card);
+              }
+            });
+          }
+
+          // 2. Student-specific unlocked/old recordings (only for logged-in studentClassId)
+          if (studentClassId && latestStudentUnlockedData) {
+            Object.keys(latestStudentUnlockedData).forEach((recKey) => {
+              const rec = latestStudentUnlockedData[recKey];
+              if (!isStudentRecValid(rec)) return;
+
               hasAccessibleVideos = true;
-              const safeTitle = String(item.title || "").replace(/"/g, "&quot;");
-              const safeUrl = String(item.url || "").replace(/'/g, "\\'");
+              const safeTitle = String(rec.title || "").replace(/"/g, "&quot;");
+              const safeUrl = String(rec.url || "").replace(/'/g, "\\'");
+              const accessTag = rec.isLifetime
+                ? `<span class="badge rounded-pill ms-2" style="background: rgba(34,197,94,0.18); color:#86efac; border:1px solid rgba(34,197,94,0.35);">Lifetime Access</span>`
+                : `<span class="badge rounded-pill ms-2" style="background: rgba(56,189,248,0.18); color:#7dd3fc; border:1px solid rgba(56,189,248,0.35);">Special Access</span>`;
 
               const card = document.createElement("div");
               card.className = "recording-card overflow-hidden mb-4";
               card.innerHTML = `
                 <div class="p-4 text-center">
-                  <h3 class="fw-bold text-white mb-3">${safeTitle}</h3>
+                  <h3 class="fw-bold text-white mb-3">${safeTitle}${accessTag}</h3>
                   <button class="btn btn-watch-pro rounded-pill px-4" onclick="window.handleMediaLink('${safeUrl}')">
                     <i class="bi bi-play-circle-fill me-1"></i> View Video
                   </button>
                 </div>`;
               recSection.appendChild(card);
-            }
-          });
+            });
+          }
 
           if (!hasAccessibleVideos) {
             recSection.innerHTML = "<div class='p-5 text-center text-muted'>ඔබට අදාළ පන්ති පටිගත කිරීම් කිසිවක් නොමැත.</div>";
           }
-        });
+        }
 
+        const recRef = ref(db, "grades/grade06");
+        const recUnsub = onValue(recRef, (snapshot) => {
+          latestGradeData = snapshot.val();
+          renderAllAvailableRecordings();
+        });
         __activeUnsubs.push(() => recRef.off("value", recUnsub));
+
+        if (studentClassId) {
+          const unlockedRef = ref(db, `users/${studentClassId}/unlockedRecordings`);
+          const unlockedUnsub = onValue(unlockedRef, (snapshot) => {
+            latestStudentUnlockedData = snapshot.val();
+            renderAllAvailableRecordings();
+          });
+          __activeUnsubs.push(() => unlockedRef.off("value", unlockedUnsub));
+        }
       }
 
       loadRecordings();

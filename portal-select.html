@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0c10" />
+    <title>Portal Selector | ආද❤️ණීය ගණිතය පන්තිය</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00f2fe',
+                        secondary: '#4facfe',
+                        darkBg: '#0a0c10'
+                    },
+                    borderRadius: {
+                        'xl-custom': '20px',
+                        '2xl-custom': '28px'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+            background-color: #0a0c10;
+            color: #f1f5f9;
+            min-height: 100dvh;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .glass-card {
+            background: rgba(18, 22, 31, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 242, 254, 0.5);
+            box-shadow: 0 18px 36px -14px rgba(0, 242, 254, 0.16);
+        }
+
+        .portal-card.is-selected {
+            border-color: #00f2fe;
+            background: rgba(0, 242, 254, 0.08);
+        }
+
+        .tab-btn.is-active {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #06090e;
+            font-weight: 800;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(0, 242, 254, 0.35);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 selection:bg-primary selection:text-black">
+    <div id="portalSelectRoot" class="max-w-6xl mx-auto space-y-8">
+        <!-- Top Bar -->
+        <header class="glass-card rounded-2xl-custom p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 min-w-0">
+                <img src="pic2.jpg" alt="Logo" class="w-12 h-12 rounded-2xl object-cover border border-primary/40 shrink-0" />
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-lg sm:text-2xl font-extrabold text-white truncate">
+                            Portal <span class="text-gradient">Workspace</span>
+                        </h1>
+                        <span id="roleBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-primary/15 text-primary border border-primary/30">
+                            STAFF
+                        </span>
+                    </div>
+                    <p id="userGreeting" class="text-xs sm:text-sm text-slate-400 truncate mt-0.5">
+                        Loading account permissions...
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+                <a href="javascript:void(0)" data-sec-route="73343e3f223336" class="sec-route-btn px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold transition flex items-center gap-2">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <button type="button" id="logoutBtn" class="px-4 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 text-xs sm:text-sm font-bold transition flex items-center gap-2">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Loading / Status Notice -->
+        <div id="statusBox" class="glass-card rounded-2xl-custom p-8 text-center space-y-3">
+            <i class="fa-solid fa-spinner fa-spin text-2xl text-primary"></i>
+            <p class="text-sm text-slate-300 font-semibold">Verifying staff credentials &amp; permissions...</p>
+        </div>
+
+        <!-- Main Workspace Content -->
+        <main id="workspaceContent" class="hidden space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Column: Allowed Grades & Special Pages -->
+                <div class="lg:col-span-5 space-y-8">
+                    <!-- Allowed Grades Section -->
+                    <section class="space-y-4">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-white">Allowed Grades</h2>
+                            <p class="text-xs text-slate-400">Click කළාම page එක මාරු නොවී details පහළ/දකුණු panel එකේ පෙන්වයි.</p>
+                        </div>
+
+                        <div id="gradesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3"></div>
+                        <div id="noGradesMsg" class="hidden glass-card rounded-2xl p-5 text-center text-slate-400 text-xs">
+                            මෙම ගිණුම සඳහා කිසිදු Grade එකකට අවසර ලබාදී නොමැත.
+                        </div>
+                    </section>
+
+                    <!-- Admin & Extra Pages Section -->
+                    <section class="space-y-4">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-white">Management &amp; Special</h2>
+                            <p class="text-xs text-slate-400">අවසර ඇති panel/section වල database details බලන්න.</p>
+                        </div>
+
+                        <div id="specialPagesGrid" class="grid grid-cols-1 gap-3"></div>
+                        <div id="noSpecialPagesMsg" class="hidden glass-card rounded-2xl p-5 text-center text-slate-400 text-xs">
+                            අමතර Admin හෝ Special access එකක් ලබාදී නොමැත.
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Column: Inline Database Details Viewer (No Slide / No Redirect) -->
+                <section id="detailsViewerSection" class="lg:col-span-7 glass-card rounded-2xl-custom p-5 sm:p-6 space-y-5 min-h-[450px]">
+                    <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-4">
+                        <div class="min-w-0">
+                            <span id="detailBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-primary/15 text-primary border border-primary/30">
+                                DATABASE INSPECTOR
+                            </span>
+                            <h2 id="detailTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-1.5 truncate">
+                                Details තෝරන්න
+                            </h2>
+                            <p id="detailSubtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                                වම් පස ඇති Grade හෝ Management card එකක් click කර database data load කරන්න.
+                            </p>
+                        </div>
+
+                        <button type="button" id="clearDetailBtn" title="Clear Details" class="px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-bold shrink-0">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Reset
+                        </button>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="detailEmptyState" class="py-14 text-center space-y-3">
+                        <div class="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center text-2xl mx-auto">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <p class="text-sm font-bold text-slate-300">කිසිදු Grade හෝ Section එකක් තෝරාගෙන නැත</p>
+                        <p class="text-xs text-slate-500 max-w-sm mx-auto">
+                            ඔබ Grade එකක් click කළ විට එම ශ්‍රේණියේ Students සහ Payments tabs වලින් database විස්තර සියල්ල බලන්න පුළුවන්.
+                        </p>
+                    </div>
+
+                    <!-- Populated Details Body -->
+                    <div id="detailBody" class="hidden space-y-5">
+                        <!-- Grade Sub-Tabs (Students / Payments) -->
+                        <div id="gradeTabsBar" class="hidden flex flex-wrap items-center justify-between gap-3 bg-slate-900/90 border border-slate-800 p-1.5 rounded-2xl">
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" id="tabStudentsBtn" data-tab="students" class="tab-btn is-active px-4 py-2 rounded-xl text-xs font-bold text-slate-300 transition flex items-center gap-2">
+                                    <i class="fa-solid fa-users"></i>
+                                    <span>Students</span>
+                                </button>
+                                <button type="button" id="tabPaymentsBtn" data-tab="payments" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-300 transition flex items-center gap-2">
+                                    <i class="fa-solid fa-wallet"></i>
+                                    <span>Student Payments</span>
+                                </button>
+                            </div>
+
+                            <!-- Month & Payment Filter Controls (Shown when Payments tab active) -->
+                            <div id="paymentFilterControls" class="hidden flex flex-wrap items-center gap-2 px-1">
+                                <input type="month" id="paymentMonthInput" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-primary" />
+                                <select id="paymentStatusFilter" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-primary">
+                                    <option value="all">All Status</option>
+                                    <option value="paid">Paid Only</option>
+                                    <option value="unpaid">Unpaid Only</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Summary Stats -->
+                        <div id="detailStatsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+                        <!-- Search inside loaded items -->
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                            <input type="text" id="detailSearchInput" placeholder="Search ID, name, institute, month or note..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary" />
+                        </div>
+
+                        <!-- Records List -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between text-xs text-slate-400">
+                                <span id="detailListHeading" class="font-bold text-slate-300">Database Records</span>
+                                <span id="detailCountText" class="text-primary font-bold">0 items</span>
+                            </div>
+                            <div id="detailRecordsList" class="custom-scroll max-h-[380px] overflow-y-auto space-y-2.5 pr-1"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let __portalLocked = false;
+        let __currentAllowedGrades = [];
+        let __dbUsersCache = {};
+        let __dbNotifsCache = {};
+        let __dbSiteCache = {};
+        let __activeSelection = null; // { type: 'grade', grade: 11, tab: 'students' | 'payments' } or { type: 'special', key: 'admin1' }
+
+        function xEnc(str) {
+            const key = 0x5A;
+            return Array.from(String(str || ""))
+                .map((ch) => ((ch.charCodeAt(0) ^ key) & 0xff).toString(16).padStart(2, "0"))
+                .join("");
+        }
+
+        function xDec(hex) {
+            if (!hex || typeof hex !== "string") return "";
+            const key = 0x5A;
+            let out = "";
+            for (let i = 0; i < hex.length; i += 2) {
+                const byte = parseInt(hex.slice(i, i + 2), 16);
+                if (!Number.isNaN(byte)) {
+                    out += String.fromCharCode((byte ^ key) & 0xff);
+                }
+            }
+            return out;
+        }
+
+        function lockPortalView() {
+            if (__portalLocked) return;
+            __portalLocked = true;
+            __currentAllowedGrades = [];
+            __activeSelection = null;
+            const root = document.getElementById("portalSelectRoot");
+            if (root) {
+                root.innerHTML = `
+                    <div class="glass-card rounded-2xl-custom p-8 font-mono text-xs sm:text-sm text-amber-300 space-y-3">
+                        <p class="font-bold text-red-400">[PORTAL_GUARD_LOCKED]</p>
+                        <p class="text-slate-400">Session stream protected. Refresh page to continue.</p>
+                    </div>
+                `;
+            }
+        }
+
+        document.addEventListener("contextmenu", (e) => {
+            e.preventDefault();
+            lockPortalView();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            const k = (e.key || "").toLowerCase();
+            if (
+                e.key === "F12" ||
+                (e.ctrlKey && e.shiftKey && ["i", "j", "c", "k"].includes(k)) ||
+                (e.ctrlKey && ["u", "s"].includes(k))
+            ) {
+                e.preventDefault();
+                e.stopPropagation();
+                lockPortalView();
+                return false;
+            }
+        }, true);
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBkC75ZGm1iXXYdKR8lDNIP_l27RR5b8fM",
+            authDomain: "mathswithmalindasirweb.firebaseapp.com",
+            databaseURL: "https://mathswithmalindasirweb-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "mathswithmalindasirweb",
+            storageBucket: "mathswithmalindasirweb.firebasestorage.app",
+            messagingSenderId: "806771086827",
+            appId: "1:806771086827:web:55978c72cac010a3d935ae"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        const db = firebase.database();
+
+        const GRADE_LABELS = {
+            6: { label: "Grade 06", sinhala: "06 ශ්‍රේණිය" },
+            7: { label: "Grade 07", sinhala: "07 ශ්‍රේණිය" },
+            8: { label: "Grade 08", sinhala: "08 ශ්‍රේණිය" },
+            9: { label: "Grade 09", sinhala: "09 ශ්‍රේණිය" },
+            10: { label: "Grade 10", sinhala: "10 ශ්‍රේණිය" },
+            11: { label: "Grade 11", sinhala: "11 ශ්‍රේණිය" }
+        };
+
+        document.querySelectorAll(".sec-route-btn").forEach((el) => {
+            el.addEventListener("click", (e) => {
+                e.preventDefault();
+                if (__portalLocked) return;
+                const dest = xDec(el.getAttribute("data-sec-route"));
+                if (dest) window.location.href = dest;
+            });
+        });
+
+        function getSavedSession() {
+            try {
+                const raw = sessionStorage.getItem("malinda_staff_session") || localStorage.getItem("malinda_staff_session");
+                return raw ? JSON.parse(raw) : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function clearSessionAndRedirect() {
+            try {
+                sessionStorage.removeItem("malinda_staff_session");
+                localStorage.removeItem("malinda_staff_session");
+            } catch (_) {}
+            window.location.replace("index.html");
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", clearSessionAndRedirect);
+
+        function isStaffRole(roleVal) {
+            const r = String(roleVal || "student").toLowerCase();
+            return r === "admin" || r === "staff" || r === "moderator" || r === "co-admin";
+        }
+
+        function getCurrentMonthKey() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+        }
+
+        const paymentMonthInput = document.getElementById("paymentMonthInput");
+        const paymentStatusFilter = document.getElementById("paymentStatusFilter");
+        paymentMonthInput.value = getCurrentMonthKey();
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function highlightSelectedCard() {
+            document.querySelectorAll(".portal-card").forEach((card) => {
+                card.classList.remove("is-selected");
+                if (!__activeSelection) return;
+                if (__activeSelection.type === "grade" && card.getAttribute("data-card-grade") === String(__activeSelection.grade)) {
+                    card.classList.add("is-selected");
+                }
+                if (__activeSelection.type === "special" && card.getAttribute("data-card-special") === __activeSelection.key) {
+                    card.classList.add("is-selected");
+                }
+            });
+        }
+
+        function syncTabButtons() {
+            const activeTab = (__activeSelection && __activeSelection.tab) || "students";
+            document.getElementById("tabStudentsBtn").classList.toggle("is-active", activeTab === "students");
+            document.getElementById("tabPaymentsBtn").classList.toggle("is-active", activeTab === "payments");
+            document.getElementById("paymentFilterControls").classList.toggle("hidden", activeTab !== "payments");
+        }
+
+        function resetDetailsPanel() {
+            __activeSelection = null;
+            highlightSelectedCard();
+            document.getElementById("detailBadge").textContent = "DATABASE INSPECTOR";
+            document.getElementById("detailTitle").textContent = "Details තෝරන්න";
+            document.getElementById("detailSubtitle").textContent = "වම් පස ඇති Grade හෝ Management card එකක් click කර database data load කරන්න.";
+            document.getElementById("detailSearchInput").value = "";
+            document.getElementById("gradeTabsBar").classList.add("hidden");
+            document.getElementById("paymentFilterControls").classList.add("hidden");
+            document.getElementById("detailBody").classList.add("hidden");
+            document.getElementById("detailEmptyState").classList.remove("hidden");
+        }
+
+        document.getElementById("clearDetailBtn").addEventListener("click", resetDetailsPanel);
+        document.getElementById("detailSearchInput").addEventListener("input", () => {
+            if (__activeSelection) renderActiveDetails();
+        });
+        paymentMonthInput.addEventListener("change", () => {
+            if (__activeSelection) renderActiveDetails();
+        });
+        paymentStatusFilter.addEventListener("change", () => {
+            if (__activeSelection) renderActiveDetails();
+        });
+
+        document.getElementById("tabStudentsBtn").addEventListener("click", () => {
+            if (__portalLocked || !__activeSelection || __activeSelection.type !== "grade") return;
+            __activeSelection.tab = "students";
+            syncTabButtons();
+            renderActiveDetails();
+        });
+
+        document.getElementById("tabPaymentsBtn").addEventListener("click", () => {
+            if (__portalLocked || !__activeSelection || __activeSelection.type !== "grade") return;
+            __activeSelection.tab = "payments";
+            syncTabButtons();
+            renderActiveDetails();
+        });
+
+        function selectGradeDetails(gradeNum, initialTab = "students") {
+            if (__portalLocked) return;
+            if (!__currentAllowedGrades.includes(gradeNum)) return;
+            __activeSelection = { type: "grade", grade: gradeNum, tab: initialTab };
+            document.getElementById("detailSearchInput").value = "";
+            highlightSelectedCard();
+            syncTabButtons();
+            renderActiveDetails();
+        }
+
+        function selectSpecialDetails(specialKey) {
+            if (__portalLocked) return;
+            __activeSelection = { type: "special", key: specialKey };
+            document.getElementById("detailSearchInput").value = "";
+            highlightSelectedCard();
+            document.getElementById("gradeTabsBar").classList.add("hidden");
+            document.getElementById("paymentFilterControls").classList.add("hidden");
+            renderActiveDetails();
+        }
+
+        function getGradeStudentRecords(gradeNum) {
+            return Object.entries(__dbUsersCache || {})
+                .filter(([, u]) => u && !isStaffRole(u.role) && parseInt(String(u.grade || ""), 10) === gradeNum)
+                .map(([key, u]) => {
+                    const sid = u.classId || key;
+                    const isBlocked = String(u.status || "active").toLowerCase() === "blocked";
+                    const paymentsObj = u.payments && typeof u.payments === "object" ? u.payments : {};
+                    const courses = [
+                        u.subCourses && u.subCourses.theory ? "Theory" : null,
+                        u.subCourses && u.subCourses.paper ? "Paper" : null
+                    ].filter(Boolean).join(", ") || "Standard";
+
+                    const paymentMonths = Object.entries(paymentsObj)
+                        .sort((a, b) => String(b[0]).localeCompare(String(a[0])))
+                        .map(([mKey, pVal]) => {
+                            const pObj = pVal && typeof pVal === "object" ? pVal : { status: String(pVal || "") };
+                            const pStatus = String(pObj.status || "").toLowerCase();
+                            return {
+                                month: mKey,
+                                status: pStatus || "unknown",
+                                isPaid: pStatus === "paid",
+                                amount: pObj.amount || pObj.fee || "",
+                                paidAt: pObj.paidAt || pObj.date || pObj.updatedAt || pObj.timestamp || "",
+                                method: pObj.method || pObj.channel || pObj.bank || "",
+                                note: pObj.note || pObj.remark || pObj.reference || ""
+                            };
+                        });
+
+                    return {
+                        key,
+                        id: sid,
+                        name: u.name || "N/A",
+                        institute: u.institute || "N/A",
+                        phone: u.phone || u.whatsapp || u.contact || "",
+                        lastActive: u.last_active || "",
+                        isBlocked,
+                        courses,
+                        paymentsObj,
+                        paymentMonths
+                    };
+                });
+        }
+
+        function renderActiveDetails() {
+            if (__portalLocked || !__activeSelection) return;
+
+            const emptyEl = document.getElementById("detailEmptyState");
+            const bodyEl = document.getElementById("detailBody");
+            const statsGrid = document.getElementById("detailStatsGrid");
+            const listEl = document.getElementById("detailRecordsList");
+            const listHeading = document.getElementById("detailListHeading");
+            const countText = document.getElementById("detailCountText");
+            const gradeTabsBar = document.getElementById("gradeTabsBar");
+            const query = (document.getElementById("detailSearchInput").value || "").trim().toLowerCase();
+
+            emptyEl.classList.add("hidden");
+            bodyEl.classList.remove("hidden");
+
+            const selectedMonth = paymentMonthInput.value || getCurrentMonthKey();
+
+            if (__activeSelection.type === "grade") {
+                const g = __activeSelection.grade;
+                const activeTab = __activeSelection.tab || "students";
+                const info = GRADE_LABELS[g] || { label: `Grade ${g}`, sinhala: `${g} ශ්‍රේණිය` };
+
+                gradeTabsBar.classList.remove("hidden");
+                syncTabButtons();
+
+                const gradeStudents = getGradeStudentRecords(g);
+
+                if (activeTab === "students") {
+                    document.getElementById("detailBadge").textContent = `${info.sinhala} • STUDENTS`;
+                    document.getElementById("detailTitle").textContent = `${info.label} — Students`;
+                    document.getElementById("detailSubtitle").textContent = `Firebase Realtime Database (${selectedMonth}) වෙතින් load කළ සිසුන්ගේ තොරතුරු.`;
+                    listHeading.textContent = `${info.label} Student List`;
+
+                    const paidCount = gradeStudents.filter((s) => !!(s.paymentsObj[selectedMonth] && s.paymentsObj[selectedMonth].status === "paid")).length;
+                    const blockedCount = gradeStudents.filter((s) => s.isBlocked).length;
+                    const activeCount = gradeStudents.length - blockedCount;
+
+                    statsGrid.innerHTML = `
+                        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <p class="text-[11px] text-slate-400">Total Students</p>
+                            <p class="text-xl font-extrabold text-white mt-0.5">${gradeStudents.length}</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <p class="text-[11px] text-slate-400">Active</p>
+                            <p class="text-xl font-extrabold text-emerald-400 mt-0.5">${activeCount}</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <p class="text-[11px] text-slate-400">Paid (${selectedMonth})</p>
+                            <p class="text-xl font-extrabold text-primary mt-0.5">${paidCount}</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <p class="text-[11px] text-slate-400">Blocked</p>
+                            <p class="text-xl font-extrabold text-red-400 mt-0.5">${blockedCount}</p>
+                        </div>
+                    `;
+
+                    const filtered = gradeStudents.filter((s) => {
+                        if (!query) return true;
+                        return (
+                            s.id.toLowerCase().includes(query) ||
+                            s.name.toLowerCase().includes(query) ||
+                            s.institute.toLowerCase().includes(query) ||
+                            s.courses.toLowerCase().includes(query)
+                        );
+                    });
+
+                    countText.textContent = `${filtered.length} students`;
+
+                    listEl.innerHTML = filtered.length
+                        ? filtered
+                              .map((s) => {
+                                  const mRec = s.paymentsObj[selectedMonth];
+                                  const isPaid = !!(mRec && String(mRec.status || "").toLowerCase() === "paid");
+                                  return `
+                                  <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                      <div class="min-w-0">
+                                          <div class="flex items-center gap-2 flex-wrap">
+                                              <span class="font-mono text-xs font-bold text-primary">${escapeHtml(s.id)}</span>
+                                              <span class="text-sm font-bold text-white truncate">${escapeHtml(s.name)}</span>
+                                          </div>
+                                          <p class="text-xs text-slate-400 mt-0.5">
+                                              ${escapeHtml(s.institute)} • <span class="text-slate-300">${escapeHtml(s.courses)}</span>
+                                              ${s.phone ? ` • <span class="text-slate-400">${escapeHtml(s.phone)}</span>` : ""}
+                                          </p>
+                                          ${s.lastActive ? `<p class="text-[11px] text-slate-500 mt-0.5">Last active: ${escapeHtml(s.lastActive)}</p>` : ""}
+                                      </div>
+                                      <div class="flex items-center gap-2 shrink-0">
+                                          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isPaid ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" : "bg-amber-500/15 text-amber-300 border border-amber-500/30"}">
+                                              ${isPaid ? "PAID" : "UNPAID"}
+                                          </span>
+                                          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${s.isBlocked ? "bg-red-500/15 text-red-300 border border-red-500/30" : "bg-slate-800 text-slate-300"}">
+                                              ${s.isBlocked ? "BLOCKED" : "ACTIVE"}
+                                          </span>
+                                      </div>
+                                  </div>`;
+                              })
+                              .join("")
+                        : `<div class="p-6 rounded-xl bg-slate-900/70 border border-slate-800 text-center text-xs text-slate-400">මෙම Grade එක සඳහා ගැලපෙන student records හමු නොවීය.</div>`;
+                    return;
+                }
+
+                // PAYMENTS TAB FOR SELECTED GRADE
+                document.getElementById("detailBadge").textContent = `${info.sinhala} • PAYMENTS`;
+                document.getElementById("detailTitle").textContent = `${info.label} — Student Payments`;
+                document.getElementById("detailSubtitle").textContent = `මාසික ගෙවීම් තත්ත්වය (${selectedMonth}) සහ සියලුම payment history විස්තර.`;
+                listHeading.textContent = `Payment Records (${selectedMonth})`;
+
+                const paymentRows = gradeStudents.map((s) => {
+                    const rawM = s.paymentsObj[selectedMonth];
+                    const mObj = rawM && typeof rawM === "object" ? rawM : { status: rawM || "unpaid" };
+                    const mStatus = String(mObj.status || "unpaid").toLowerCase();
+                    const isPaid = mStatus === "paid";
+                    const paidMonthsCount = s.paymentMonths.filter((pm) => pm.isPaid).length;
+
+                    return {
+                        ...s,
+                        isPaid,
+                        paidMonthsCount,
+                        monthAmount: mObj.amount || mObj.fee || "",
+                        monthPaidAt: mObj.paidAt || mObj.date || mObj.updatedAt || mObj.timestamp || "",
+                        monthMethod: mObj.method || mObj.channel || mObj.bank || "",
+                        monthNote: mObj.note || mObj.remark || mObj.reference || ""
+                    };
+                });
+
+                const paidRows = paymentRows.filter((r) => r.isPaid);
+                const unpaidRows = paymentRows.filter((r) => !r.isPaid);
+                const totalAmountSelected = paidRows.reduce((acc, r) => {
+                    const num = parseFloat(String(r.monthAmount || "").replace(/[^0-9.]/g, ""));
+                    return acc + (Number.isNaN(num) ? 0 : num);
+                }, 0);
+
+                statsGrid.innerHTML = `
+                    <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <p class="text-[11px] text-slate-400">Paid (${selectedMonth})</p>
+                        <p class="text-xl font-extrabold text-emerald-400 mt-0.5">${paidRows.length}</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <p class="text-[11px] text-slate-400">Unpaid (${selectedMonth})</p>
+                        <p class="text-xl font-extrabold text-amber-400 mt-0.5">${unpaidRows.length}</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <p class="text-[11px] text-slate-400">Total Students</p>
+                        <p class="text-xl font-extrabold text-white mt-0.5">${paymentRows.length}</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <p class="text-[11px] text-slate-400">Logged Amount</p>
+                        <p class="text-lg sm:text-xl font-extrabold text-primary mt-0.5 truncate">${totalAmountSelected > 0 ? `Rs. ${totalAmountSelected.toLocaleString()}` : "N/A"}</p>
+                    </div>
+                `;
+
+                const statusFilterVal = paymentStatusFilter.value || "all";
+                const filteredPayments = paymentRows.filter((r) => {
+                    if (statusFilterVal === "paid" && !r.isPaid) return false;
+                    if (statusFilterVal === "unpaid" && r.isPaid) return false;
+                    if (!query) return true;
+
+                    const historyMatch = r.paymentMonths.some(
+                        (pm) =>
+                            pm.month.toLowerCase().includes(query) ||
+                            pm.status.toLowerCase().includes(query) ||
+                            String(pm.note || "").toLowerCase().includes(query) ||
+                            String(pm.method || "").toLowerCase().includes(query)
+                    );
+
+                    return (
+                        r.id.toLowerCase().includes(query) ||
+                        r.name.toLowerCase().includes(query) ||
+                        r.institute.toLowerCase().includes(query) ||
+                        String(r.monthNote || "").toLowerCase().includes(query) ||
+                        String(r.monthMethod || "").toLowerCase().includes(query) ||
+                        historyMatch
+                    );
+                });
+
+                countText.textContent = `${filteredPayments.length} records`;
+
+                listEl.innerHTML = filteredPayments.length
+                    ? filteredPayments
+                          .map((r) => {
+                              const metaBits = [];
+                              if (r.monthAmount) metaBits.push(`Amount: ${escapeHtml(r.monthAmount)}`);
+                              if (r.monthMethod) metaBits.push(`Method: ${escapeHtml(r.monthMethod)}`);
+                              if (r.monthPaidAt) metaBits.push(`Date: ${escapeHtml(r.monthPaidAt)}`);
+                              if (r.monthNote) metaBits.push(`Note: ${escapeHtml(r.monthNote)}`);
+
+                              const historyHtml = r.paymentMonths.length
+                                  ? `<div class="mt-2.5 pt-2.5 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                                      ${r.paymentMonths
+                                          .map(
+                                              (pm) => `
+                                          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${pm.isPaid ? "bg-emerald-500/10 text-emerald-300 border border-emerald-500/25" : "bg-slate-800 text-slate-400 border border-slate-700/60"}" title="${escapeHtml([pm.amount, pm.paidAt, pm.note].filter(Boolean).join(" | "))}">
+                                              ${escapeHtml(pm.month)}: ${pm.isPaid ? "PAID" : escapeHtml(pm.status.toUpperCase() || "UNPAID")}${pm.amount ? ` (${escapeHtml(pm.amount)})` : ""}
+                                          </span>`
+                                          )
+                                          .join("")}
+                                  </div>`
+                                  : `<p class="text-[11px] text-slate-500 mt-2">No previous payment history entries found.</p>`;
+
+                              return `
+                              <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800/90">
+                                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                      <div class="min-w-0">
+                                          <div class="flex items-center gap-2 flex-wrap">
+                                              <span class="font-mono text-xs font-bold text-primary">${escapeHtml(r.id)}</span>
+                                              <span class="text-sm font-bold text-white truncate">${escapeHtml(r.name)}</span>
+                                              <span class="text-[11px] text-slate-400">• ${escapeHtml(r.institute)}</span>
+                                          </div>
+                                          ${metaBits.length ? `<p class="text-xs text-slate-300 mt-1">${metaBits.join(" • ")}</p>` : ""}
+                                      </div>
+                                      <div class="flex items-center gap-2 shrink-0">
+                                          <span class="text-[11px] text-slate-400 font-semibold">${r.paidMonthsCount} paid mo</span>
+                                          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${r.isPaid ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" : "bg-amber-500/15 text-amber-300 border border-amber-500/30"}">
+                                              ${r.isPaid ? "PAID" : "UNPAID"}
+                                          </span>
+                                      </div>
+                                  </div>
+                                  ${historyHtml}
+                              </div>`;
+                          })
+                          .join("")
+                    : `<div class="p-6 rounded-xl bg-slate-900/70 border border-slate-800 text-center text-xs text-slate-400">තෝරාගත් filter/search අනුව payment records හමු නොවීය.</div>`;
+                return;
+            }
+
+            // Special / Admin1 Details
+            if (__activeSelection.type === "special" && __activeSelection.key === "admin1") {
+                document.getElementById("detailBadge").textContent = "ADMIN1 • OVERVIEW";
+                document.getElementById("detailTitle").textContent = "Admin 1 Database Summary";
+                document.getElementById("detailSubtitle").textContent = "Site content, recordings, සහ active notifications database summary.";
+                listHeading.textContent = "Active Notifications & Recordings";
+
+                const allUsersList = Object.values(__dbUsersCache || {}).filter(Boolean);
+                const studentTotal = allUsersList.filter((u) => !isStaffRole(u.role)).length;
+                const staffTotal = allUsersList.filter((u) => isStaffRole(u.role)).length;
+                const recTotal = Array.isArray(__dbSiteCache?.recordings?.items)
+                    ? __dbSiteCache.recordings.items.length
+                    : Object.keys(__dbSiteCache?.recordings?.items || {}).length;
+
+                const notifEntries = [];
+                const nRoot = __dbNotifsCache || {};
+                ["global", "grade06", "grade07", "grade08", "grade09", "grade10", "grade11", "grade6", "grade7", "grade8", "grade9"].forEach((grp) => {
+                    if (nRoot[grp] && typeof nRoot[grp] === "object") {
+                        Object.values(nRoot[grp]).forEach((item) => {
+                            if (item && item.title) {
+                                notifEntries.push({
+                                    tag: grp,
+                                    title: item.title,
+                                    detail: item.message || ""
+                                });
+                            }
+                        });
+                    }
+                });
+
+                statsGrid.innerHTML = `
+                    <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <p class="text-[11px] text-slate-400">Students</p>
+                        <p class="text-xl font-extrabold text-white mt-0.5">${studentTotal}</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <p class="text-[11px] text-slate-400">Staff / Admins</p>
+                        <p class="text-xl font-extrabold text-primary mt-0.5">${staffTotal}</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <p class="text-[11px] text-slate-400">Recordings</p>
+                        <p class="text-xl font-extrabold text-secondary mt-0.5">${recTotal}</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <p class="text-[11px] text-slate-400">Notifications</p>
+                        <p class="text-xl font-extrabold text-amber-400 mt-0.5">${notifEntries.length}</p>
+                    </div>
+                `;
+
+                const filteredNotifs = notifEntries.filter((n) => {
+                    if (!query) return true;
+                    return n.title.toLowerCase().includes(query) || n.detail.toLowerCase().includes(query) || n.tag.toLowerCase().includes(query);
+                });
+
+                countText.textContent = `${filteredNotifs.length} notifications`;
+                listEl.innerHTML = filteredNotifs.length
+                    ? filteredNotifs
+                          .map(
+                              (n) => `
+                              <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800/90">
+                                  <div class="flex items-center justify-between gap-2">
+                                      <span class="text-sm font-bold text-white">${escapeHtml(n.title)}</span>
+                                      <span class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-bold text-primary">${escapeHtml(n.tag)}</span>
+                                  </div>
+                                  <p class="text-xs text-slate-400 mt-1">${escapeHtml(n.detail)}</p>
+                              </div>`
+                          )
+                          .join("")
+                    : `<div class="p-6 rounded-xl bg-slate-900/70 border border-slate-800 text-center text-xs text-slate-400">Notifications හමු නොවීය.</div>`;
+            }
+        }
+
+        function renderWorkspace(userId, userData) {
+            if (__portalLocked) return;
+            const statusBox = document.getElementById("statusBox");
+            const workspaceContent = document.getElementById("workspaceContent");
+            const roleBadge = document.getElementById("roleBadge");
+            const userGreeting = document.getElementById("userGreeting");
+
+            const status = String(userData.status || "active").toLowerCase();
+            if (status === "blocked") {
+                statusBox.innerHTML = `
+                    <p class="text-red-400 font-bold text-base">❌ Your account is blocked.</p>
+                    <p class="text-xs text-slate-400">Please contact the main administrator.</p>
+                `;
+                return;
+            }
+
+            const role = String(userData.role || "staff").toLowerCase();
+            if (!isStaffRole(role)) {
+                window.location.replace("student.html");
+                return;
+            }
+
+            const acc = userData.staffAccess || {};
+            const allowedGrades = Array.isArray(acc.allowedGrades)
+                ? acc.allowedGrades.map((g) => parseInt(String(g), 10)).filter((n) => !Number.isNaN(n))
+                : [];
+            const allowAdmin1 = !!acc.allowAdmin1;
+            const extraPages = acc.extraPages && typeof acc.extraPages === "object" ? acc.extraPages : {};
+
+            __currentAllowedGrades = allowedGrades;
+
+            roleBadge.textContent = role.toUpperCase();
+            userGreeting.textContent = `${userData.name || userId} (ID: ${userId})`;
+
+            const gradesGrid = document.getElementById("gradesGrid");
+            const noGradesMsg = document.getElementById("noGradesMsg");
+            gradesGrid.innerHTML = "";
+
+            const validGrades = allowedGrades.filter((g) => GRADE_LABELS[g]);
+            if (validGrades.length === 0) {
+                noGradesMsg.classList.remove("hidden");
+            } else {
+                noGradesMsg.classList.add("hidden");
+                validGrades.sort((a, b) => a - b).forEach((g) => {
+                    const info = GRADE_LABELS[g];
+                    const card = document.createElement("button");
+                    card.type = "button";
+                    card.setAttribute("data-card-grade", String(g));
+                    card.setAttribute("data-g-sec", xEnc(String(g)));
+                    card.className = "portal-card glass-card rounded-2xl p-4 flex items-center justify-between gap-3 text-left w-full";
+                    card.innerHTML = `
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-primary">${info.sinhala}</span>
+                            <h3 class="text-base font-extrabold text-white mt-0.5">${info.label} Details</h3>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Students &amp; Payments tabs</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center text-base shrink-0">
+                            <i class="fa-solid fa-table-list"></i>
+                        </div>
+                    `;
+                    card.addEventListener("click", () => {
+                        const decodedGrade = parseInt(xDec(card.getAttribute("data-g-sec")), 10);
+                        selectGradeDetails(decodedGrade, (__activeSelection && __activeSelection.tab) || "students");
+                    });
+                    gradesGrid.appendChild(card);
+                });
+            }
+
+            const specialPagesGrid = document.getElementById("specialPagesGrid");
+            const noSpecialPagesMsg = document.getElementById("noSpecialPagesMsg");
+            specialPagesGrid.innerHTML = "";
+
+            const specialItems = [];
+            if (allowAdmin1) {
+                specialItems.push({
+                    key: "admin1",
+                    title: "Admin 1 Overview",
+                    subtitle: "Users, Recordings & Notifications DB",
+                    icon: "fa-solid fa-sliders",
+                    badge: "ADMIN1"
+                });
+            }
+            if (extraPages.future_team) {
+                specialItems.push({
+                    key: "future_team",
+                    title: "Team Workspace",
+                    subtitle: "Team Access Enabled",
+                    icon: "fa-solid fa-users-gear",
+                    badge: "TEAM"
+                });
+            }
+
+            if (specialItems.length === 0) {
+                noSpecialPagesMsg.classList.remove("hidden");
+            } else {
+                noSpecialPagesMsg.classList.add("hidden");
+                specialItems.forEach((item) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.setAttribute("data-card-special", item.key);
+                    btn.className = "portal-card glass-card rounded-2xl p-4 flex items-center justify-between gap-3 text-left w-full";
+                    btn.innerHTML = `
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-secondary">${item.badge}</span>
+                            <h3 class="text-base font-extrabold text-white mt-0.5">${item.title}</h3>
+                            <p class="text-[11px] text-slate-400 mt-0.5">${item.subtitle}</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center text-base shrink-0">
+                            <i class="${item.icon}"></i>
+                        </div>
+                    `;
+                    btn.addEventListener("click", () => selectSpecialDetails(item.key));
+                    specialPagesGrid.appendChild(btn);
+                });
+            }
+
+            highlightSelectedCard();
+            statusBox.classList.add("hidden");
+            workspaceContent.classList.remove("hidden");
+        }
+
+        const saved = getSavedSession();
+        if (!saved || !saved.id) {
+            clearSessionAndRedirect();
+        } else {
+            renderWorkspace(saved.id, saved);
+
+            db.ref("users").on("value", (snap) => {
+                if (__portalLocked) return;
+                __dbUsersCache = snap.val() || {};
+                const freshUser = __dbUsersCache[saved.id];
+                if (!freshUser) {
+                    clearSessionAndRedirect();
+                    return;
+                }
+                const updatedSession = {
+                    id: saved.id,
+                    name: freshUser.name || saved.name,
+                    role: freshUser.role || saved.role,
+                    staffAccess: freshUser.staffAccess || {},
+                    status: freshUser.status || "active"
+                };
+                try {
+                    sessionStorage.setItem("malinda_staff_session", JSON.stringify(updatedSession));
+                    localStorage.setItem("malinda_staff_session", JSON.stringify(updatedSession));
+                } catch (_) {}
+                renderWorkspace(saved.id, freshUser);
+                if (__activeSelection) renderActiveDetails();
+            });
+
+            db.ref("notifications").on("value", (snap) => {
+                if (__portalLocked) return;
+                __dbNotifsCache = snap.val() || {};
+                if (__activeSelection) renderActiveDetails();
+            });
+
+            db.ref("siteContent").on("value", (snap) => {
+                if (__portalLocked) return;
+                __dbSiteCache = snap.val() || {};
+                if (__activeSelection) renderActiveDetails();
+            });
+        }
+    </script>
+</body>
+</html>
