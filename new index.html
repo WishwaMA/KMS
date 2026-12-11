@@ -1,10 +1,28 @@
 <!DOCTYPE html>
 <html lang="si" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ආදරණීය ගණිතය | Next-Gen LMS Platform</title>
-    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="ආදරණීය ගණිතය පන්තිය - K. Malinda Sri Athugalpura Next-Gen LMS Platform" />
+    <meta name="author" content="K. Malinda Sri Athugalpura" />
+    <meta name="theme-color" content="#0a0c10" />
+
+    <!-- Apple iOS & Windows PWA Meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="WebMaths" />
+    <meta name="msapplication-TileImage" content="pic2.jpg" />
+    <meta name="msapplication-TileColor" content="#0a0c10" />
+
+    <title>ආද❤️ණීය ගණිතය පන්තිය | Next-Gen LMS</title>
+
+    <!-- Favicon & Manifest -->
+    <link rel="icon" type="image/x-icon" href="pic2.jpg" />
+    <link rel="shortcut icon" href="pic2.jpg" type="image/jpeg" />
+    <link rel="apple-touch-icon" href="pic2.jpg" />
+    <link rel="manifest" href="manifest.json" />
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -16,312 +34,2009 @@
                         secondary: '#4facfe',
                         accent: '#f59e0b',
                         darkBg: '#0a0c10',
-                        cardBg: 'rgba(18, 22, 31, 0.7)',
+                        cardBg: 'rgba(18, 22, 31, 0.72)'
                     },
                     borderRadius: {
                         'xl-custom': '20px',
-                        '2xl-custom': '28px',
+                        '2xl-custom': '28px'
                     }
                 }
             }
-        }
+        };
     </script>
-    
+
     <!-- FontAwesome & Google Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Firebase Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap');
+        :root {
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        html {
+            scroll-padding-top: calc(96px + var(--safe-top));
+            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
             background-color: #0a0c10;
             color: #f1f5f9;
+            overflow-x: hidden;
+            overflow-x: clip;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+            touch-action: manipulation;
         }
+
+        section[id] {
+            scroll-margin-top: calc(96px + var(--safe-top));
+        }
+
+        .apple-top-header {
+            padding-top: calc(0.5rem + var(--safe-top));
+        }
+
+        .hero-safe-top {
+            padding-top: calc(6.75rem + var(--safe-top));
+        }
+
+        @media (min-width: 640px) {
+            .hero-safe-top {
+                padding-top: calc(8rem + var(--safe-top));
+            }
+        }
+
+        @media (min-width: 768px) {
+            .hero-safe-top {
+                padding-top: calc(10.5rem + var(--safe-top));
+            }
+        }
+
         .glass-nav {
-            background: rgba(10, 12, 16, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(12, 15, 22, 0.86);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.65);
         }
+
         .glass-card {
-            background: rgba(18, 22, 31, 0.7);
-            backdrop-filter: blur(12px);
+            background: rgba(18, 22, 31, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
         }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 242, 254, 0.45);
+            box-shadow: 0 20px 40px -15px rgba(0, 242, 254, 0.14);
+        }
+
+        @media (hover: none) {
+            .glass-card:hover {
+                transform: none;
+            }
+        }
+
+        .recordings-modern-shell {
+            position: relative;
+            background: linear-gradient(180deg, rgba(16, 20, 30, 0.82) 0%, rgba(11, 14, 21, 0.92) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 2px solid rgba(0, 242, 254, 0.45);
+            border-radius: 24px;
+            padding: 1rem;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 50px -24px rgba(0, 0, 0, 0.8);
+        }
+
+        @media (min-width: 640px) {
+            .recordings-modern-shell {
+                padding: 1.5rem;
+            }
+        }
+
+        .recordings-scroll-area {
+            max-height: 530px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0, 242, 254, 0.35) transparent;
+        }
+
+        .recordings-scroll-area::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .recordings-scroll-area::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.35);
+            border-radius: 9999px;
+        }
+
+        .recordings-scroll-area::-webkit-scrollbar-thumb {
+            background: rgba(0, 242, 254, 0.35);
+            border-radius: 9999px;
+        }
+
+        .recordings-scroll-area::-webkit-scrollbar-thumb:hover {
+            background: #00f2fe;
+        }
+
         .text-gradient {
             background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .float-slow {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        @keyframes timetablePopIn {
+            0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .tt-card-anim {
+            animation: timetablePopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes slideFadeIn {
+            0% { opacity: 0; transform: scale(0.97); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .slide-fade-anim {
+            animation: slideFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .nav-link-item.active-nav {
+            color: #00f2fe !important;
+        }
+
+        .mobile-nav-item.active-mobile {
+            color: #00f2fe !important;
+        }
+
+        .mobile-bottom-wrap {
+            padding-bottom: calc(0.5rem + var(--safe-bottom));
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0c10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f2fe;
         }
     </style>
 </head>
-<body class="selection:bg-primary selection:text-black pb-20 md:pb-0">
+<body class="selection:bg-primary selection:text-black pb-28 md:pb-0">
 
-    <!-- Header Navigation -->
-    <header class="fixed top-4 left-0 right-0 z-50 px-4 max-w-7xl mx-auto">
-        <nav class="glass-nav rounded-2xl-custom px-6 py-4 flex items-center justify-between shadow-2xl">
-            <a href="#" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-black font-black text-xl shadow-lg shadow-primary/20">
-                    <i class="fa-solid fa-shapes"></i>
-                </div>
-                <span class="text-xl font-extrabold text-white">ආදරණීය <span class="text-gradient">ගණිතය</span></span>
+    <!-- Optional Quick Intro Splash -->
+    <div id="introSplash" class="fixed inset-0 z-[100] bg-[#0a0c10]/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center transition-opacity duration-500">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-primary to-secondary text-black flex items-center justify-center text-3xl font-black mb-4 shadow-xl shadow-primary/25 animate-bounce">
+            <i class="fa-solid fa-shapes"></i>
+        </div>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-white mb-1">ආද❤️ණීය ගණිතය පන්තිය</h2>
+        <p class="text-slate-400 text-xs sm:text-sm mb-6">K. Malinda Sri Athugalpura • Next-Gen LMS</p>
+        <div class="w-48 sm:w-56 h-1.5 bg-slate-800 rounded-full overflow-hidden mb-5">
+            <div id="splashBar" class="h-full w-0 bg-gradient-to-r from-primary to-secondary transition-all duration-150"></div>
+        </div>
+        <button type="button" id="skipSplashBtn" class="text-xs font-bold text-primary hover:underline px-3 py-1.5">
+            Skip Intro →
+        </button>
+    </div>
+
+    <!-- Header Navigation (Apple Safe-Area Ready) -->
+    <header class="apple-top-header fixed top-0 left-0 right-0 z-50 px-2.5 sm:px-4 max-w-7xl mx-auto">
+        <nav class="glass-nav rounded-2xl-custom px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 min-w-0">
+            <a href="#home" class="flex items-center gap-2 min-w-0 flex-1 lg:flex-initial">
+                <img src="pic2.jpg" alt="Logo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover border border-primary/40 shadow-lg shadow-primary/15 shrink-0" />
+                <span class="text-xs sm:text-lg md:text-xl font-extrabold text-white tracking-tight truncate">
+                    ආද❤️ණීය <span class="text-gradient">ගණිතය පන්තිය</span>
+                </span>
             </a>
-            
-            <div class="hidden md:flex items-center gap-8 font-semibold text-sm text-slate-300">
-                <a href="#home" class="text-primary hover:text-primary transition">Home</a>
-                <a href="#about" class="hover:text-primary transition">About</a>
-                <a href="#features" class="hover:text-primary transition">Services</a>
-                <a href="#videos" class="hover:text-primary transition">Recordings</a>
-                <a href="#contact" class="hover:text-primary transition">Contact</a>
+
+            <div class="hidden lg:flex items-center gap-5 font-semibold text-sm text-slate-300 shrink-0">
+                <a href="#home" data-nav="home" class="nav-link-item active-nav hover:text-primary transition whitespace-nowrap">Home</a>
+                <a href="#timetable" data-nav="timetable" class="nav-link-item hover:text-primary transition whitespace-nowrap">Timetable</a>
+                <a href="#services" data-nav="services" class="nav-link-item hover:text-primary transition whitespace-nowrap">Services</a>
+                <a href="#about" data-nav="about" class="nav-link-item hover:text-primary transition whitespace-nowrap">About</a>
+                <a href="#videos" data-nav="videos" class="nav-link-item hover:text-primary transition whitespace-nowrap">Recordings</a>
+                <a href="#portfolio" data-nav="portfolio" class="nav-link-item hover:text-primary transition whitespace-nowrap">Portfolio</a>
+                <a href="#testimonials" data-nav="testimonials" class="nav-link-item hover:text-primary transition whitespace-nowrap">Reviews</a>
+                <a href="#contact" data-nav="contact" class="nav-link-item hover:text-primary transition whitespace-nowrap">Contact</a>
             </div>
 
-            <div class="flex items-center gap-4">
-                <a href="#videos" class="hidden sm:inline-block px-5 py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-black font-bold text-sm shadow-lg shadow-primary/25 hover:opacity-90 transition">Recordings</a>
-                <button aria-label="App Download" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 text-primary flex items-center justify-center hover:bg-slate-700 transition"><i class="fa-solid fa-download"></i></button>
+            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                <button type="button" id="openLoginBtn" class="px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-xs sm:text-sm shadow-lg shadow-primary/25 hover:scale-[1.03] active:scale-[0.98] transition flex items-center gap-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Login</span>
+                </button>
+
+                <button type="button" id="headerInstallBtn" aria-label="Install App" title="Install LMS App" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-800/90 border border-slate-700 text-primary flex items-center justify-center hover:bg-slate-700 transition shrink-0">
+                    <i class="fa-solid fa-download text-xs sm:text-sm"></i>
+                </button>
             </div>
         </nav>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="relative pt-36 md:pt-48 pb-20 px-4 overflow-hidden">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div class="space-y-6 text-center md:text-left z-10">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-primary/30 text-primary text-xs font-bold uppercase tracking-wider">
-                    <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
-                    Next-Gen Mathematics LMS
-                </div>
-                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">
-                    ගණිතය ලෙහෙසියෙන් <br>
-                    <span class="text-gradient">තේරුම් ගනිමු</span>
-                </h1>
-                <p class="text-lg md:text-xl text-slate-400 font-normal">
-                    සියලුම Recordings, Live Zoom Classes සහ Paper Discussions එකම modern platform එකකින් ලබාගන්න.
-                </p>
-                <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-4">
-                    <a href="#videos" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition text-center">Recordings බලන්න</a>
-                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-900/80 border border-slate-700 text-white font-bold hover:bg-slate-800 transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-comments text-primary"></i> සම්බන්ධ වන්න
-                    </a>
-                </div>
-            </div>
+    <main id="mainPortalContainer" class="min-w-0">
+        <!-- Hero Section -->
+        <section id="home" class="hero-safe-top relative pb-12 sm:pb-16 px-4 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+                <div class="space-y-5 sm:space-y-6 text-center lg:text-left reveal min-w-0">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/90 border border-primary/30 text-primary text-[11px] sm:text-xs font-bold uppercase tracking-wider max-w-full">
+                        <span class="w-2 h-2 rounded-full bg-primary animate-ping shrink-0"></span>
+                        <span class="truncate">ප්‍රතිඵල මතම හැඩවෙන • Next-Gen LMS</span>
+                    </div>
 
-            <div class="relative flex justify-center">
-                <div class="absolute w-72 h-72 md:w-96 md:h-96 bg-primary/20 rounded-full blur-3xl -z-10 animate-pulse"></div>
-                <div class="relative w-72 h-80 md:w-80 md:h-96 rounded-2xl-custom p-3 glass-card shadow-2xl">
-                    <img src="pic2.jpg" alt="K. Malinda Sir" class="w-full h-full object-cover rounded-xl-custom border border-slate-700">
-                    
-                    <div class="absolute -bottom-6 -left-6 glass-card p-4 rounded-2xl shadow-xl border border-slate-700/50 flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-primary/20 text-primary flex items-center justify-center font-bold text-lg"><i class="fa-solid fa-graduation-cap"></i></div>
-                        <div>
-                            <p class="text-xs text-slate-400 font-semibold">Mathematics</p>
-                            <p class="text-sm font-extrabold text-white">K. Malinda Sri Athugalpura</p>
+                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight break-words">
+                        ආද❤️ණීය <br />
+                        <span class="text-gradient">ගණිතය පන්තිය</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        සියලුම Recordings, Live Zoom Classes, Paper Discussions සහ ශිෂ්‍යත්ව / සා.පෙළ සම්මන්ත්‍රණ එකම modern platform එකකින් ලබාගන්න.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+                        <button type="button" id="heroLoginBtn" class="w-full sm:w-auto px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold shadow-xl shadow-primary/25 hover:scale-[1.02] active:scale-[0.98] transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-user-check"></i>
+                            <span>Student Portal Login</span>
+                        </button>
+
+                        <a href="#timetable" class="w-full sm:w-auto px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-slate-900/90 border border-slate-700 text-white font-bold hover:border-primary/50 hover:text-primary transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-calendar-days text-primary"></i>
+                            <span>පන්ති කාලසටහන</span>
+                        </a>
+
+                        <a href="#videos" class="w-full sm:w-auto px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-slate-200 font-bold hover:bg-slate-800 transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-circle-play text-secondary"></i>
+                            <span>Recordings බලන්න</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative flex justify-center reveal pb-6 sm:pb-4 min-w-0">
+                    <div class="absolute w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 bg-primary/20 rounded-full blur-3xl -z-10 animate-pulse"></div>
+                    <div class="relative w-64 h-76 sm:w-80 sm:h-96 rounded-2xl-custom p-2.5 sm:p-3 glass-card shadow-2xl float-slow">
+                        <img src="pic2.jpg" alt="K. Malinda Sri Athugalpura" class="w-full h-full object-cover rounded-xl-custom border border-slate-700/80" />
+
+                        <div class="absolute -bottom-4 left-2 right-2 sm:-bottom-5 sm:-left-6 sm:right-auto glass-card px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl shadow-xl border border-slate-700/70 flex items-center gap-2.5 sm:gap-3">
+                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-primary/20 text-primary flex items-center justify-center font-bold text-base sm:text-lg shrink-0">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div class="text-left min-w-0">
+                                <p class="text-[10px] sm:text-[11px] text-slate-400 font-semibold truncate">Mathematics Lecturer</p>
+                                <p class="text-xs sm:text-sm font-extrabold text-white truncate">K. Malinda Sri Athugalpura</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Features Section -->
-    <section id="features" class="py-20 px-4 max-w-7xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
-            <h2 class="text-3xl md:text-4xl font-extrabold text-white">අපගේ විශේෂාංග</h2>
-            <p class="text-slate-400">ඔබගේ ඉගෙනුම් කටයුතු පහසු කරන නවීන ඩිජිටල් මෙවලම්</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="glass-card p-8 rounded-2xl-custom shadow-sm hover:border-primary/50 hover:-translate-y-1 transition duration-300 group">
-                <div class="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-primary group-hover:text-black transition"><i class="fa-solid fa-circle-play"></i></div>
-                <h3 class="text-xl font-bold text-white mb-2">Recordings</h3>
-                <p class="text-sm text-slate-400 mb-6">ඕනෑම වෙලාවක නැවත නැවත පාඩම් නැරඹීමේ පහසුව.</p>
-                <a href="#videos" class="flex items-center text-primary font-bold text-sm gap-2"><span>නරඹන්න</span> <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i></a>
+        <!-- NEW: Compact Animated Class Timetable Section -->
+        <section id="timetable" class="py-12 sm:py-16 px-4 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9 space-y-2 reveal">
+                <span id="timetableBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-[11px] font-bold uppercase tracking-widest">
+                    <i class="fa-solid fa-clock"></i> Class Schedule
+                </span>
+                <h2 id="timetableHeading" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">පන්ති කාලසටහන</h2>
+                <p id="timetableSubheading" class="text-slate-400 text-xs sm:text-sm">ආයතනය තෝරා අදාළ ශ්‍රේණියේ දිනය සහ වේලාව පහසුවෙන් බලාගන්න</p>
             </div>
 
-            <div class="glass-card p-8 rounded-2xl-custom shadow-sm hover:border-primary/50 hover:-translate-y-1 transition duration-300 group">
-                <div class="w-14 h-14 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-secondary group-hover:text-black transition"><i class="fa-solid fa-headset"></i></div>
-                <h3 class="text-xl font-bold text-white mb-2">24/7 Support</h3>
-                <p class="text-sm text-slate-400 mb-6">ගැටලු සඳහා සෘජු තාක්ෂණික සහ අධ්‍යයන සහය.</p>
-                <a href="#contact" class="flex items-center text-secondary font-bold text-sm gap-2"><span>විමසන්න</span> <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i></a>
+            <div class="glass-card rounded-2xl-custom p-4 sm:p-6 md:p-7 border border-slate-800/90 reveal">
+                <!-- Institute Selector Pills -->
+                <div id="timetableTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-5 border-b border-slate-800/90"></div>
+
+                <!-- Selected Institute Compact Header -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shrink-0"></span>
+                        <h3 id="selectedInstituteTitle" class="text-base sm:text-lg font-extrabold text-white truncate"></h3>
+                    </div>
+                    <span id="selectedInstituteSub" class="text-[11px] sm:text-xs font-semibold text-slate-400"></span>
+                </div>
+
+                <!-- Compact Grade/Day/Time Grid -->
+                <div id="timetableCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3"></div>
+            </div>
+        </section>
+
+        <!-- 1. Services & Facilities Section -->
+        <section id="services" class="py-14 sm:py-20 px-4 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-3 reveal">
+                <span id="servicesBadge" class="text-xs font-bold text-primary uppercase tracking-widest">Services & Facilities</span>
+                <h2 id="servicesHeading" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">අපගේ විශේෂාංග හා සේවාවන්</h2>
+                <p id="servicesSubheading" class="text-slate-400 text-sm sm:text-base">ඔබගේ ඉගෙනුම් කටයුතු පහසු සහ සාර්ථක කරන පහසුකම් හා සම්මන්ත්‍රණ</p>
             </div>
 
-            <div class="glass-card p-8 rounded-2xl-custom shadow-sm hover:border-primary/50 hover:-translate-y-1 transition duration-300 group">
-                <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-amber-400 group-hover:text-black transition"><i class="fa-solid fa-file-pen"></i></div>
-                <h3 class="text-xl font-bold text-white mb-2">Paper Classes</h3>
-                <p class="text-sm text-slate-400 mb-6">ප්‍රශ්න පත්‍ර සාකච්ඡා කිරීම සහ ලකුණු විශ්ලේෂණය.</p>
-                <a href="#contact" class="flex items-center text-amber-400 font-bold text-sm gap-2"><span>සම්බන්ධ වන්න</span> <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i></a>
-            </div>
+            <div id="featuresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-10 sm:mb-12"></div>
 
-            <div class="glass-card p-8 rounded-2xl-custom shadow-sm hover:border-primary/50 hover:-translate-y-1 transition duration-300 group">
-                <div class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-blue-400 group-hover:text-black transition"><i class="fa-solid fa-video"></i></div>
-                <h3 class="text-xl font-bold text-white mb-2">Live Zoom Classes</h3>
-                <p class="text-sm text-slate-400 mb-6">සජීවීව ප්‍රශ්න අසමින් පන්ති සඳහා එක්වීමේ හැකියාව.</p>
-                <a href="#contact" class="flex items-center text-blue-400 font-bold text-sm gap-2"><span>එක්වන්න</span> <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i></a>
-            </div>
-        </div>
-    </section>
+            <div id="seminarsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 reveal"></div>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 px-4 max-w-7xl mx-auto">
-        <div class="glass-card p-8 md:p-14 rounded-2xl-custom shadow-xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div class="relative">
-                <div class="w-full h-80 md:h-[420px] rounded-2xl overflow-hidden border border-slate-700">
-                    <img src="aboutpropic.jpg" alt="K. Malinda Sri Athugalpura" class="w-full h-full object-cover">
+            <!-- Expandable Thinetha Gallery Panel -->
+            <div id="thinethaPanel" class="hidden mt-8 glass-card p-5 sm:p-8 rounded-2xl-custom border border-primary/30">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="min-w-0">
+                        <span id="thinethaBadge" class="text-xs font-bold text-primary uppercase tracking-widest">Scholarship Seminars</span>
+                        <h3 id="thinethaTitle" class="text-xl sm:text-3xl font-extrabold text-white mt-1">තිනෙත අධ්‍යාපන සත්කාරය</h3>
+                    </div>
+                    <button type="button" id="closeThinethaBtn" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white text-xs font-bold shrink-0">
+                        <i class="fa-solid fa-xmark me-1"></i> Close
+                    </button>
+                </div>
+                <div id="thinethaSchoolsContainer" class="space-y-8"></div>
+            </div>
+        </section>
+
+        <!-- 2. About Tutor Section -->
+        <section id="about" class="py-14 sm:py-20 px-4 max-w-7xl mx-auto">
+            <div class="glass-card p-5 sm:p-10 md:p-14 rounded-2xl-custom shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center reveal">
+                <div class="lg:col-span-4 flex flex-col items-center text-center min-w-0">
+                    <div class="w-full max-w-xs h-72 sm:h-96 rounded-2xl overflow-hidden border border-slate-700 shadow-lg">
+                        <img src="aboutpropic.jpg" alt="K. Malinda Sri Athugalpura" class="w-full h-full object-cover" />
+                    </div>
+                    <h3 id="aboutTutorNameCard" class="text-lg sm:text-xl font-extrabold text-primary mt-4">K. Malinda Sri Athugalpura</h3>
+                    <p id="aboutQualification" class="text-xs text-slate-400 mt-1">B.Sc. Eng (Civil - Open University) • Mathematics Tutor</p>
+
+                    <div id="aboutStatsGrid" class="grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-xs mt-5"></div>
+                </div>
+
+                <div class="lg:col-span-8 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed min-w-0">
+                    <span id="aboutBadge" class="text-xs font-bold text-primary tracking-widest uppercase">About Tutor</span>
+                    <h2 id="aboutHeading" class="text-2xl sm:text-4xl font-extrabold text-white">ගුරුතුමා පිළිබඳ විස්තර</h2>
+
+                    <div id="aboutParagraphs" class="space-y-4"></div>
+
+                    <div id="aboutHighlights" class="flex flex-wrap gap-2 pt-1"></div>
+
+                    <div class="pt-3 flex flex-wrap items-center gap-4">
+                        <img id="aboutBadgeImg" src="pic1.jpg" alt="K. Malinda Sir" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-slate-700 shrink-0" />
+                        <div class="min-w-0">
+                            <p id="aboutMottoTop" class="text-white font-bold text-xs sm:text-sm">I AM NOT DESIGNED TO COME 2nd OR 3rd</p>
+                            <p id="aboutMottoBottom" class="text-primary font-extrabold text-xs tracking-wide uppercase">I AM DESIGNED TO WIN</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="space-y-6">
+        </section>
+
+        <!-- 3. Recordings & 4. Featured Videos Section -->
+        <section id="videos" class="py-14 sm:py-20 px-4 max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4 reveal">
                 <div>
-                    <span class="text-xs font-bold text-primary tracking-widest uppercase">About Tutor</span>
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1">K. Malinda Sri Athugalpura</h2>
-                    <p class="text-primary text-sm font-semibold mt-1">Civil Engineering (Open University) | Mathematics Lecturer</p>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-[11px] font-bold uppercase tracking-widest mb-2">
+                        <i class="fa-solid fa-clapperboard"></i>
+                        <span id="recordingsBadge">Class Recordings</span>
+                    </div>
+                    <h2 id="recordingsHeading" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">පාඩම් Recordings</h2>
+                    <p id="recordingsSubheading" class="text-slate-400 mt-1 text-sm sm:text-base">ඔබට අවශ්‍ය පාඩම තෝරාගෙන නැරඹීම ආරම්භ කරන්න.</p>
                 </div>
-                <p class="text-slate-400 text-sm md:text-base leading-relaxed">
-                    ගණිතයේ නව ක්‍රමවේද සොයමින් පොතටපතට පමණක් සීමා නොවූ අධ්‍යාපන රටාවක් තුළින් ගණිතයෙන් විශිෂ්ට ප්‍රතිඵල බිහි කරමින් සිටින, අ.පො.ස. සාමාන්‍ය පෙළ විභාගයෙන් ඉහළම සාමාර්ථ හිමිකර දීමට කැපවූ ගුරුතුමෙකි.
+                <div class="w-full md:w-80">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="lessonSearch" placeholder="පාඩම සොයන්න (උදා: භාග)..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-900/90 border border-slate-700/90 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary shadow-inner" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modern Fixed-Height Scrollable Recordings Tray -->
+            <div class="recordings-modern-shell mb-10 sm:mb-14 reveal">
+                <div class="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-slate-800/90 text-xs text-slate-400">
+                    <span class="inline-flex items-center gap-2 font-semibold text-slate-300">
+                        <span class="w-2 h-2 rounded-full bg-primary"></span>
+                        <span>Lesson Archive Tray</span>
+                    </span>
+                    <span id="recordingsCountBadge" class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-bold text-primary">
+                        Scrollable List
+                    </span>
+                </div>
+                <div id="recordingsGrid" class="recordings-scroll-area grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 pr-1"></div>
+            </div>
+
+            <a href="papers.html" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold shadow-xl shadow-primary/25 hover:scale-[1.03] active:scale-[0.98] transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                <i class="fa-solid fa-file-pdf"></i>
+                <span>Free Papers Store</span>
+            </a>
+
+            <div class="h-10 sm:h-12"></div>
+
+            <!-- Featured Videos -->
+            <div class="reveal">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <h3 id="featuredHeading" class="text-2xl sm:text-3xl font-extrabold text-white">Featured Videos</h3>
+                    <p id="featuredSubheading" class="text-slate-400 text-sm mt-1">You can get more thing from this</p>
+                </div>
+                <div id="featuredVideosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6"></div>
+            </div>
+        </section>
+
+        <!-- 5. Portfolio (Horizontal Image Slider) & 6. Institutes Section -->
+        <section id="portfolio" class="py-14 sm:py-20 px-4 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-2 reveal">
+                <span id="portfolioBadge" class="text-xs font-bold text-primary uppercase tracking-widest">Gallery & Institutes</span>
+                <h2 id="portfolioHeading" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">Portfolio</h2>
+                <p id="portfolioTagline" class="text-slate-400 text-xs sm:text-base">
+                    I AM NOT DESIGNED TO COME 2nd OR 3rd <strong class="text-primary">I AM DESIGNED TO WIN</strong>
                 </p>
-                <div class="grid grid-cols-3 gap-4 pt-2">
-                    <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-center">
-                        <p class="text-2xl font-extrabold text-primary">7+</p>
-                        <p class="text-xs text-slate-400 font-medium">Years Exp</p>
+            </div>
+
+            <!-- Portfolio Compact Horizontal Slider -->
+            <div class="relative mb-12 sm:mb-16 reveal">
+                <div id="portfolioSliderShell" class="glass-card rounded-2xl-custom p-4 sm:p-6 border border-slate-800/90 relative">
+                    <div id="portfolioSliderTrack" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+                    <!-- Slider Controls -->
+                    <div id="portfolioSliderControls" class="flex items-center justify-between gap-3 mt-5 pt-4 border-t border-slate-800/80">
+                        <button type="button" id="portfolioPrevBtn" aria-label="Previous Portfolio" class="w-9 h-9 rounded-full bg-slate-900 border border-slate-700 text-slate-300 hover:text-primary hover:border-primary transition flex items-center justify-center">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <div id="portfolioDots" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
+                        <button type="button" id="portfolioNextBtn" aria-label="Next Portfolio" class="w-9 h-9 rounded-full bg-slate-900 border border-slate-700 text-slate-300 hover:text-primary hover:border-primary transition flex items-center justify-center">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
                     </div>
-                    <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-center">
-                        <p class="text-2xl font-extrabold text-secondary">100%</p>
-                        <p class="text-xs text-slate-400 font-medium">Pass Rate</p>
+                </div>
+            </div>
+
+            <!-- Institutes -->
+            <div class="glass-card p-6 sm:p-8 rounded-2xl-custom text-center reveal">
+                <h3 id="institutesHeading" class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Institutes</h3>
+                <p id="institutesSubheading" class="text-slate-400 text-xs sm:text-sm max-w-xl mx-auto mb-6">
+                    Welcome to one of the leading Mathematics tuition institutes, where excellence meets experience.
+                </p>
+                <div id="institutesGrid" class="flex flex-wrap items-center justify-center gap-4 sm:gap-6"></div>
+            </div>
+        </section>
+
+        <!-- NEW: Student Testimonials Image Slider Section -->
+        <section id="testimonials" class="py-14 sm:py-20 px-4 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-2 reveal">
+                <span id="testimonialsBadge" class="text-xs font-bold text-primary uppercase tracking-widest">TESTIMONIAL</span>
+                <h2 id="testimonialsHeading" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">
+                    අපගේ පන්තිය හා ඉගැන්වීමේ රටාව පිළිබඳව සිසුන් දැක්වූ අදහස්
+                </h2>
+                <p id="testimonialsSubheading" class="text-slate-400 text-xs sm:text-sm">
+                    පින්තූරය මත Click කර විශාල කර පැහැදිලිව නැරඹිය හැක
+                </p>
+            </div>
+
+            <div class="max-w-3xl mx-auto reveal">
+                <div class="glass-card rounded-2xl-custom p-4 sm:p-7 border border-slate-800/90 relative shadow-2xl">
+                    <!-- Top Quote Badge -->
+                    <div class="w-10 h-10 rounded-xl bg-primary/15 border border-primary/30 text-primary flex items-center justify-center text-base mb-4">
+                        <i class="fa-solid fa-comment-dots"></i>
                     </div>
-                    <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-center">
-                        <p class="text-2xl font-extrabold text-amber-400">A,B,C</p>
-                        <p class="text-xs text-slate-400 font-medium">Results</p>
+
+                    <!-- Main Testimonial Screenshot Viewport -->
+                    <div class="relative flex items-center justify-center">
+                        <button type="button" id="testimonialPrevBtn" aria-label="Previous Testimonial" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900/95 border border-slate-700 text-slate-200 hover:text-primary hover:border-primary transition flex items-center justify-center shrink-0 z-10 shadow-lg">
+                            <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
+                        </button>
+
+                        <div id="testimonialStage" class="flex-1 px-2 sm:px-6 flex flex-col items-center justify-center min-h-[280px] sm:min-h-[380px]"></div>
+
+                        <button type="button" id="testimonialNextBtn" aria-label="Next Testimonial" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900/95 border border-slate-700 text-slate-200 hover:text-primary hover:border-primary transition flex items-center justify-center shrink-0 z-10 shadow-lg">
+                            <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- Pagination Dots -->
+                    <div id="testimonialDots" class="flex items-center justify-center gap-1.5 flex-wrap mt-5 pt-4 border-t border-slate-800/80"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile App Download Banner -->
+        <section class="py-12 sm:py-16 px-4 max-w-7xl mx-auto">
+            <div class="rounded-2xl-custom bg-gradient-to-r from-slate-900 via-slate-900 to-slate-800 border border-slate-700 p-6 sm:p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center shadow-2xl reveal">
+                <div class="space-y-4 text-center md:text-left">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-bold uppercase tracking-wider">
+                        Mobile App Available
+                    </span>
+                    <h2 class="text-xl sm:text-3xl md:text-4xl font-extrabold text-white leading-tight">
+                        WebMaths LMS App එක Phone එකට ලබාගන්න
+                    </h2>
+                    <p class="text-slate-300 text-xs sm:text-base">
+                        Browser එකෙන් පන්ති වලට යනවා වෙනුවට direct App එකක් ලෙස භාවිත කර පහසුවෙන්ම Live Classes සහ Recordings ලබාගන්න.
+                    </p>
+                    <div class="pt-2 flex justify-center md:justify-start">
+                        <button type="button" id="bottomInstallBtn" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold shadow-lg shadow-primary/20 hover:scale-105 transition inline-flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Install App Now</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="w-20 h-20 sm:w-32 sm:h-32 rounded-3xl bg-primary/10 border border-primary/30 text-primary flex items-center justify-center text-3xl sm:text-6xl shadow-2xl float-slow">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Recordings / Video Lessons Section -->
-    <section id="videos" class="py-20 px-4 max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
-            <div>
-                <h2 class="text-3xl md:text-4xl font-extrabold text-white">Class Recordings</h2>
-                <p class="text-slate-400 mt-2">ඔබට අවශ්‍ය පාඩම තෝරාගෙන නැරඹීම ආරම්භ කරන්න.</p>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Lesson Card 1 -->
-            <div class="glass-card p-5 rounded-2xl-custom shadow-sm group">
-                <div class="flex justify-between items-center mb-4">
-                    <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">Lesson 01</span>
-                    <i class="fa-solid fa-play text-primary"></i>
-                </div>
-                <h3 class="font-bold text-white text-xl mb-4">දිග මැනීම්</h3>
-                <a href="https://youtu.be/OOajTAVGPmw" target="_blank" class="w-full block py-3 text-center rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-bold hover:opacity-90 transition">
-                    Watch Recording
-                </a>
+        <!-- 7. Contact & Social Section -->
+        <section id="contact" class="py-16 sm:py-20 px-4 max-w-7xl mx-auto text-center">
+            <div class="max-w-2xl mx-auto mb-10 sm:mb-12 reveal">
+                <span id="contactBadge" class="text-xs font-bold text-primary uppercase tracking-widest">Contact</span>
+                <h2 id="contactHeading" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mt-1">අප හා සම්බන්ධ වන්න</h2>
+                <p id="contactSubheading" class="text-slate-400 mt-2 text-xs sm:text-base">Let's work together! පහත Social Media මඟින් සෘජුවම ගුරුතුමා හා සම්බන්ධ විය හැක.</p>
             </div>
 
-            <!-- Lesson Card 2 -->
-            <div class="glass-card p-5 rounded-2xl-custom shadow-sm group">
-                <div class="flex justify-between items-center mb-4">
-                    <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">Lesson 02</span>
-                    <i class="fa-solid fa-play text-primary"></i>
-                </div>
-                <h3 class="font-bold text-white text-xl mb-4">භාග</h3>
-                <a href="https://youtu.be/4Tcq6-KfE0M" target="_blank" class="w-full block py-3 text-center rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-bold hover:opacity-90 transition">
-                    Watch Recording
-                </a>
-            </div>
-
-            <!-- Lesson Card 3 -->
-            <div class="glass-card p-5 rounded-2xl-custom shadow-sm group">
-                <div class="flex justify-between items-center mb-4">
-                    <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">Lesson 03</span>
-                    <i class="fa-solid fa-play text-primary"></i>
-                </div>
-                <h3 class="font-bold text-white text-xl mb-4">දත්ත හැසිරවීම</h3>
-                <a href="https://youtu.be/0gm_JAMc_iQ" target="_blank" class="w-full block py-3 text-center rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-bold hover:opacity-90 transition">
-                    Watch Recording
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Mobile App Download Banner -->
-    <section class="py-20 px-4 max-w-7xl mx-auto">
-        <div class="rounded-2xl-custom bg-gradient-to-r from-slate-900 via-slate-900 to-slate-800 border border-slate-700 p-8 md:p-14 grid grid-cols-1 md:grid-cols-2 gap-10 items-center shadow-2xl relative overflow-hidden">
-            <div class="space-y-6 z-10">
-                <span class="px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-bold uppercase tracking-wider">Mobile App Available</span>
-                <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight">LMS Mobile App එක Install කරගන්න</h2>
-                <p class="text-slate-300">ඔබගේ Mobile Phone එකට පහසුවෙන්ම App එක Install කරගෙන ඕනෑම තැනක සිට ඉගෙන ගන්න.</p>
-                <div>
-                    <button class="px-8 py-4 rounded-2xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold shadow-lg shadow-primary/20 hover:scale-105 transition"><i class="fa-solid fa-download me-2"></i> Install Now</button>
-                </div>
-            </div>
-            <div class="flex justify-center z-10">
-                <div class="w-20 h-20 md:w-32 md:h-32 rounded-3xl bg-primary/10 border border-primary/30 text-primary flex items-center justify-center text-4xl md:text-6xl shadow-2xl">
-                    <i class="fa-solid fa-mobile-screen-button"></i>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Social / Contact Section -->
-    <section id="contact" class="py-20 px-4 max-w-7xl mx-auto text-center">
-        <div class="max-w-2xl mx-auto mb-12">
-            <h2 class="text-3xl md:text-4xl font-extrabold text-white">අප හා සම්බන්ධ වන්න</h2>
-            <p class="text-slate-400 mt-2">පහත Social Media මඟින් සෘජුවම ගුරුතුමා හා සම්බන්ධ විය හැක.</p>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-            <a href="https://wa.me/94776653500" target="_blank" class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-green-500/50 transition">
-                <i class="fa-brands fa-whatsapp text-3xl text-green-400"></i>
-                <span class="text-sm font-bold text-white">WhatsApp</span>
-            </a>
-            <a href="https://www.facebook.com/kalpa.malinda" target="_blank" class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-blue-500/50 transition">
-                <i class="fa-brands fa-facebook text-3xl text-blue-400"></i>
-                <span class="text-sm font-bold text-white">Facebook</span>
-            </a>
-            <a href="https://youtube.com/@k.malinda_sir" target="_blank" class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-red-500/50 transition">
-                <i class="fa-brands fa-youtube text-3xl text-red-500"></i>
-                <span class="text-sm font-bold text-white">YouTube</span>
-            </a>
-            <a href="https://www.tiktok.com/@maths_with_malinda.sir" target="_blank" class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-pink-500/50 transition">
-                <i class="fa-brands fa-tiktok text-3xl text-pink-400"></i>
-                <span class="text-sm font-bold text-white">TikTok</span>
-            </a>
-            <a href="https://www.instagram.com/k_malinda13" target="_blank" class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-purple-500/50 transition">
-                <i class="fa-brands fa-instagram text-3xl text-purple-400"></i>
-                <span class="text-sm font-bold text-white">Instagram</span>
-            </a>
-        </div>
-    </section>
+            <div id="socialGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4 reveal"></div>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-950 border-t border-slate-800 text-slate-400 py-10 px-4 text-center text-sm">
-        <p>© 2026 ආදරණීය ගණිතය පන්තිය. All rights reserved.</p>
+    <footer class="bg-slate-950 border-t border-slate-800/90 text-slate-400 py-10 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-center sm:text-left">
+            <p>© <span id="footerYear">2026</span> ආද❤️ණීය ගණිතය පන්තිය. All rights reserved.</p>
+            <div id="footerLinks" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs"></div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-6 pt-3 border-t border-slate-900/80 flex justify-center">
+            <a href="admin1.html" class="text-[10px] text-slate-600 hover:text-slate-400 transition tracking-wide">
+                Admin Panel
+            </a>
+        </div>
     </footer>
 
     <!-- Mobile Bottom Navigation Bar -->
-    <div class="md:hidden fixed bottom-4 left-4 right-4 z-50">
-        <div class="glass-nav rounded-2xl-custom px-4 py-3 shadow-2xl flex items-center justify-between border border-slate-800">
-            <a href="#home" class="flex flex-col items-center text-primary text-xs font-bold gap-0.5">
-                <i class="fa-solid fa-house text-base"></i>
-                <span>Home</span>
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 px-2.5 pt-1 mobile-bottom-wrap pointer-events-none">
+        <div class="glass-nav rounded-2xl-custom px-1.5 py-2 shadow-2xl flex items-center justify-between border border-slate-800 pointer-events-auto gap-0.5">
+            <a href="#home" data-mobile="home" class="mobile-nav-item active-mobile flex-1 min-w-0 flex flex-col items-center justify-center text-slate-400 text-[10px] font-bold gap-0.5 py-1 rounded-xl">
+                <i class="fa-solid fa-house text-sm"></i>
+                <span class="truncate max-w-full">Home</span>
             </a>
-            <a href="#about" class="flex flex-col items-center text-slate-400 text-xs font-medium gap-0.5">
-                <i class="fa-solid fa-user text-base"></i>
-                <span>About</span>
+            <a href="#timetable" data-mobile="timetable" class="mobile-nav-item flex-1 min-w-0 flex flex-col items-center justify-center text-slate-400 text-[10px] font-medium gap-0.5 py-1 rounded-xl">
+                <i class="fa-solid fa-calendar-days text-sm"></i>
+                <span class="truncate max-w-full">Timetable</span>
             </a>
-            <a href="#features" class="flex flex-col items-center text-slate-400 text-xs font-medium gap-0.5">
-                <i class="fa-solid fa-layer-group text-base"></i>
-                <span>Service</span>
+            <a href="#videos" data-mobile="videos" class="mobile-nav-item flex-1 min-w-0 flex flex-col items-center justify-center text-slate-400 text-[10px] font-medium gap-0.5 py-1 rounded-xl">
+                <i class="fa-solid fa-circle-play text-sm"></i>
+                <span class="truncate max-w-full">Lessons</span>
             </a>
-            <a href="#videos" class="flex flex-col items-center text-slate-400 text-xs font-medium gap-0.5">
-                <i class="fa-solid fa-circle-play text-base"></i>
-                <span>Recordings</span>
-            </a>
-            <a href="#contact" class="flex flex-col items-center text-slate-400 text-xs font-medium gap-0.5">
-                <i class="fa-solid fa-envelope text-base"></i>
-                <span>Contact</span>
+            <button type="button" id="mobileLoginBtn" class="flex-1 min-w-0 flex flex-col items-center justify-center text-primary text-[10px] font-extrabold gap-0.5 py-1 rounded-xl">
+                <i class="fa-solid fa-right-to-bracket text-sm"></i>
+                <span class="truncate max-w-full">Login</span>
+            </button>
+            <a href="#contact" data-mobile="contact" class="mobile-nav-item flex-1 min-w-0 flex flex-col items-center justify-center text-slate-400 text-[10px] font-medium gap-0.5 py-1 rounded-xl">
+                <i class="fa-solid fa-envelope text-sm"></i>
+                <span class="truncate max-w-full">Contact</span>
             </a>
         </div>
     </div>
 
+    <!-- IMAGE LIGHTBOX MODAL (For Portfolio & Testimonials Zoom) -->
+    <div id="imageLightboxModal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="relative max-w-3xl w-full flex flex-col items-center">
+            <button type="button" id="closeLightboxBtn" aria-label="Close Preview" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 text-white hover:text-primary flex items-center justify-center mb-3 self-end">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightboxPreviewImg" src="" alt="Preview" class="max-h-[78dvh] w-auto max-w-full rounded-2xl border border-slate-700 shadow-2xl object-contain bg-slate-900" />
+            <p id="lightboxPreviewCaption" class="text-xs sm:text-sm font-bold text-slate-300 mt-3 text-center"></p>
+        </div>
+    </div>
+
+    <!-- STUDENT & STAFF LOGIN MODAL -->
+    <div id="loginModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md overflow-y-auto">
+        <div class="glass-card w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl-custom p-5 sm:p-8 border border-slate-700 shadow-2xl relative my-auto">
+            <button type="button" id="closeLoginModal" aria-label="Close Login Modal" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center absolute top-4 right-4 sm:top-5 sm:right-5">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6 pr-6">
+                <div class="w-12 h-12 rounded-2xl bg-primary/15 text-primary flex items-center justify-center text-xl mx-auto mb-3">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white">Portal Log In</h3>
+                <p class="text-xs text-slate-400 mt-1">ඔබගේ ID සහ Passcode ඇතුළත් කර පිවිසෙන්න</p>
+            </div>
+
+            <form id="firebaseLoginForm" class="space-y-4">
+                <div>
+                    <label for="loginStudentName" class="block text-xs font-bold text-slate-300 mb-1.5">Name (Optional for ID Login)</label>
+                    <input type="text" id="loginStudentName" placeholder="ඔබගේ නම" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary" />
+                </div>
+
+                <div>
+                    <label for="loginStudentId" class="block text-xs font-bold text-slate-300 mb-1.5">Student / Staff ID</label>
+                    <input type="text" id="loginStudentId" required placeholder="උදා: STU001 හෝ STAFF01" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary" />
+                </div>
+
+                <div>
+                    <label for="loginPasscode" class="block text-xs font-bold text-slate-300 mb-1.5">Passcode</label>
+                    <input type="password" id="loginPasscode" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary" />
+                </div>
+
+                <p id="loginErrorMsg" class="hidden text-xs font-semibold text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2"></p>
+
+                <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-sm shadow-lg shadow-primary/20 hover:opacity-95 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Log In</span>
+                </button>
+            </form>
+
+            <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between gap-2 text-xs text-slate-400">
+                <span>අලුත් ශිෂ්‍යයෙක්ද?</span>
+                <a id="registerFormLink" href="https://forms.gle/DhSjAM4CR2kmM5ur9" target="_blank" class="text-primary font-bold hover:underline shrink-0">Register Here →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA INSTALL MODAL -->
+    <div id="pwaModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md overflow-y-auto">
+        <div class="glass-card w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl-custom p-5 sm:p-8 border border-slate-700 shadow-2xl relative text-center my-auto">
+            <button type="button" id="closePwaModal" aria-label="Close PWA Modal" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center absolute top-4 right-4 sm:top-5 sm:right-5">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <img src="pic2.jpg" alt="App Icon" class="w-20 h-20 rounded-2xl object-cover mx-auto mb-3 border border-primary/40 shadow-lg" />
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">WebMaths LMS App</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-5">ආදරණීය ගණිතය පන්තිය - K. Malinda Sri Athugalpura</p>
+
+            <div class="text-left text-xs text-slate-300 bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-2 mb-6">
+                <p><i class="fa-solid fa-circle-check text-primary me-2"></i> Fast loading & smooth experience</p>
+                <p><i class="fa-solid fa-circle-check text-primary me-2"></i> Phone එකේ Home Screen එකෙන් සෘජුවම පන්ති වලට පිවිසිය හැක</p>
+            </div>
+
+            <button type="button" id="confirmPwaInstallBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-sm shadow-lg shadow-primary/20">
+                Install App Now
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let __secLocked = false;
+        let __liveContentRef = null;
+
+        function buildFakeDecodedStream() {
+            const blocks = [
+                "0x7A4F91C0::DECODE_FAULT//STREAM_POISONED::#991A_ERR",
+                "4E1B88D2::CRC_CHECK_FAILED::[DECOY_FRAME_0xFF00]",
+                "C290E5A7::BAD_TOKEN_MAP::STREAM_SCRAMBLED_904",
+                "88F3109E::NULL_POINTER_DECODE::0xDEAD0000BEEF"
+            ];
+            let res = "";
+            for (let i = 0; i < 6; i++) {
+                const token = Math.random().toString(16).slice(2, 10).toUpperCase();
+                res += `${blocks[i % blocks.length]}_${token} • `;
+            }
+            return res.slice(0, -3);
+        }
+
+        function lockAndDecodeFakeView() {
+            if (__secLocked) return;
+            __secLocked = true;
+
+            try {
+                if (__liveContentRef && typeof __liveContentRef.off === "function") {
+                    __liveContentRef.off();
+                }
+            } catch (_) {}
+
+            try {
+                window.DEFAULT_SITE_CONTENT = null;
+            } catch (_) {}
+
+            const mainEl = document.getElementById("mainPortalContainer");
+            if (mainEl) {
+                mainEl.innerHTML = `
+                    <section class="pt-32 pb-20 px-4 max-w-5xl mx-auto">
+                        <div class="glass-card rounded-2xl-custom p-6 sm:p-10 font-mono text-xs sm:text-sm text-amber-300 space-y-4 break-all">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                                <span class="font-bold text-red-400">[STREAM_DECODE_0x00F2FE]</span>
+                                <span class="text-slate-500">INTEGRITY: POISONED</span>
+                            </div>
+                            <p class="leading-relaxed text-slate-300">${buildFakeDecodedStream()}</p>
+                            <p class="leading-relaxed text-cyan-300/80">${buildFakeDecodedStream()}</p>
+                            <p class="text-[11px] text-slate-500 pt-2">
+                                Decoy decode buffer active. Refresh page to restore session.
+                            </p>
+                        </div>
+                    </section>
+                `;
+            }
+        }
+
+        document.addEventListener("contextmenu", (e) => {
+            e.preventDefault();
+            lockAndDecodeFakeView();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            const k = (e.key || "").toLowerCase();
+            if (
+                e.key === "F12" ||
+                (e.ctrlKey && e.shiftKey && ["i", "j", "c", "k"].includes(k)) ||
+                (e.ctrlKey && ["u", "s"].includes(k)) ||
+                (e.metaKey && e.altKey && ["i", "j", "c"].includes(k))
+            ) {
+                e.preventDefault();
+                e.stopPropagation();
+                lockAndDecodeFakeView();
+                return false;
+            }
+        }, true);
+
+        setInterval(() => {
+            const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+            if (isTouchDevice) return;
+            const dw = Math.abs(window.outerWidth - window.innerWidth) > 160;
+            const dh = Math.abs(window.outerHeight - window.innerHeight) > 160;
+            if (dw || dh) {
+                lockAndDecodeFakeView();
+            }
+        }, 1200);
+
+        function deepClone(obj) {
+            if (typeof structuredClone === "function") {
+                return structuredClone(obj);
+            }
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        function xEnc(str) {
+            const key = 0x5A;
+            return Array.from(String(str || ""))
+                .map((ch) => ((ch.charCodeAt(0) ^ key) & 0xff).toString(16).padStart(2, "0"))
+                .join("");
+        }
+
+        function xDec(hex) {
+            if (!hex || typeof hex !== "string") return "";
+            const key = 0x5A;
+            let out = "";
+            for (let i = 0; i < hex.length; i += 2) {
+                const byte = parseInt(hex.slice(i, i + 2), 16);
+                if (!Number.isNaN(byte)) {
+                    out += String.fromCharCode((byte ^ key) & 0xff);
+                }
+            }
+            return out;
+        }
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBkC75ZGm1iXXYdKR8lDNIP_l27RR5b8fM",
+            authDomain: "mathswithmalindasirweb.firebaseapp.com",
+            databaseURL: "https://mathswithmalindasirweb-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "mathswithmalindasirweb",
+            storageBucket: "mathswithmalindasirweb.firebasestorage.app",
+            messagingSenderId: "806771086827",
+            appId: "1:806771086827:web:55978c72cac010a3d935ae"
+        };
+
+        let db = null;
+        try {
+            if (typeof firebase !== "undefined") {
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(FIREBASE_CONFIG);
+                }
+                db = firebase.database();
+            }
+        } catch (err) {
+            console.error("Firebase init error:", err);
+        }
+
+        const DEFAULT_SITE_CONTENT = {
+            year: 2026,
+            registerUrl: "https://forms.gle/DhSjAM4CR2kmM5ur9",
+            timetable: {
+                badge: "Class Schedule",
+                heading: "පන්ති කාලසටහන",
+                subheading: "ආයතනය තෝරා අදාළ ශ්‍රේණියේ දිනය සහ වේලාව පහසුවෙන් බලාගන්න",
+                institutes: [
+                    {
+                        id: "the-tutor",
+                        name: "The Tutor",
+                        location: "කුරුණෑගල",
+                        classes: [
+                            { grade: "6 ශ්‍රේණිය", day: "බ්‍රහස්.", time: "ප.ව. 2.30 - 4.30" },
+                            { grade: "7 ශ්‍රේණිය", day: "සෙන.", time: "ප.ව. 3.30 - 5.30" },
+                            { grade: "8 ශ්‍රේණිය", day: "සෙන.", time: "පෙ.ව. 10.30 - 12.30" },
+                            { grade: "9 ශ්‍රේණිය", day: "අඟ.", time: "ප.ව. 2.30 - 4.30" },
+                            { grade: "10 ශ්‍රේණිය", day: "සෙන.", time: "ප.ව. 1.00 - 3.30" },
+                            { grade: "11 ශ්‍රේණිය", day: "සෙන.", time: "පෙ.ව. 8.00 - 11.30" }
+                        ]
+                    },
+                    {
+                        id: "miracle-way",
+                        name: "මිරකල් වේ ඇකඩමි",
+                        location: "ඉබ්බාගමුව",
+                        classes: [
+                            { grade: "6 ශ්‍රේණිය", day: "ඉරිදා", time: "ප.ව. 4.30 - 6.30" },
+                            { grade: "9 ශ්‍රේණිය", day: "ඉරිදා", time: "ප.ව. 2.30 - 4.30" },
+                            { grade: "10 ශ්‍රේණිය", day: "ඉරිදා", time: "ප.ව. 12.30 - 2.30" },
+                            { grade: "11 ශ්‍රේණිය", day: "ඉරිදා", time: "පෙ.ව. 10.30 - 12.30" }
+                        ]
+                    },
+                    {
+                        id: "hope-institute",
+                        name: "HOPE Education",
+                        location: "කුරුණෑගල",
+                        classes: [
+                            { grade: "6 ශ්‍රේණිය", day: "සෙන.", time: "පෙ.ව. 6.00 - 8.00" },
+                            { grade: "7 ශ්‍රේණිය", day: "බදාදා", time: "ප.ව. 2.30 - 4.30" },
+                            { grade: "8 ශ්‍රේණිය", day: "සඳුදා", time: "ප.ව. 2.30 - 4.30" }
+                        ]
+                    },
+                    {
+                        id: "nimthera",
+                        name: "නිම්තෙර ආයතනය",
+                        location: "කිරිවවුල",
+                        classes: [
+                            { grade: "6 ශ්‍රේණිය", day: "අඟ.", time: "ප.ව. 5.30 - 7.30" },
+                            { grade: "7 ශ්‍රේණිය", day: "සඳුදා", time: "ප.ව. 6.00 - 8.00" },
+                            { grade: "8 ශ්‍රේණිය", day: "අඟ.", time: "ප.ව. 7.00 - 9.30" },
+                            { grade: "9 ශ්‍රේණිය", day: "බදාදා", time: "ප.ව. 5.15 - 7.15" },
+                            { grade: "10 ශ්‍රේණිය", day: "බදාදා", time: "ප.ව. 7.15 - 9.30" }
+                        ]
+                    },
+                    {
+                        id: "aps-institute",
+                        name: "APS ආයතනය",
+                        location: "කුරුණෑගල",
+                        classes: [
+                            { grade: "6 ශ්‍රේණිය", day: "සිකු.", time: "ප.ව. 3.00 - 5.00" },
+                            { grade: "7 ශ්‍රේණිය", day: "සිකු.", time: "ප.ව. 5.00 - 7.00" },
+                            { grade: "9 ශ්‍රේණිය", day: "සිකු.", time: "ප.ව. 7.00 - 9.00" }
+                        ]
+                    }
+                ]
+            },
+            services: {
+                badge: "Services & Facilities",
+                heading: "අපගේ විශේෂාංග හා සේවාවන්",
+                subheading: "ඔබගේ ඉගෙනුම් කටයුතු පහසු සහ සාර්ථක කරන පහසුකම් හා සම්මන්ත්‍රණ",
+                features: [
+                    { title: "Recordings", description: "මගහැරුණු හෝ නැවත නැරඹීමට අවශ්‍ය පාඩම් ඕනෑම වෙලාවක පහසුවෙන් නරඹන්න.", linkText: "නරඹන්න", linkUrl: "#videos", icon: "fa-solid fa-circle-play", accent: "primary" },
+                    { title: "24/7 Support", description: "ගණිත ගැටලු සහ තාක්ෂණික සහය ඕනෑම වෙලාවක සෘජුවම ලබාගන්න.", linkText: "විමසන්න", linkUrl: "#contact", icon: "fa-solid fa-headset", accent: "secondary" },
+                    { title: "Paper Classes", description: "ප්‍රශ්න පත්‍ර සාකච්ඡා සහ විභාග සඳහා විශේෂ පුහුණුව හා විශ්ලේෂණය.", linkText: "සම්බන්ධ වන්න", linkUrl: "#contact", icon: "fa-solid fa-file-pen", accent: "amber" },
+                    { title: "Live Zoom Classes", description: "සජීවීව පන්ති සමඟ සම්බන්ධ වී ප්‍රශ්න යොමු කරමින් ඉගෙන ගන්න.", linkText: "Portal Login", linkUrl: "#login", icon: "fa-solid fa-video", accent: "blue" }
+                ],
+                seminars: [
+                    { tag: "Seminars", title: "ශිෂ්‍යත්ව උපකාරක සම්මන්ත්‍රණ", description: "තිනෙත අධ්‍යාපන සත්කාරය යටතේ පැවැත්වූ පාසල් සම්මන්ත්‍රණ ඡායාරූප එකතුව.", hasThinethaGallery: true },
+                    { tag: "O/L Excellence", title: "අ.පො.ස (සා.පෙළ) ගණිතය උපකාරක සම්මන්ත්‍රණ", description: "සා.පෙළ ගණිතය සඳහා විශේෂ පුනරීක්ෂණ හා ප්‍රශ්න පත්‍ර සම්මන්ත්‍රණ.", hasThinethaGallery: false }
+                ],
+                thinethaBadge: "Scholarship Seminars",
+                thinethaTitle: "තිනෙත අධ්‍යාපන සත්කාරය",
+                thinethaSchools: [
+                    {
+                        schoolName: "සදුන්අරණ ප්‍රාථම්ක විද්‍යාලය",
+                        images: ["s1.jpg", "s2.jpg", "s3.jpg", "s4.jpg", "s5.jpg", "s6.jpg"]
+                    },
+                    {
+                        schoolName: "කු/මහින්ද විද්‍යාලය",
+                        images: ["22mc1.jpg", "22mc2.jpg", "22mc3.jpg", "22mc4.jpg", "22mc5.jpg", "22mc6.jpg"]
+                    }
+                ]
+            },
+            about: {
+                badge: "About Tutor",
+                heading: "ගුරුතුමා පිළිබඳ විස්තර",
+                nameCard: "K. Malinda Sri Athugalpura",
+                qualification: "B.Sc. Eng (Civil - Open University) • Mathematics Tutor",
+                badgeImage: "pic1.jpg",
+                mottoTop: "I AM NOT DESIGNED TO COME 2nd OR 3rd",
+                mottoBottom: "I AM DESIGNED TO WIN",
+                stats: [
+                    { value: "7+", label: "Years (A,B,C)" },
+                    { value: "A,B,C", label: "O/L Passes" },
+                    { value: "24/7", label: "Guidance" }
+                ],
+                paragraphs: [
+                    "ඇතුගල් පුරවරයේ ආදී වීර සිහලුන්ට නැදෑකම් කියන මහින්ද විදයාලයේ සා.යෙළ දක්වා අකුරු කර උ.පෙළ ගණිත අංශය හැදැරීම සඳහා ශ්‍රීමත් ජෝන් කොතලාවල මහ විදයාලයට ඇතුල් විය. පාසල් අවධියේ දී කාර්යශූර බව සහ කථිකත්වය තුලින්ද අන්‍යකුත් ක්‍රීඩා කුසලතා වලින්ද සමස්ත ලංකා ජයග්‍රහණ පාසල් මතාවට හිමි කර දී ඇත.",
+                    "ඔහු ශ්‍රී ලංකා යෞවන පාර්ලිමේන්තුවේ ආණ්ඩු පක්ෂයේ ප්‍රධාන සංවිධායක ධුරය මෙන්ම ලෝක තරුණ සමුළුව හා පොදුරාජ්‍ය මණ්ඩලීය තරුණ සමුළුවද නියෝජනය කරමින් යොවුන් වියේදී ලැබිය හැකි ඉතා අනගි අවස්ථාවන් ඔහු හිමි කර ගෙන ඇත. එමෙන්ම 2017 වසරේ මැලේසියාවේ පැවති “අන්තර් ජාතික සංඛ්‍යාත්මක විද්‍යා තාක්ෂණික සමුළුවටද” සහභාගි වූ අතර ප්‍රදේශයේ ජනප්‍රිය පාසල් දෙකක අතිරේක ගණිත ගුරුවරයකු ලෙසද කටයුතු කර ඇත.",
+                    "ගණිත අංශයේ උසස් පෙළ සමත් වී ශ්‍රී ලංකා විවෘත විශ්ව විද්‍යාලයේ සිවිල් ඉංජිනේරු උපාධිය නිමවා මෑත කාලයේ ගණිතයේ නව ක්‍රමවේද සොයමින් පොතටපතට පමණක් සීමා නොවූ අධ්‍යාපන රටාවක් තුලින් ගණිතයෙන් විශිෂ්ඨ ප්‍රතිඵල බිහි කරමින් සිටී. මොහු 2017, 2018, 2019, 2020, 2021, 2022, 2023 අ.පො.ස සා/පෙළ විභාගයේ A, B, C සාමාර්ථ පමණක් දරුවන්ට හිමිකර දුන් කුරුණෑගල නගරයේ එකම ඇදුරුතුමා ඔහු විය."
+                ],
+                highlights: [
+                    "කුරුණෑගල A,B,C ප්‍රතිඵල ඉතිහාසය",
+                    "B.Sc. Civil Engineering (OUSL)",
+                    "තිනෙත අධ්‍යාපන සත්කාරය"
+                ]
+            },
+            recordings: {
+                badge: "Class Recordings",
+                heading: "පාඩම් Recordings",
+                subheading: "ඔබට අවශ්‍ය පාඩම තෝරාගෙන නැරඹීම ආරම්භ කරන්න.",
+                items: [
+                    { id: "D1", code: "Lesson 01", title: "දිග මැනීම්", tag: "Grade 06", image: "", url: "https://youtu.be/OOajTAVGPmw" },
+                    { id: "D2", code: "Lesson 02", title: "භාග", tag: "Grade 06", image: "", url: "https://youtu.be/4Tcq6-KfE0M" },
+                    { id: "D3", code: "Lesson 03", title: "දත්ත හැසිරවීම", tag: "Grade 06", image: "", url: "https://youtu.be/0gm_JAMc_iQ" },
+                    { id: "D4", code: "Lesson 04", title: "කාලය", tag: "Grade 06", image: "", url: "https://youtu.be/Fk4DvqR9B6U" },
+                    { id: "D5", code: "Lesson 05", title: "සංඛ්‍යා රටා", tag: "Grade 06", image: "", url: "https://youtu.be/NleY8SxUOhs" },
+                    { id: "D6", code: "Lesson 06", title: "ඝන වස්තු හා හැඩතල", tag: "Grade 06", image: "", url: "https://youtu.be/zfw4OCg7OmM" }
+                ]
+            },
+            featuredVideos: {
+                heading: "Featured Videos",
+                subheading: "You can get more thing from this",
+                items: [
+                    { title: "Featured Video 01", url: "https://www.youtube.com/embed/cusD1hJqK-o?si=4LCDk9WA0HlxdkW4" },
+                    { title: "Featured Video 02", url: "https://www.youtube.com/embed/YkqibyIWfis?si=dHJQtQZfEaz9D9ky" },
+                    { title: "Featured Video 03", url: "https://www.youtube.com/embed/d7wWL38jP4g" }
+                ]
+            },
+            portfolio: {
+                badge: "Gallery & Institutes",
+                heading: "Portfolio",
+                tagline: "I AM NOT DESIGNED TO COME 2nd OR 3rd I AM DESIGNED TO WIN",
+                items: []
+            },
+            testimonials: {
+                badge: "TESTIMONIAL",
+                heading: "අපගේ පන්තිය හා ඉගැන්වීමේ රටාව පිළිබඳව සිසුන් දැක්වූ අදහස්",
+                subheading: "පින්තූරය මත Click කර විශාල කර පැහැදිලිව නැරඹිය හැක",
+                items: []
+            },
+            institutes: {
+                heading: "Institutes",
+                subheading: "Welcome to one of the leading Mathematics tuition institutes, where excellence meets experience.",
+                items: [
+                    { name: "Institute 1", image: "in1.jpg", url: "#contact" },
+                    { name: "Institute 2", image: "in2.jpg", url: "#contact" },
+                    { name: "Institute 3", image: "in4.jpg", url: "#contact" }
+                ]
+            },
+            contact: {
+                badge: "Contact",
+                heading: "අප හා සම්බන්ධ වන්න",
+                subheading: "Let's work together! පහත Social Media මඟින් සෘජුවම ගුරුතුමා හා සම්බන්ධ විය හැක.",
+                socials: [
+                    { name: "WhatsApp", url: "https://wa.link/6s1jej", icon: "fa-brands fa-whatsapp", image: "" },
+                    { name: "Facebook", url: "https://www.facebook.com/kalpa.malinda?mibextid=ZbWKwL", icon: "fa-brands fa-facebook", image: "" },
+                    { name: "YouTube", url: "https://youtube.com/@k.malinda_sir?si=yfG-OJ4iQkATD3ym", icon: "fa-brands fa-youtube", image: "" },
+                    { name: "TikTok", url: "https://www.tiktok.com/@maths_with_malinda.sir?_t=ZS-8vMJFZhkEJW&_r=1", icon: "fa-brands fa-tiktok", image: "" },
+                    { name: "Instagram", url: "https://www.instagram.com/k_malinda13?igsh=MTA2dTBuNml3MDltNQ==", icon: "fa-brands fa-instagram", image: "" }
+                ]
+            }
+        };
+
+        let activeSiteContent = deepClone(DEFAULT_SITE_CONTENT);
+        let activeTimetableIndex = 0;
+        let activePortfolioPage = 0;
+        let activeTestimonialIndex = 0;
+        let portfolioAutoTimer = null;
+        let testimonialAutoTimer = null;
+
+        function toArray(val) {
+            if (!val) return [];
+            if (Array.isArray(val)) return val.filter(Boolean);
+            return Object.values(val).filter(Boolean);
+        }
+
+        function normalizeContent(raw) {
+            const base = deepClone(DEFAULT_SITE_CONTENT);
+            if (!raw || typeof raw !== "object") return base;
+
+            const normalizedTimetableInstitutes = raw.timetable && raw.timetable.institutes
+                ? toArray(raw.timetable.institutes).map((inst) => ({
+                    ...inst,
+                    classes: toArray(inst.classes)
+                }))
+                : base.timetable.institutes;
+
+            return {
+                ...base,
+                ...raw,
+                timetable: {
+                    ...base.timetable,
+                    ...(raw.timetable || {}),
+                    institutes: normalizedTimetableInstitutes
+                },
+                services: {
+                    ...base.services,
+                    ...(raw.services || {}),
+                    features: raw.services && raw.services.features ? toArray(raw.services.features) : base.services.features,
+                    seminars: raw.services && raw.services.seminars ? toArray(raw.services.seminars) : base.services.seminars,
+                    thinethaSchools: raw.services && raw.services.thinethaSchools
+                        ? toArray(raw.services.thinethaSchools).map((sc) => ({
+                            ...sc,
+                            images: toArray(sc.images)
+                        }))
+                        : base.services.thinethaSchools
+                },
+                about: {
+                    ...base.about,
+                    ...(raw.about || {}),
+                    stats: raw.about && raw.about.stats ? toArray(raw.about.stats) : base.about.stats,
+                    paragraphs: raw.about && raw.about.paragraphs ? toArray(raw.about.paragraphs) : base.about.paragraphs,
+                    highlights: raw.about && raw.about.highlights ? toArray(raw.about.highlights) : base.about.highlights
+                },
+                recordings: {
+                    ...base.recordings,
+                    ...(raw.recordings || {}),
+                    items: raw.recordings && raw.recordings.items ? toArray(raw.recordings.items) : base.recordings.items
+                },
+                featuredVideos: {
+                    ...base.featuredVideos,
+                    ...(raw.featuredVideos || {}),
+                    items: raw.featuredVideos && raw.featuredVideos.items ? toArray(raw.featuredVideos.items) : base.featuredVideos.items
+                },
+                portfolio: {
+                    ...base.portfolio,
+                    ...(raw.portfolio || {}),
+                    items: raw.portfolio && raw.portfolio.items !== undefined ? toArray(raw.portfolio.items) : base.portfolio.items
+                },
+                testimonials: {
+                    ...base.testimonials,
+                    ...(raw.testimonials || {}),
+                    items: raw.testimonials && raw.testimonials.items !== undefined ? toArray(raw.testimonials.items) : base.testimonials.items
+                },
+                institutes: {
+                    ...base.institutes,
+                    ...(raw.institutes || {}),
+                    items: raw.institutes && raw.institutes.items ? toArray(raw.institutes.items) : base.institutes.items
+                },
+                contact: {
+                    ...base.contact,
+                    ...(raw.contact || {}),
+                    socials: raw.contact && raw.contact.socials ? toArray(raw.contact.socials) : base.contact.socials
+                }
+            };
+        }
+
+        // Lightbox Preview Helper
+        const lightboxModal = document.getElementById("imageLightboxModal");
+        const lightboxImg = document.getElementById("lightboxPreviewImg");
+        const lightboxCaption = document.getElementById("lightboxPreviewCaption");
+
+        function openLightbox(imgSrc, captionText = "") {
+            if (__secLocked || !imgSrc) return;
+            lightboxImg.src = imgSrc;
+            lightboxCaption.textContent = captionText || "";
+            toggleModal(lightboxModal, true);
+        }
+
+        document.getElementById("closeLightboxBtn").addEventListener("click", () => toggleModal(lightboxModal, false));
+        lightboxModal.addEventListener("click", (e) => {
+            if (e.target === lightboxModal) toggleModal(lightboxModal, false);
+        });
+
+        // 0. Render Compact Animated Timetable
+        function renderTimetable() {
+            if (__secLocked) return;
+            const tt = activeSiteContent.timetable || DEFAULT_SITE_CONTENT.timetable;
+            document.getElementById("timetableBadge").innerHTML = `<i class="fa-solid fa-clock"></i> ${tt.badge || "Class Schedule"}`;
+            document.getElementById("timetableHeading").textContent = tt.heading || "පන්ති කාලසටහන";
+            document.getElementById("timetableSubheading").textContent = tt.subheading || "";
+
+            const institutes = tt.institutes || [];
+            const tabsEl = document.getElementById("timetableTabs");
+            const cardsGrid = document.getElementById("timetableCardsGrid");
+            const titleEl = document.getElementById("selectedInstituteTitle");
+            const subEl = document.getElementById("selectedInstituteSub");
+
+            if (institutes.length === 0) {
+                tabsEl.innerHTML = "";
+                titleEl.textContent = "කාලසටහන් යාවත්කාලීන වෙමින් පවතී";
+                subEl.textContent = "";
+                cardsGrid.innerHTML = `<div class="col-span-full text-center text-xs sm:text-sm text-slate-400 py-6">Admin Panel හරහා කාලසටහන් එක් කළ පසු මෙහි දිස්වේ.</div>`;
+                return;
+            }
+
+            if (activeTimetableIndex >= institutes.length) {
+                activeTimetableIndex = 0;
+            }
+
+            tabsEl.innerHTML = institutes
+                .map((inst, idx) => {
+                    const isActive = idx === activeTimetableIndex;
+                    return `
+                        <button type="button" data-tt-idx="${idx}" class="tt-tab-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 flex items-center gap-2 shrink-0 ${
+                            isActive
+                                ? "bg-gradient-to-r from-primary to-secondary text-black shadow-lg shadow-primary/25 scale-[1.02]"
+                                : "bg-slate-900/90 border border-slate-800 text-slate-300 hover:border-primary/40 hover:text-white"
+                        }">
+                            <span>${inst.name}</span>
+                            ${inst.location ? `<span class="text-[10px] px-1.5 py-0.5 rounded-md ${isActive ? "bg-black/15 text-black font-extrabold" : "bg-slate-800 text-slate-400"}">${inst.location}</span>` : ""}
+                        </button>`;
+                })
+                .join("");
+
+            tabsEl.querySelectorAll(".tt-tab-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    activeTimetableIndex = Number(btn.getAttribute("data-tt-idx")) || 0;
+                    renderTimetable();
+                });
+            });
+
+            const currentInst = institutes[activeTimetableIndex];
+            titleEl.textContent = currentInst.name || "";
+            subEl.textContent = currentInst.location ? `📍 ${currentInst.location}` : "";
+
+            const classList = currentInst.classes || [];
+            if (classList.length === 0) {
+                cardsGrid.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-5">මෙම ආයතනය සඳහා පන්ති වේලාවන් ඇතුළත් කර නොමැත.</div>`;
+                return;
+            }
+
+            cardsGrid.innerHTML = classList
+                .map(
+                    (cls, i) => `
+                    <div style="animation-delay: ${i * 45}ms" class="tt-card-anim rounded-xl bg-slate-900/85 border border-slate-800/90 hover:border-primary/45 px-3.5 py-2.5 flex items-center justify-between gap-2.5 transition">
+                        <span class="px-2.5 py-1 rounded-lg bg-primary/15 border border-primary/25 text-primary font-extrabold text-xs whitespace-nowrap shrink-0">
+                            ${cls.grade || ""}
+                        </span>
+                        <div class="text-right min-w-0">
+                            <p class="text-xs sm:text-sm font-bold text-white truncate">
+                                <span class="text-secondary">${cls.day || ""}</span>
+                                <span class="text-slate-500 mx-1">•</span>
+                                <span>${cls.time || ""}</span>
+                            </p>
+                        </div>
+                    </div>`
+                )
+                .join("");
+        }
+
+        function getAccentClasses(accent) {
+            switch (accent) {
+                case "secondary":
+                    return { box: "bg-secondary/10 text-secondary group-hover:bg-secondary group-hover:text-black", link: "text-secondary" };
+                case "amber":
+                    return { box: "bg-amber-500/10 text-amber-400 group-hover:bg-amber-400 group-hover:text-black", link: "text-amber-400" };
+                case "blue":
+                    return { box: "bg-blue-500/10 text-blue-400 group-hover:bg-blue-400 group-hover:text-black", link: "text-blue-400" };
+                default:
+                    return { box: "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-black", link: "text-primary" };
+            }
+        }
+
+        const thinethaPanel = document.getElementById("thinethaPanel");
+        function setThinethaOpen(open) {
+            if (__secLocked) return;
+            thinethaPanel.classList.toggle("hidden", !open);
+            document.querySelectorAll(".thinetha-btn-label").forEach((el) => {
+                el.textContent = open ? "සඟවන්න" : "සම්මන්ත්‍රණ බලන්න";
+            });
+            if (open) thinethaPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        document.getElementById("closeThinethaBtn").addEventListener("click", () => setThinethaOpen(false));
+
+        function renderServices() {
+            if (__secLocked) return;
+            const s = activeSiteContent.services;
+            document.getElementById("servicesBadge").textContent = s.badge;
+            document.getElementById("servicesHeading").textContent = s.heading;
+            document.getElementById("servicesSubheading").textContent = s.subheading;
+            document.getElementById("thinethaBadge").textContent = s.thinethaBadge;
+            document.getElementById("thinethaTitle").textContent = s.thinethaTitle;
+
+            const featuresGrid = document.getElementById("featuresGrid");
+            featuresGrid.innerHTML = s.features
+                .map((f) => {
+                    const cls = getAccentClasses(f.accent);
+                    const iconHtml = f.image
+                        ? `<img src="${f.image}" alt="${f.title}" class="w-10 h-10 object-contain rounded-lg" />`
+                        : `<i class="${f.icon || "fa-solid fa-star"}"></i>`;
+                    const isLoginAction = f.linkUrl === "#login";
+                    const safeHref = isLoginAction ? "javascript:void(0)" : (f.linkUrl || "#contact");
+                    const encodedTarget = xEnc(safeHref);
+                    const actionAttr = isLoginAction
+                        ? `href="javascript:void(0)" data-action="login"`
+                        : `href="javascript:void(0)" data-sec-href="${encodedTarget}"`;
+
+                    return `
+                        <div class="glass-card p-6 sm:p-7 rounded-2xl-custom group flex flex-col justify-between min-w-0">
+                            <div>
+                                <div class="w-14 h-14 rounded-2xl ${cls.box} flex items-center justify-center text-2xl mb-5 transition">
+                                    ${iconHtml}
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-bold text-white mb-2">${f.title}</h3>
+                                <p class="text-sm text-slate-400 mb-5">${f.description}</p>
+                            </div>
+                            <a ${actionAttr} class="inline-flex items-center ${cls.link} font-bold text-sm gap-2">
+                                <span>${f.linkText || "බලන්න"}</span>
+                                <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                            </a>
+                        </div>`;
+                })
+                .join("");
+
+            featuresGrid.querySelectorAll('[data-action="login"]').forEach((btn) => {
+                btn.addEventListener("click", () => toggleModal(loginModal, true));
+            });
+
+            featuresGrid.querySelectorAll("[data-sec-href]").forEach((linkEl) => {
+                linkEl.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    const dest = xDec(linkEl.getAttribute("data-sec-href"));
+                    if (dest && dest.startsWith("#")) {
+                        const targetSec = document.querySelector(dest);
+                        if (targetSec) targetSec.scrollIntoView({ behavior: "smooth" });
+                    } else if (dest) {
+                        window.location.href = dest;
+                    }
+                });
+            });
+
+            const seminarsGrid = document.getElementById("seminarsGrid");
+            seminarsGrid.innerHTML = s.seminars
+                .map((sem, idx) => {
+                    const btnHtml = sem.hasThinethaGallery
+                        ? `<button type="button" data-thinetha-toggle="true" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-bold text-sm shrink-0 hover:opacity-90 transition">
+                               <span class="thinetha-btn-label">${thinethaPanel.classList.contains("hidden") ? "සම්මන්ත්‍රණ බලන්න" : "සඟවන්න"}</span>
+                           </button>`
+                        : `<div class="w-12 h-12 rounded-2xl bg-secondary/15 text-secondary flex items-center justify-center text-xl shrink-0">
+                               <i class="fa-solid fa-book-open-reader"></i>
+                           </div>`;
+
+                    return `
+                        <div class="glass-card p-6 sm:p-7 rounded-2xl-custom flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
+                            <div class="min-w-0">
+                                <span class="text-xs font-bold text-primary uppercase tracking-wider">${sem.tag || `Seminar ${idx + 1}`}</span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-white mt-1">${sem.title}</h3>
+                                <p class="text-xs sm:text-sm text-slate-400 mt-1">${sem.description}</p>
+                            </div>
+                            ${btnHtml}
+                        </div>`;
+                })
+                .join("");
+
+            seminarsGrid.querySelectorAll('[data-thinetha-toggle="true"]').forEach((btn) => {
+                btn.addEventListener("click", () => setThinethaOpen(thinethaPanel.classList.contains("hidden")));
+            });
+
+            const schoolsContainer = document.getElementById("thinethaSchoolsContainer");
+            schoolsContainer.innerHTML = s.thinethaSchools
+                .map(
+                    (school) => `
+                    <div>
+                        <h4 class="text-base sm:text-xl font-extrabold text-primary mb-4">${school.schoolName}</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                            ${(school.images || [])
+                                .map(
+                                    (imgUrl, i) => `
+                                <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-900">
+                                    <img src="${imgUrl}" alt="${school.schoolName} ${i + 1}" loading="lazy" class="w-full h-32 sm:h-40 object-cover hover:scale-105 transition duration-300" />
+                                </div>`
+                                )
+                                .join("")}
+                        </div>
+                    </div>`
+                )
+                .join("");
+        }
+
+        function renderAbout() {
+            if (__secLocked) return;
+            const a = activeSiteContent.about;
+            document.getElementById("aboutBadge").textContent = a.badge;
+            document.getElementById("aboutHeading").textContent = a.heading;
+            document.getElementById("aboutTutorNameCard").textContent = a.nameCard;
+            document.getElementById("aboutQualification").textContent = a.qualification;
+            document.getElementById("aboutBadgeImg").src = a.badgeImage || "pic1.jpg";
+            document.getElementById("aboutMottoTop").textContent = a.mottoTop;
+            document.getElementById("aboutMottoBottom").textContent = a.mottoBottom;
+
+            const statColors = ["text-primary", "text-secondary", "text-amber-400"];
+            document.getElementById("aboutStatsGrid").innerHTML = a.stats
+                .slice(0, 3)
+                .map(
+                    (st, i) => `
+                    <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-900/70 border border-slate-800 text-center min-w-0">
+                        <p class="text-base sm:text-xl font-extrabold ${statColors[i] || "text-primary"} truncate">${st.value}</p>
+                        <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">${st.label}</p>
+                    </div>`
+                )
+                .join("");
+
+            document.getElementById("aboutParagraphs").innerHTML = a.paragraphs
+                .map((pText) => `<p>${pText}</p>`)
+                .join("");
+
+            document.getElementById("aboutHighlights").innerHTML = (a.highlights || [])
+                .map(
+                    (h) => `
+                    <span class="px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-semibold text-primary">
+                        <i class="fa-solid fa-check me-1.5"></i>${h}
+                    </span>`
+                )
+                .join("");
+        }
+
+        function renderRecordings(filterText = "") {
+            if (__secLocked) return;
+            const r = activeSiteContent.recordings;
+            document.getElementById("recordingsBadge").textContent = r.badge;
+            document.getElementById("recordingsHeading").textContent = r.heading;
+            document.getElementById("recordingsSubheading").textContent = r.subheading;
+
+            const grid = document.getElementById("recordingsGrid");
+            const countBadge = document.getElementById("recordingsCountBadge");
+            const query = filterText.trim().toLowerCase();
+
+            const filtered = r.items.filter((item) => {
+                if (!item.url) return false;
+                return (
+                    (item.title || "").toLowerCase().includes(query) ||
+                    (item.code || "").toLowerCase().includes(query) ||
+                    (item.tag || "").toLowerCase().includes(query)
+                );
+            });
+
+            if (countBadge) {
+                countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? "Lesson" : "Lessons"}`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full rounded-2xl bg-slate-900/70 border border-slate-800/90 p-8 text-center text-slate-400 text-sm">
+                        "${filterText}" සඳහා ගැලපෙන පාඩමක් හමු නොවීය.
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered
+                .map(
+                    (item) => `
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-800/90 hover:border-primary/40 p-5 flex flex-col justify-between min-w-0 transition duration-300 hover:-translate-y-0.5 shadow-lg shadow-black/25">
+                        <div>
+                            ${item.image ? `<img src="${item.image}" alt="${item.title}" loading="lazy" class="w-full h-36 object-cover rounded-xl mb-4 border border-slate-800" />` : ""}
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[11px] font-bold tracking-wide">${item.code || "Lesson"}</span>
+                                ${item.tag ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-800/90 text-slate-300 text-[11px] font-semibold">${item.tag}</span>` : `<span class="w-7 h-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-xs"><i class="fa-solid fa-play"></i></span>`}
+                            </div>
+                            <h3 class="font-bold text-white text-base sm:text-lg leading-snug mb-5">${item.title}</h3>
+                        </div>
+                        <a href="javascript:void(0)" data-ext-url="${xEnc(item.url)}" class="rec-open-btn w-full py-2.5 px-4 text-center rounded-xl bg-slate-800/90 hover:bg-gradient-to-r hover:from-primary hover:to-secondary text-white hover:text-black border border-slate-700/80 hover:border-transparent font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle-play"></i>
+                            <span>Watch Recording</span>
+                        </a>
+                    </div>`
+                )
+                .join("");
+
+            grid.querySelectorAll(".rec-open-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    if (__secLocked) return;
+                    const targetUrl = xDec(btn.getAttribute("data-ext-url"));
+                    if (targetUrl) window.open(targetUrl, "_blank", "noopener,noreferrer");
+                });
+            });
+        }
+
+        function toEmbedUrl(rawUrl) {
+            if (!rawUrl) return "";
+            if (rawUrl.includes("/embed/")) return rawUrl;
+            const watchMatch = rawUrl.match(/[?&]v=([^&]+)/);
+            if (watchMatch && watchMatch[1]) return `https://www.youtube.com/embed/${watchMatch[1]}`;
+            const shortMatch = rawUrl.match(/youtu\.be\/([^?&]+)/);
+            if (shortMatch && shortMatch[1]) return `https://www.youtube.com/embed/${shortMatch[1]}`;
+            return rawUrl;
+        }
+
+        function renderFeaturedVideos() {
+            if (__secLocked) return;
+            const fv = activeSiteContent.featuredVideos;
+            document.getElementById("featuredHeading").textContent = fv.heading;
+            document.getElementById("featuredSubheading").textContent = fv.subheading;
+
+            document.getElementById("featuredVideosGrid").innerHTML = fv.items
+                .filter((v) => v && v.url)
+                .map(
+                    (v, idx) => `
+                    <div class="glass-card p-3 rounded-2xl-custom overflow-hidden min-w-0">
+                        <div class="aspect-video w-full rounded-xl overflow-hidden bg-slate-900">
+                            <iframe src="${toEmbedUrl(v.url)}" title="${v.title || `Featured Video ${idx + 1}`}" class="w-full h-full" frameborder="0" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        ${v.title ? `<p class="text-xs font-bold text-slate-300 mt-2.5 px-1">${v.title}</p>` : ""}
+                    </div>`
+                )
+                .join("");
+        }
+
+        // 5. Render Portfolio Horizontal Slider + Institutes
+        function getPortfolioPerPage() {
+            if (window.innerWidth >= 1024) return 3;
+            if (window.innerWidth >= 640) return 2;
+            return 1;
+        }
+
+        function renderPortfolioAndInstitutes() {
+            if (__secLocked) return;
+            const p = activeSiteContent.portfolio;
+            document.getElementById("portfolioBadge").textContent = p.badge;
+            document.getElementById("portfolioHeading").textContent = p.heading;
+            document.getElementById("portfolioTagline").innerHTML = p.tagline.replace(
+                "I AM DESIGNED TO WIN",
+                '<strong class="text-primary">I AM DESIGNED TO WIN</strong>'
+            );
+
+            const validItems = (p.items || []).filter((item) => item && item.image);
+            const track = document.getElementById("portfolioSliderTrack");
+            const controls = document.getElementById("portfolioSliderControls");
+            const dotsEl = document.getElementById("portfolioDots");
+
+            if (validItems.length === 0) {
+                track.className = "py-10 text-center";
+                track.innerHTML = `
+                    <div class="inline-flex flex-col items-center gap-2 text-slate-400">
+                        <i class="fa-regular fa-images text-3xl text-primary/70"></i>
+                        <p class="text-xs sm:text-sm font-semibold">Admin Panel හරහා Portfolio පින්තූර එක් කළ පසු මෙහි Slider එකක් ලෙස දිස්වේ.</p>
+                    </div>`;
+                controls.classList.add("hidden");
+            } else {
+                track.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5";
+                const perPage = getPortfolioPerPage();
+                const totalPages = Math.ceil(validItems.length / perPage);
+                if (activePortfolioPage >= totalPages) activePortfolioPage = 0;
+
+                const start = activePortfolioPage * perPage;
+                const slice = validItems.slice(start, start + perPage);
+
+                track.innerHTML = slice
+                    .map(
+                        (item) => `
+                        <div data-zoom-img="${item.image}" data-zoom-cap="${item.title || "Portfolio"}" class="portfolio-slide-card slide-fade-anim cursor-pointer rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-primary/50 p-2 overflow-hidden group min-w-0">
+                            <div class="relative overflow-hidden rounded-xl">
+                                <img src="${item.image}" alt="${item.title || "Portfolio"}" loading="lazy" class="w-full h-52 sm:h-60 object-cover rounded-xl group-hover:scale-105 transition duration-500" />
+                                <span class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition">
+                                    <i class="fa-solid fa-expand"></i>
+                                </span>
+                            </div>
+                            ${item.title ? `<p class="text-xs font-bold text-slate-300 mt-2 px-2 pb-1 truncate">${item.title}</p>` : ""}
+                        </div>`
+                    )
+                    .join("");
+
+                track.querySelectorAll(".portfolio-slide-card").forEach((card) => {
+                    card.addEventListener("click", () => {
+                        openLightbox(card.getAttribute("data-zoom-img"), card.getAttribute("data-zoom-cap"));
+                    });
+                });
+
+                if (totalPages > 1) {
+                    controls.classList.remove("hidden");
+                    dotsEl.innerHTML = Array.from({ length: totalPages })
+                        .map(
+                            (_, idx) => `
+                            <button type="button" data-p-dot="${idx}" aria-label="Portfolio Slide ${idx + 1}" class="h-2 rounded-full transition-all ${
+                                idx === activePortfolioPage ? "w-6 bg-primary" : "w-2 bg-slate-700 hover:bg-slate-500"
+                            }"></button>`
+                        )
+                        .join("");
+
+                    dotsEl.querySelectorAll("[data-p-dot]").forEach((dot) => {
+                        dot.addEventListener("click", () => {
+                            activePortfolioPage = Number(dot.getAttribute("data-p-dot")) || 0;
+                            renderPortfolioAndInstitutes();
+                        });
+                    });
+                } else {
+                    controls.classList.add("hidden");
+                }
+            }
+
+            const inst = activeSiteContent.institutes;
+            document.getElementById("institutesHeading").textContent = inst.heading;
+            document.getElementById("institutesSubheading").textContent = inst.subheading;
+
+            const instGrid = document.getElementById("institutesGrid");
+            instGrid.innerHTML = inst.items
+                .filter((item) => item && item.image)
+                .map(
+                    (item) => `
+                    <a href="javascript:void(0)" data-inst-url="${xEnc(item.url || "#contact")}" class="inst-link-item p-3 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-primary/50 transition flex flex-col items-center gap-2 min-w-[110px]">
+                        <img src="${item.image}" alt="${item.name || "Institute"}" loading="lazy" class="h-16 sm:h-24 w-auto object-contain rounded-xl" />
+                        ${item.name ? `<span class="text-xs font-bold text-slate-300">${item.name}</span>` : ""}
+                    </a>`
+                )
+                .join("");
+
+            instGrid.querySelectorAll(".inst-link-item").forEach((el) => {
+                el.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    if (__secLocked) return;
+                    const dest = xDec(el.getAttribute("data-inst-url"));
+                    if (dest && dest.startsWith("#")) {
+                        const sec = document.querySelector(dest);
+                        if (sec) sec.scrollIntoView({ behavior: "smooth" });
+                    } else if (dest) {
+                        window.location.href = dest;
+                    }
+                });
+            });
+        }
+
+        document.getElementById("portfolioPrevBtn").addEventListener("click", () => {
+            const validItems = (activeSiteContent.portfolio.items || []).filter((item) => item && item.image);
+            const totalPages = Math.max(1, Math.ceil(validItems.length / getPortfolioPerPage()));
+            activePortfolioPage = (activePortfolioPage - 1 + totalPages) % totalPages;
+            renderPortfolioAndInstitutes();
+        });
+
+        document.getElementById("portfolioNextBtn").addEventListener("click", () => {
+            const validItems = (activeSiteContent.portfolio.items || []).filter((item) => item && item.image);
+            const totalPages = Math.max(1, Math.ceil(validItems.length / getPortfolioPerPage()));
+            activePortfolioPage = (activePortfolioPage + 1) % totalPages;
+            renderPortfolioAndInstitutes();
+        });
+
+        // NEW: Render Student Testimonials Image Slider
+        function renderTestimonials() {
+            if (__secLocked) return;
+            const t = activeSiteContent.testimonials || DEFAULT_SITE_CONTENT.testimonials;
+            document.getElementById("testimonialsBadge").textContent = t.badge || "TESTIMONIAL";
+            document.getElementById("testimonialsHeading").textContent = t.heading || "අපගේ පන්තිය හා ඉගැන්වීමේ රටාව පිළිබඳව සිසුන් දැක්වූ අදහස්";
+            document.getElementById("testimonialsSubheading").textContent = t.subheading || "";
+
+            const validItems = (t.items || []).filter((item) => item && item.image);
+            const stageEl = document.getElementById("testimonialStage");
+            const dotsEl = document.getElementById("testimonialDots");
+            const prevBtn = document.getElementById("testimonialPrevBtn");
+            const nextBtn = document.getElementById("testimonialNextBtn");
+
+            if (validItems.length === 0) {
+                stageEl.innerHTML = `
+                    <div class="text-center text-slate-400 space-y-2 py-8">
+                        <i class="fa-brands fa-whatsapp text-4xl text-emerald-400/70"></i>
+                        <p class="text-xs sm:text-sm font-semibold">Admin Panel හරහා සිසුන්ගේ අදහස් (Screenshots) එක් කළ පසු මෙහි දිස්වේ.</p>
+                    </div>`;
+                dotsEl.innerHTML = "";
+                prevBtn.classList.add("opacity-40", "pointer-events-none");
+                nextBtn.classList.add("opacity-40", "pointer-events-none");
+                return;
+            }
+
+            if (activeTestimonialIndex >= validItems.length) {
+                activeTestimonialIndex = 0;
+            }
+
+            const current = validItems[activeTestimonialIndex];
+            stageEl.innerHTML = `
+                <div id="activeTestimonialCard" class="slide-fade-anim cursor-pointer group flex flex-col items-center max-w-full">
+                    <div class="relative rounded-2xl overflow-hidden border border-slate-700/90 bg-slate-950 shadow-xl">
+                        <img src="${current.image}" alt="${current.caption || "Student Review"}" loading="lazy" class="max-h-[340px] sm:max-h-[430px] w-auto max-w-full object-contain mx-auto group-hover:scale-[1.02] transition duration-300" />
+                        <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/70 text-primary text-[11px] font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i> Zoom
+                        </span>
+                    </div>
+                    ${current.caption ? `<p class="text-xs sm:text-sm font-bold text-slate-300 mt-3 text-center">${current.caption}</p>` : ""}
+                </div>`;
+
+            document.getElementById("activeTestimonialCard").addEventListener("click", () => {
+                openLightbox(current.image, current.caption || "Student Testimonial");
+            });
+
+            if (validItems.length > 1) {
+                prevBtn.classList.remove("opacity-40", "pointer-events-none");
+                nextBtn.classList.remove("opacity-40", "pointer-events-none");
+                dotsEl.innerHTML = validItems
+                    .map(
+                        (_, idx) => `
+                        <button type="button" data-t-dot="${idx}" aria-label="Review ${idx + 1}" class="h-2 rounded-full transition-all ${
+                            idx === activeTestimonialIndex ? "w-6 bg-primary" : "w-2 bg-slate-700 hover:bg-slate-500"
+                        }"></button>`
+                    )
+                    .join("");
+
+                dotsEl.querySelectorAll("[data-t-dot]").forEach((dot) => {
+                    dot.addEventListener("click", () => {
+                        activeTestimonialIndex = Number(dot.getAttribute("data-t-dot")) || 0;
+                        renderTestimonials();
+                    });
+                });
+            } else {
+                prevBtn.classList.add("opacity-40", "pointer-events-none");
+                nextBtn.classList.add("opacity-40", "pointer-events-none");
+                dotsEl.innerHTML = "";
+            }
+        }
+
+        document.getElementById("testimonialPrevBtn").addEventListener("click", () => {
+            const validItems = (activeSiteContent.testimonials.items || []).filter((item) => item && item.image);
+            if (validItems.length <= 1) return;
+            activeTestimonialIndex = (activeTestimonialIndex - 1 + validItems.length) % validItems.length;
+            renderTestimonials();
+        });
+
+        document.getElementById("testimonialNextBtn").addEventListener("click", () => {
+            const validItems = (activeSiteContent.testimonials.items || []).filter((item) => item && item.image);
+            if (validItems.length <= 1) return;
+            activeTestimonialIndex = (activeTestimonialIndex + 1) % validItems.length;
+            renderTestimonials();
+        });
+
+        function startSlidersAutoPlay() {
+            clearInterval(portfolioAutoTimer);
+            clearInterval(testimonialAutoTimer);
+
+            portfolioAutoTimer = setInterval(() => {
+                if (__secLocked) return;
+                const validItems = (activeSiteContent.portfolio.items || []).filter((item) => item && item.image);
+                const totalPages = Math.ceil(validItems.length / getPortfolioPerPage());
+                if (totalPages > 1) {
+                    activePortfolioPage = (activePortfolioPage + 1) % totalPages;
+                    renderPortfolioAndInstitutes();
+                }
+            }, 4500);
+
+            testimonialAutoTimer = setInterval(() => {
+                if (__secLocked) return;
+                const validItems = (activeSiteContent.testimonials.items || []).filter((item) => item && item.image);
+                if (validItems.length > 1) {
+                    activeTestimonialIndex = (activeTestimonialIndex + 1) % validItems.length;
+                    renderTestimonials();
+                }
+            }, 5000);
+        }
+
+        function renderContactAndFooter() {
+            if (__secLocked) return;
+            const c = activeSiteContent.contact;
+            document.getElementById("contactBadge").textContent = c.badge;
+            document.getElementById("contactHeading").textContent = c.heading;
+            document.getElementById("contactSubheading").textContent = c.subheading;
+
+            const colorPool = ["text-green-400", "text-blue-400", "text-red-500", "text-pink-400", "text-purple-400", "text-primary"];
+            const borderPool = ["hover:border-green-500/50", "hover:border-blue-500/50", "hover:border-red-500/50", "hover:border-pink-500/50", "hover:border-purple-500/50", "hover:border-primary/50"];
+
+            const socialGrid = document.getElementById("socialGrid");
+            socialGrid.innerHTML = c.socials
+                .map((s, idx) => {
+                    const visual = s.image
+                        ? `<img src="${s.image}" alt="${s.name}" class="w-10 h-10 object-contain rounded-lg" />`
+                        : `<i class="${s.icon || "fa-solid fa-link"} text-2xl sm:text-3xl ${colorPool[idx % colorPool.length]}"></i>`;
+                    return `
+                        <a href="javascript:void(0)" data-soc-url="${xEnc(s.url)}" class="soc-open-btn glass-card p-5 sm:p-6 rounded-2xl flex flex-col items-center justify-center gap-2.5 sm:gap-3 min-w-0 ${borderPool[idx % borderPool.length]}">
+                            ${visual}
+                            <span class="text-xs sm:text-sm font-bold text-white truncate max-w-full">${s.name}</span>
+                        </a>`;
+                })
+                .join("");
+
+            socialGrid.querySelectorAll(".soc-open-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    if (__secLocked) return;
+                    const targetUrl = xDec(btn.getAttribute("data-soc-url"));
+                    if (targetUrl) window.open(targetUrl, "_blank", "noopener,noreferrer");
+                });
+            });
+
+            document.getElementById("footerYear").textContent = activeSiteContent.year || 2026;
+            const regUrl = activeSiteContent.registerUrl || "https://forms.gle/DhSjAM4CR2kmM5ur9";
+            const regLinkEl = document.getElementById("registerFormLink");
+            regLinkEl.href = "javascript:void(0)";
+            regLinkEl.onclick = (e) => {
+                e.preventDefault();
+                if (!__secLocked) window.open(regUrl, "_blank", "noopener,noreferrer");
+            };
+
+            const footerLinks = document.getElementById("footerLinks");
+            footerLinks.innerHTML = c.socials
+                .slice(0, 4)
+                .map(
+                    (s, idx) => `
+                    <a href="javascript:void(0)" data-foot-url="${xEnc(s.url)}" class="foot-soc-btn hover:text-primary transition">
+                        <i class="${s.icon || "fa-solid fa-link"} ${colorPool[idx % colorPool.length]} me-1"></i> ${s.name}
+                    </a>`
+                )
+                .join("");
+
+            footerLinks.querySelectorAll(".foot-soc-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    if (__secLocked) return;
+                    const targetUrl = xDec(btn.getAttribute("data-foot-url"));
+                    if (targetUrl) window.open(targetUrl, "_blank", "noopener,noreferrer");
+                });
+            });
+        }
+
+        function renderAllSections() {
+            if (__secLocked) return;
+            renderTimetable();
+            renderServices();
+            renderAbout();
+            renderRecordings(document.getElementById("lessonSearch").value || "");
+            renderFeaturedVideos();
+            renderPortfolioAndInstitutes();
+            renderTestimonials();
+            renderContactAndFooter();
+        }
+
+        renderAllSections();
+        startSlidersAutoPlay();
+
+        if (db) {
+            __liveContentRef = db.ref("siteContent");
+            __liveContentRef.on("value", (snapshot) => {
+                if (__secLocked) return;
+                if (snapshot.exists()) {
+                    activeSiteContent = normalizeContent(snapshot.val());
+                    renderAllSections();
+                }
+            });
+        }
+
+        document.getElementById("lessonSearch").addEventListener("input", (e) => {
+            if (__secLocked) return;
+            renderRecordings(e.target.value);
+        });
+
+        // Scroll Reveal & Active Nav
+        if (typeof IntersectionObserver !== "undefined") {
+            const revealObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-visible");
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.08 }
+            );
+            document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+        } else {
+            document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+        }
+
+        const sections = document.querySelectorAll("main section[id]");
+        const navLinks = document.querySelectorAll(".nav-link-item");
+        const mobileNavLinks = document.querySelectorAll(".mobile-nav-item");
+
+        function updateActiveNav() {
+            if (__secLocked) return;
+            const scrollBottom = window.scrollY + window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
+            let currentId = "home";
+
+            if (docHeight - scrollBottom < 60) {
+                currentId = "contact";
+            } else {
+                sections.forEach((sec) => {
+                    if (window.scrollY >= sec.offsetTop - 150) {
+                        currentId = sec.getAttribute("id");
+                    }
+                });
+            }
+
+            navLinks.forEach((link) => link.classList.toggle("active-nav", link.dataset.nav === currentId));
+            mobileNavLinks.forEach((link) => link.classList.toggle("active-mobile", link.dataset.mobile === currentId));
+        }
+
+        window.addEventListener("scroll", updateActiveNav, { passive: true });
+        window.addEventListener("resize", () => {
+            updateActiveNav();
+            renderPortfolioAndInstitutes();
+        }, { passive: true });
+
+        // Splash
+        (function initSplash() {
+            const splash = document.getElementById("introSplash");
+            const bar = document.getElementById("splashBar");
+            if (!splash || !bar) return;
+
+            let width = 0;
+            let closed = false;
+
+            function closeSplash() {
+                if (closed) return;
+                closed = true;
+                clearInterval(timer);
+                clearTimeout(safetyTimeout);
+                splash.classList.add("opacity-0", "pointer-events-none");
+                setTimeout(() => {
+                    if (splash && splash.parentNode) splash.remove();
+                }, 500);
+            }
+
+            document.getElementById("skipSplashBtn").addEventListener("click", closeSplash);
+            const timer = setInterval(() => {
+                width += 15;
+                bar.style.width = Math.min(width, 100) + "%";
+                if (width >= 100) closeSplash();
+            }, 90);
+
+            const safetyTimeout = setTimeout(closeSplash, 2200);
+        })();
+
+        // Modals
+        function toggleModal(modalEl, show) {
+            if (__secLocked) return;
+            modalEl.classList.toggle("hidden", !show);
+            modalEl.classList.toggle("flex", show);
+            document.body.classList.toggle("overflow-hidden", show);
+        }
+
+        const loginModal = document.getElementById("loginModal");
+        const pwaModal = document.getElementById("pwaModal");
+
+        ["openLoginBtn", "heroLoginBtn", "mobileLoginBtn"].forEach((id) => {
+            document.getElementById(id).addEventListener("click", () => toggleModal(loginModal, true));
+        });
+        document.getElementById("closeLoginModal").addEventListener("click", () => toggleModal(loginModal, false));
+        loginModal.addEventListener("click", (e) => { if (e.target === loginModal) toggleModal(loginModal, false); });
+
+        ["headerInstallBtn", "bottomInstallBtn"].forEach((id) => {
+            document.getElementById(id).addEventListener("click", () => toggleModal(pwaModal, true));
+        });
+        document.getElementById("closePwaModal").addEventListener("click", () => toggleModal(pwaModal, false));
+        pwaModal.addEventListener("click", (e) => { if (e.target === pwaModal) toggleModal(pwaModal, false); });
+
+        // Student & Staff Firebase Login
+        const loginForm = document.getElementById("firebaseLoginForm");
+        const loginErrorMsg = document.getElementById("loginErrorMsg");
+        const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+
+        function showLoginError(msg) {
+            loginErrorMsg.textContent = msg;
+            loginErrorMsg.classList.remove("hidden");
+        }
+
+        function isStaffRole(roleVal) {
+            const r = String(roleVal || "student").toLowerCase();
+            return r === "admin" || r === "staff" || r === "moderator" || r === "co-admin";
+        }
+
+        loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (__secLocked) return;
+            loginErrorMsg.classList.add("hidden");
+
+            const studentName = document.getElementById("loginStudentName").value.trim();
+            const username = document.getElementById("loginStudentId").value.trim();
+            const passcode = document.getElementById("loginPasscode").value.trim();
+
+            if (!username || !passcode) {
+                showLoginError("❌ කරුණාකර ID සහ Passcode ඇතුළත් කරන්න.");
+                return;
+            }
+
+            if (!db) {
+                showLoginError("❌ Database connection unavailable.");
+                return;
+            }
+
+            loginSubmitBtn.disabled = true;
+            loginSubmitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Checking...</span>`;
+
+            const userRef = db.ref("users/" + username);
+            userRef
+                .get()
+                .then((snapshot) => {
+                    if (__secLocked) return;
+                    if (snapshot.exists()) {
+                        const data = snapshot.val();
+                        const userStatus = (data.status || "active").toLowerCase();
+                        if (userStatus === "blocked") {
+                            showLoginError("❌ Your account has been blocked by the Admin. Please contact Sir.");
+                            return;
+                        }
+                        if (String(data.passcode) === passcode) {
+                            userRef.update({ last_active: new Date().toLocaleString() });
+
+                            if (isStaffRole(data.role)) {
+                                const staffPayload = {
+                                    id: username,
+                                    name: studentName || data.name || username,
+                                    role: data.role || "staff",
+                                    staffAccess: data.staffAccess || {
+                                        allowedGrades: [],
+                                        allowAdmin1: false,
+                                        extraPages: {}
+                                    },
+                                    loginAt: Date.now()
+                                };
+                                sessionStorage.setItem("malinda_staff_session", JSON.stringify(staffPayload));
+                                localStorage.setItem("malinda_staff_session", JSON.stringify(staffPayload));
+                                window.location.replace("portal-select.html");
+                                return;
+                            }
+
+                            const today = new Date();
+                            const currentMonthKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
+                            const isPaid =
+                                data.payments &&
+                                data.payments[currentMonthKey] &&
+                                data.payments[currentMonthKey].status === "paid";
+
+                            if (today.getDate() > 14 && !isPaid) {
+                                showLoginError("❌ Payment required! Access is locked after the 2nd week of the month.");
+                                return;
+                            }
+
+                            localStorage.setItem("studentName", studentName || data.name || "");
+                            localStorage.setItem("studentId", username);
+                            if (data.grade !== undefined && data.grade !== null) {
+                                localStorage.setItem("studentGrade", String(data.grade));
+                            }
+
+                            window.location.replace("student.html");
+                        } else {
+                            showLoginError("❌ Incorrect Passcode!");
+                        }
+                    } else {
+                        showLoginError("❌ ID Not Found!");
+                    }
+                })
+                .catch((err) => {
+                    console.error(err);
+                    showLoginError("❌ Error connecting to database.");
+                })
+                .finally(() => {
+                    loginSubmitBtn.disabled = false;
+                    loginSubmitBtn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i> <span>Log In</span>`;
+                });
+        });
+
+        // PWA Install & Service Worker
+        let deferredPrompt;
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+        window.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        document.getElementById("confirmPwaInstallBtn").addEventListener("click", async () => {
+            if (__secLocked) return;
+            toggleModal(pwaModal, false);
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                await deferredPrompt.userChoice;
+                deferredPrompt = null;
+            } else if (isIOS) {
+                alert("iPhone / iPad සඳහා: Safari Browser එකේ Share Button (↑) මත Click කර 'Add to Home Screen' තෝරන්න.");
+            } else {
+                alert("App එක Install කිරීම සඳහා Browser Menu (⋮) එකෙන් 'Add to Home screen' හෝ 'Install app' තෝරන්න.");
+            }
+        });
+
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+            });
+        }
+    </script>
 </body>
 </html>

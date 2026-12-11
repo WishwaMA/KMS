@@ -196,6 +196,12 @@
             <button type="button" data-tab="contact" class="tab-btn px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
                 7. Contact
             </button>
+            <button type="button" data-tab="timetable" class="tab-btn px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
+                8. Class Timetable
+            </button>
+            <button type="button" data-tab="students" class="tab-btn px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
+                9. Student Portal
+            </button>
         </div>
 
         <!-- TAB 1: SERVICES & FACILITIES -->
@@ -402,6 +408,56 @@
                 <div id="socialsEditorList" class="space-y-4"></div>
             </div>
         </div>
+
+        <!-- TAB 8: CLASS TIMETABLE -->
+        <div id="panel-timetable" class="tab-panel hidden space-y-6">
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <h2 class="text-lg font-extrabold text-primary">Class Timetable Section Texts</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div><label class="lbl">Badge</label><input id="tt_badge" class="inp" /></div>
+                    <div><label class="lbl">Heading</label><input id="tt_heading" class="inp" /></div>
+                    <div><label class="lbl">Subheading</label><input id="tt_subheading" class="inp" /></div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-primary">ක්ලාස් වෙලාවන් (Add / Edit / Delete)</h2>
+                        <p class="text-xs text-slate-400">ශ්‍රේණිය, දිනය, වේලාව, ආයතනය/මාධ්‍යය සහ Class link ඇතුළත් කරන්න.</p>
+                    </div>
+                    <button type="button" id="addTimetableBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
+                        + Add Class Time
+                    </button>
+                </div>
+                <div id="timetableEditorList" class="space-y-4"></div>
+            </div>
+        </div>
+
+        <!-- TAB 9: STUDENT PORTAL -->
+        <div id="panel-students" class="tab-panel hidden space-y-6">
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <h2 class="text-lg font-extrabold text-primary">Student Portal Header & Notice</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="lbl">Portal Badge</label><input id="st_badge" class="inp" /></div>
+                    <div><label class="lbl">Portal Heading</label><input id="st_heading" class="inp" /></div>
+                    <div class="md:col-span-2"><label class="lbl">Global Student Notice</label><textarea rows="2" id="st_globalNotice" class="inp"></textarea></div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-primary">Grade / Student Notices & Links (Add / Edit / Delete)</h2>
+                        <p class="text-xs text-slate-400">එක් එක් ශ්‍රේණියට අදාළ නිවේදන සහ සබැඳි පාලනය කරන්න.</p>
+                    </div>
+                    <button type="button" id="addStudentItemBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
+                        + Add Grade / Student Item
+                    </button>
+                </div>
+                <div id="studentsEditorList" class="space-y-4"></div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -531,6 +587,23 @@
                     { name: "TikTok", url: "https://www.tiktok.com/@maths_with_malinda.sir?_t=ZS-8vMJFZhkEJW&_r=1", icon: "fa-brands fa-tiktok", image: "" },
                     { name: "Instagram", url: "https://www.instagram.com/k_malinda13?igsh=MTA2dTBuNml3MDltNQ==", icon: "fa-brands fa-instagram", image: "" }
                 ]
+            },
+            timetable: {
+                badge: "Class Schedule",
+                heading: "පන්ති කාලසටහන",
+                subheading: "ශ්‍රේණිය අනුව පැවැත්වෙන පන්ති දින සහ වේලාවන්.",
+                items: [
+                    { grade: "Grade 06", day: "සෙනසුරාදා", time: "8.00 AM - 10.00 AM", institute: "Online / Kurunegala", linkUrl: "", note: "සිංහල මාධ්‍ය" },
+                    { grade: "Grade 11", day: "ඉරිදා", time: "2.00 PM - 5.00 PM", institute: "Online / Kurunegala", linkUrl: "", note: "ප්‍රශ්න පත්‍ර සාකච්ඡාව" }
+                ]
+            },
+            studentPortal: {
+                badge: "Student Portal",
+                heading: "ශිෂ්‍ය නිවේදන හා පන්ති සබැඳි",
+                globalNotice: "පන්ති සඳහා පිවිසීමට පෙර ඔබගේ ශ්‍රේණියට අදාළ නිවේදන පරීක්ෂා කරන්න.",
+                items: [
+                    { grade: "Grade 11", title: "Grade 11 විශේෂ පන්ති නිවේදනය", notice: "මෙවර සාකච්ඡා කරන පාඩම සහ අදාළ Link එක පහතින් ලබාගන්න.", linkText: "Join Class", linkUrl: "" }
+                ]
             }
         };
 
@@ -589,6 +662,16 @@
                     ...base.contact,
                     ...(raw.contact || {}),
                     socials: raw.contact && raw.contact.socials ? toArray(raw.contact.socials) : base.contact.socials
+                },
+                timetable: {
+                    ...base.timetable,
+                    ...(raw.timetable || {}),
+                    items: raw.timetable && raw.timetable.items ? toArray(raw.timetable.items) : base.timetable.items
+                },
+                studentPortal: {
+                    ...base.studentPortal,
+                    ...(raw.studentPortal || {}),
+                    items: raw.studentPortal && raw.studentPortal.items ? toArray(raw.studentPortal.items) : base.studentPortal.items
                 }
             };
         }
@@ -684,6 +767,18 @@
             document.getElementById("cnt_registerUrl").value = cmsData.registerUrl || "";
             document.getElementById("cnt_year").value = cmsData.year || 2026;
             renderSocialsEditor();
+
+            // Timetable
+            document.getElementById("tt_badge").value = cmsData.timetable.badge || "";
+            document.getElementById("tt_heading").value = cmsData.timetable.heading || "";
+            document.getElementById("tt_subheading").value = cmsData.timetable.subheading || "";
+            renderTimetableEditor();
+
+            // Student Portal
+            document.getElementById("st_badge").value = cmsData.studentPortal.badge || "";
+            document.getElementById("st_heading").value = cmsData.studentPortal.heading || "";
+            document.getElementById("st_globalNotice").value = cmsData.studentPortal.globalNotice || "";
+            renderStudentsEditor();
         }
 
         function renderFeaturesEditor() {
@@ -1047,6 +1142,86 @@
             renderSocialsEditor();
         });
 
+        // Timetable Editor
+        function renderTimetableEditor() {
+            const list = document.getElementById("timetableEditorList");
+            list.innerHTML = (cmsData.timetable.items || [])
+                .map(
+                    (t, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-primary">Class Time #${idx + 1}</span>
+                        <button type="button" onclick="removeTimetableItem(${idx})" class="text-xs text-red-400 hover:underline font-bold">Delete</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div><label class="lbl">Grade (උදා: Grade 11)</label><input class="inp" value="${t.grade || ""}" onchange="cmsData.timetable.items[${idx}].grade=this.value" /></div>
+                        <div><label class="lbl">Day (උදා: ඉරිදා)</label><input class="inp" value="${t.day || ""}" onchange="cmsData.timetable.items[${idx}].day=this.value" /></div>
+                        <div><label class="lbl">Time (උදා: 2.00 PM - 5.00 PM)</label><input class="inp" value="${t.time || ""}" onchange="cmsData.timetable.items[${idx}].time=this.value" /></div>
+                        <div><label class="lbl">Institute / Medium</label><input class="inp" value="${t.institute || ""}" onchange="cmsData.timetable.items[${idx}].institute=this.value" /></div>
+                        <div><label class="lbl">Zoom / Class Link URL (Optional)</label><input class="inp" value="${t.linkUrl || ""}" onchange="cmsData.timetable.items[${idx}].linkUrl=this.value" /></div>
+                        <div><label class="lbl">Note (Optional)</label><input class="inp" value="${t.note || ""}" onchange="cmsData.timetable.items[${idx}].note=this.value" /></div>
+                    </div>
+                </div>`
+                )
+                .join("");
+        }
+
+        window.removeTimetableItem = (idx) => {
+            cmsData.timetable.items.splice(idx, 1);
+            renderTimetableEditor();
+        };
+        document.getElementById("addTimetableBtn").addEventListener("click", () => {
+            cmsData.timetable.items = cmsData.timetable.items || [];
+            cmsData.timetable.items.push({
+                grade: "Grade 10",
+                day: "සෙනසුරාදා",
+                time: "10.30 AM - 12.30 PM",
+                institute: "Online",
+                linkUrl: "",
+                note: ""
+            });
+            renderTimetableEditor();
+        });
+
+        // Student Portal Editor
+        function renderStudentsEditor() {
+            const list = document.getElementById("studentsEditorList");
+            list.innerHTML = (cmsData.studentPortal.items || [])
+                .map(
+                    (st, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-primary">Student / Grade Item #${idx + 1}</span>
+                        <button type="button" onclick="removeStudentItem(${idx})" class="text-xs text-red-400 hover:underline font-bold">Delete</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div><label class="lbl">Grade (උදා: Grade 11)</label><input class="inp" value="${st.grade || ""}" onchange="cmsData.studentPortal.items[${idx}].grade=this.value" /></div>
+                        <div><label class="lbl">Title</label><input class="inp" value="${st.title || ""}" onchange="cmsData.studentPortal.items[${idx}].title=this.value" /></div>
+                        <div><label class="lbl">Button Text</label><input class="inp" value="${st.linkText || "Join Class"}" onchange="cmsData.studentPortal.items[${idx}].linkText=this.value" /></div>
+                        <div><label class="lbl">Link URL (Zoom / Paper / Recording)</label><input class="inp" value="${st.linkUrl || ""}" onchange="cmsData.studentPortal.items[${idx}].linkUrl=this.value" /></div>
+                        <div class="md:col-span-2"><label class="lbl">Notice / Details</label><textarea rows="2" class="inp" onchange="cmsData.studentPortal.items[${idx}].notice=this.value">${st.notice || ""}</textarea></div>
+                    </div>
+                </div>`
+                )
+                .join("");
+        }
+
+        window.removeStudentItem = (idx) => {
+            cmsData.studentPortal.items.splice(idx, 1);
+            renderStudentsEditor();
+        };
+        document.getElementById("addStudentItemBtn").addEventListener("click", () => {
+            cmsData.studentPortal.items = cmsData.studentPortal.items || [];
+            cmsData.studentPortal.items.push({
+                grade: "Grade 09",
+                title: "නව ශිෂ්‍ය නිවේදනය",
+                notice: "නිවේදන විස්තරය මෙහි ලියන්න.",
+                linkText: "Open Link",
+                linkUrl: ""
+            });
+            renderStudentsEditor();
+        });
+
         // Collect Top-Level Text Inputs before Saving
         function collectTopTexts() {
             cmsData.services.badge = document.getElementById("srv_badge").value;
@@ -1082,6 +1257,14 @@
             cmsData.contact.subheading = document.getElementById("cnt_subheading").value;
             cmsData.registerUrl = document.getElementById("cnt_registerUrl").value;
             cmsData.year = Number(document.getElementById("cnt_year").value) || 2026;
+
+            cmsData.timetable.badge = document.getElementById("tt_badge").value;
+            cmsData.timetable.heading = document.getElementById("tt_heading").value;
+            cmsData.timetable.subheading = document.getElementById("tt_subheading").value;
+
+            cmsData.studentPortal.badge = document.getElementById("st_badge").value;
+            cmsData.studentPortal.heading = document.getElementById("st_heading").value;
+            cmsData.studentPortal.globalNotice = document.getElementById("st_globalNotice").value;
         }
 
         function loadFromFirebase() {
