@@ -109,7 +109,7 @@
                     <input type="password" id="adminPassInput" required placeholder="Passcode ඇතුළත් කරන්න" class="inp" />
                 </div>
                 <p id="adminAuthError" class="hidden text-xs font-bold text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2"></p>
-                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-sm hover:opacity-95 transition">
+                <button type="submit" id="adminAuthBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-sm hover:opacity-95 transition">
                     <i class="fa-solid fa-unlock-keyhole me-1.5"></i> Open Admin Panel
                 </button>
             </form>
@@ -196,11 +196,11 @@
             <button type="button" data-tab="contact" class="tab-btn px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
                 7. Contact
             </button>
-            <button type="button" data-tab="timetable" class="tab-btn px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
-                8. Class Timetable
+            <button type="button" data-tab="reviews" class="tab-btn px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
+                8. Student Reviews
             </button>
-            <button type="button" data-tab="students" class="tab-btn px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
-                9. Student Portal
+            <button type="button" data-tab="settings" class="tab-btn px-4 py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs sm:text-sm font-semibold transition">
+                <i class="fa-solid fa-gear me-1"></i> 9. Settings
             </button>
         </div>
 
@@ -253,7 +253,7 @@
             </div>
         </div>
 
-        <!-- TAB 2: ABOUT TUTOR (Texts + Addable Paragraphs/Highlights/Stats; aboutpropic.jpg fixed) -->
+        <!-- TAB 2: ABOUT TUTOR -->
         <div id="panel-about" class="tab-panel hidden space-y-6">
             <div class="glass-card p-6 rounded-2xl-custom space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -409,59 +409,70 @@
             </div>
         </div>
 
-        <!-- TAB 8: CLASS TIMETABLE -->
-        <div id="panel-timetable" class="tab-panel hidden space-y-6">
+        <!-- TAB 8: STUDENT REVIEWS -->
+        <div id="panel-reviews" class="tab-panel hidden space-y-6">
             <div class="glass-card p-6 rounded-2xl-custom space-y-4">
-                <h2 class="text-lg font-extrabold text-primary">Class Timetable Section Texts</h2>
+                <h2 class="text-lg font-extrabold text-primary">Student Reviews Section Texts</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div><label class="lbl">Badge</label><input id="tt_badge" class="inp" /></div>
-                    <div><label class="lbl">Heading</label><input id="tt_heading" class="inp" /></div>
-                    <div><label class="lbl">Subheading</label><input id="tt_subheading" class="inp" /></div>
+                    <div><label class="lbl">Badge</label><input id="rev_badge" class="inp" /></div>
+                    <div><label class="lbl">Heading</label><input id="rev_heading" class="inp" /></div>
+                    <div><label class="lbl">Subheading</label><input id="rev_subheading" class="inp" /></div>
                 </div>
             </div>
 
             <div class="glass-card p-6 rounded-2xl-custom space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 class="text-lg font-extrabold text-primary">ක්ලාස් වෙලාවන් (Add / Edit / Delete)</h2>
-                        <p class="text-xs text-slate-400">ශ්‍රේණිය, දිනය, වේලාව, ආයතනය/මාධ්‍යය සහ Class link ඇතුළත් කරන්න.</p>
+                        <h2 class="text-lg font-extrabold text-primary">Review Screenshots / Images (Add / Edit / Delete)</h2>
+                        <p class="text-xs text-slate-400">index.html එකේ Student Reviews slider එකට පෙන්වන image URLs සහ caption මෙතනින් add කරන්න.</p>
                     </div>
-                    <button type="button" id="addTimetableBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
-                        + Add Class Time
+                    <button type="button" id="addReviewBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
+                        + Add Review Image
                     </button>
                 </div>
-                <div id="timetableEditorList" class="space-y-4"></div>
+                <div id="reviewsEditorList" class="space-y-4"></div>
             </div>
         </div>
 
-        <!-- TAB 9: STUDENT PORTAL -->
-        <div id="panel-students" class="tab-panel hidden space-y-6">
-            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
-                <h2 class="text-lg font-extrabold text-primary">Student Portal Header & Notice</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div><label class="lbl">Portal Badge</label><input id="st_badge" class="inp" /></div>
-                    <div><label class="lbl">Portal Heading</label><input id="st_heading" class="inp" /></div>
-                    <div class="md:col-span-2"><label class="lbl">Global Student Notice</label><textarea rows="2" id="st_globalNotice" class="inp"></textarea></div>
+        <!-- TAB 9: SETTINGS (ADMIN PASSWORD CHANGE) -->
+        <div id="panel-settings" class="tab-panel hidden space-y-6">
+            <div class="glass-card p-6 sm:p-8 rounded-2xl-custom max-w-xl space-y-5">
+                <div>
+                    <h2 class="text-lg font-extrabold text-primary">
+                        <i class="fa-solid fa-shield-halved me-1.5"></i> Admin Password Settings
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">
+                        Admin Panel එකට පිවිසෙන Passcode එක මෙතනින් වෙනස් කරන්න. වෙනස් කළ පසු Firebase (adminSettings/passcode) එකේ සුරැකේ.
+                    </p>
                 </div>
-            </div>
 
-            <div class="glass-card p-6 rounded-2xl-custom space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
+                <form id="changePasswordForm" class="space-y-4">
                     <div>
-                        <h2 class="text-lg font-extrabold text-primary">Grade / Student Notices & Links (Add / Edit / Delete)</h2>
-                        <p class="text-xs text-slate-400">එක් එක් ශ්‍රේණියට අදාළ නිවේදන සහ සබැඳි පාලනය කරන්න.</p>
+                        <label for="curPassInput" class="lbl">Current Passcode (දැනට ඇති මුරපදය)</label>
+                        <input type="password" id="curPassInput" required placeholder="Current passcode" class="inp" />
                     </div>
-                    <button type="button" id="addStudentItemBtn" class="px-3.5 py-2 rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs font-extrabold hover:bg-primary hover:text-black transition">
-                        + Add Grade / Student Item
+                    <div>
+                        <label for="newPassInput" class="lbl">New Passcode (අලුත් මුරපදය)</label>
+                        <input type="password" id="newPassInput" required minlength="4" placeholder="අලුත් passcode එක (අවම අකුරු 4)" class="inp" />
+                    </div>
+                    <div>
+                        <label for="confirmPassInput" class="lbl">Confirm New Passcode (නැවත ඇතුළත් කරන්න)</label>
+                        <input type="password" id="confirmPassInput" required minlength="4" placeholder="අලුත් passcode එක නැවත ගහන්න" class="inp" />
+                    </div>
+
+                    <p id="passChangeMsg" class="hidden text-xs font-bold rounded-xl px-3 py-2 border"></p>
+
+                    <button type="submit" id="updatePassBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-sm shadow-lg shadow-primary/20 hover:opacity-95 transition">
+                        <i class="fa-solid fa-key me-1.5"></i> Update Admin Password
                     </button>
-                </div>
-                <div id="studentsEditorList" class="space-y-4"></div>
+                </form>
             </div>
         </div>
     </div>
 
     <script>
-        const ADMIN_PASSCODE = "malinda@admin2026";
+        const DEFAULT_ADMIN_PASSCODE = "malinda@admin2026";
+        let currentAdminPasscode = DEFAULT_ADMIN_PASSCODE;
 
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyBkC75ZGm1iXXYdKR8lDNIP_l27RR5b8fM",
@@ -576,6 +587,12 @@
                     { name: "Institute 3", image: "in4.jpg", url: "#contact" }
                 ]
             },
+            reviews: {
+                badge: "Student Feedback",
+                heading: "ශිෂ්‍ය ප්‍රතිචාර (Reviews)",
+                subheading: "පන්තිය පිළිබඳ ශිෂ්‍ය ශිෂ්‍යාවන්ගේ සහ දෙමාපියන්ගේ ප්‍රතිචාර.",
+                items: []
+            },
             contact: {
                 badge: "Contact",
                 heading: "අප හා සම්බන්ධ වන්න",
@@ -586,23 +603,6 @@
                     { name: "YouTube", url: "https://youtube.com/@k.malinda_sir?si=yfG-OJ4iQkATD3ym", icon: "fa-brands fa-youtube", image: "" },
                     { name: "TikTok", url: "https://www.tiktok.com/@maths_with_malinda.sir?_t=ZS-8vMJFZhkEJW&_r=1", icon: "fa-brands fa-tiktok", image: "" },
                     { name: "Instagram", url: "https://www.instagram.com/k_malinda13?igsh=MTA2dTBuNml3MDltNQ==", icon: "fa-brands fa-instagram", image: "" }
-                ]
-            },
-            timetable: {
-                badge: "Class Schedule",
-                heading: "පන්ති කාලසටහන",
-                subheading: "ශ්‍රේණිය අනුව පැවැත්වෙන පන්ති දින සහ වේලාවන්.",
-                items: [
-                    { grade: "Grade 06", day: "සෙනසුරාදා", time: "8.00 AM - 10.00 AM", institute: "Online / Kurunegala", linkUrl: "", note: "සිංහල මාධ්‍ය" },
-                    { grade: "Grade 11", day: "ඉරිදා", time: "2.00 PM - 5.00 PM", institute: "Online / Kurunegala", linkUrl: "", note: "ප්‍රශ්න පත්‍ර සාකච්ඡාව" }
-                ]
-            },
-            studentPortal: {
-                badge: "Student Portal",
-                heading: "ශිෂ්‍ය නිවේදන හා පන්ති සබැඳි",
-                globalNotice: "පන්ති සඳහා පිවිසීමට පෙර ඔබගේ ශ්‍රේණියට අදාළ නිවේදන පරීක්ෂා කරන්න.",
-                items: [
-                    { grade: "Grade 11", title: "Grade 11 විශේෂ පන්ති නිවේදනය", notice: "මෙවර සාකච්ඡා කරන පාඩම සහ අදාළ Link එක පහතින් ලබාගන්න.", linkText: "Join Class", linkUrl: "" }
                 ]
             }
         };
@@ -658,20 +658,15 @@
                     ...(raw.institutes || {}),
                     items: raw.institutes && raw.institutes.items ? toArray(raw.institutes.items) : base.institutes.items
                 },
+                reviews: {
+                    ...base.reviews,
+                    ...(raw.reviews || {}),
+                    items: raw.reviews && raw.reviews.items ? toArray(raw.reviews.items) : base.reviews.items
+                },
                 contact: {
                     ...base.contact,
                     ...(raw.contact || {}),
                     socials: raw.contact && raw.contact.socials ? toArray(raw.contact.socials) : base.contact.socials
-                },
-                timetable: {
-                    ...base.timetable,
-                    ...(raw.timetable || {}),
-                    items: raw.timetable && raw.timetable.items ? toArray(raw.timetable.items) : base.timetable.items
-                },
-                studentPortal: {
-                    ...base.studentPortal,
-                    ...(raw.studentPortal || {}),
-                    items: raw.studentPortal && raw.studentPortal.items ? toArray(raw.studentPortal.items) : base.studentPortal.items
                 }
             };
         }
@@ -686,12 +681,33 @@
             setTimeout(() => toast.classList.add("hidden"), 3500);
         }
 
-        // Auth Gate
-        document.getElementById("adminAuthForm").addEventListener("submit", (e) => {
+        // Auth Gate (checks Firebase adminSettings/passcode, falls back to default)
+        document.getElementById("adminAuthForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const entered = document.getElementById("adminPassInput").value.trim();
             const errEl = document.getElementById("adminAuthError");
-            if (entered === ADMIN_PASSCODE) {
+            const authBtn = document.getElementById("adminAuthBtn");
+
+            errEl.classList.add("hidden");
+            authBtn.disabled = true;
+            authBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin me-1.5"></i> Checking...`;
+
+            try {
+                const snap = await db.ref("adminSettings/passcode").get();
+                if (snap.exists() && snap.val()) {
+                    currentAdminPasscode = String(snap.val());
+                } else {
+                    currentAdminPasscode = DEFAULT_ADMIN_PASSCODE;
+                }
+            } catch (err) {
+                console.error("Passcode fetch error:", err);
+                currentAdminPasscode = DEFAULT_ADMIN_PASSCODE;
+            } finally {
+                authBtn.disabled = false;
+                authBtn.innerHTML = `<i class="fa-solid fa-unlock-keyhole me-1.5"></i> Open Admin Panel`;
+            }
+
+            if (entered === currentAdminPasscode) {
                 errEl.classList.add("hidden");
                 document.getElementById("adminAuthGate").classList.add("hidden");
                 document.getElementById("adminDashboard").classList.remove("hidden");
@@ -699,6 +715,54 @@
             } else {
                 errEl.textContent = "❌ වැරදි Admin Passcode එකක්!";
                 errEl.classList.remove("hidden");
+            }
+        });
+
+        // Change Admin Password Form (Settings Tab)
+        document.getElementById("changePasswordForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const curPass = document.getElementById("curPassInput").value.trim();
+            const newPass = document.getElementById("newPassInput").value.trim();
+            const confirmPass = document.getElementById("confirmPassInput").value.trim();
+            const msgEl = document.getElementById("passChangeMsg");
+            const btn = document.getElementById("updatePassBtn");
+
+            function showPassMsg(text, isError) {
+                msgEl.textContent = text;
+                msgEl.className = isError
+                    ? "text-xs font-bold rounded-xl px-3 py-2 border bg-red-500/15 border-red-500/40 text-red-300"
+                    : "text-xs font-bold rounded-xl px-3 py-2 border bg-emerald-500/15 border-emerald-500/40 text-emerald-300";
+                msgEl.classList.remove("hidden");
+            }
+
+            if (curPass !== currentAdminPasscode) {
+                showPassMsg("❌ දැනට ඇති Passcode එක වැරදියි!", true);
+                return;
+            }
+            if (newPass.length < 4) {
+                showPassMsg("❌ අලුත් Passcode එක අවම වශයෙන් අකුරු 4ක් විය යුතුය.", true);
+                return;
+            }
+            if (newPass !== confirmPass) {
+                showPassMsg("❌ අලුත් Passcode දෙක සමාන නැත!", true);
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin me-1.5"></i> Updating...`;
+
+            try {
+                await db.ref("adminSettings/passcode").set(newPass);
+                currentAdminPasscode = newPass;
+                document.getElementById("changePasswordForm").reset();
+                showPassMsg("✅ Admin Password එක සාර්ථකව වෙනස් කළා!", false);
+                showToast("✅ Admin Password updated in Firebase!");
+            } catch (err) {
+                console.error(err);
+                showPassMsg("❌ Password update කිරීමේදී දෝෂයක් ඇති විය.", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-key me-1.5"></i> Update Admin Password`;
             }
         });
 
@@ -768,17 +832,11 @@
             document.getElementById("cnt_year").value = cmsData.year || 2026;
             renderSocialsEditor();
 
-            // Timetable
-            document.getElementById("tt_badge").value = cmsData.timetable.badge || "";
-            document.getElementById("tt_heading").value = cmsData.timetable.heading || "";
-            document.getElementById("tt_subheading").value = cmsData.timetable.subheading || "";
-            renderTimetableEditor();
-
-            // Student Portal
-            document.getElementById("st_badge").value = cmsData.studentPortal.badge || "";
-            document.getElementById("st_heading").value = cmsData.studentPortal.heading || "";
-            document.getElementById("st_globalNotice").value = cmsData.studentPortal.globalNotice || "";
-            renderStudentsEditor();
+            // Student Reviews
+            document.getElementById("rev_badge").value = cmsData.reviews.badge || "";
+            document.getElementById("rev_heading").value = cmsData.reviews.heading || "";
+            document.getElementById("rev_subheading").value = cmsData.reviews.subheading || "";
+            renderReviewsEditor();
         }
 
         function renderFeaturesEditor() {
@@ -1142,84 +1200,45 @@
             renderSocialsEditor();
         });
 
-        // Timetable Editor
-        function renderTimetableEditor() {
-            const list = document.getElementById("timetableEditorList");
-            list.innerHTML = (cmsData.timetable.items || [])
+        // Student Reviews Editor
+        function renderReviewsEditor() {
+            const list = document.getElementById("reviewsEditorList");
+            const items = cmsData.reviews.items || [];
+            if (items.length === 0) {
+                list.innerHTML = `<div class="text-center text-slate-500 text-xs py-6 border border-dashed border-slate-800 rounded-2xl">Review images තවම ඇතුළත් කර නොමැත. "+ Add Review Image" click කරන්න.</div>`;
+                return;
+            }
+            list.innerHTML = items
                 .map(
-                    (t, idx) => `
+                    (rv, idx) => `
                 <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-primary">Class Time #${idx + 1}</span>
-                        <button type="button" onclick="removeTimetableItem(${idx})" class="text-xs text-red-400 hover:underline font-bold">Delete</button>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <div><label class="lbl">Grade (උදා: Grade 11)</label><input class="inp" value="${t.grade || ""}" onchange="cmsData.timetable.items[${idx}].grade=this.value" /></div>
-                        <div><label class="lbl">Day (උදා: ඉරිදා)</label><input class="inp" value="${t.day || ""}" onchange="cmsData.timetable.items[${idx}].day=this.value" /></div>
-                        <div><label class="lbl">Time (උදා: 2.00 PM - 5.00 PM)</label><input class="inp" value="${t.time || ""}" onchange="cmsData.timetable.items[${idx}].time=this.value" /></div>
-                        <div><label class="lbl">Institute / Medium</label><input class="inp" value="${t.institute || ""}" onchange="cmsData.timetable.items[${idx}].institute=this.value" /></div>
-                        <div><label class="lbl">Zoom / Class Link URL (Optional)</label><input class="inp" value="${t.linkUrl || ""}" onchange="cmsData.timetable.items[${idx}].linkUrl=this.value" /></div>
-                        <div><label class="lbl">Note (Optional)</label><input class="inp" value="${t.note || ""}" onchange="cmsData.timetable.items[${idx}].note=this.value" /></div>
-                    </div>
-                </div>`
-                )
-                .join("");
-        }
-
-        window.removeTimetableItem = (idx) => {
-            cmsData.timetable.items.splice(idx, 1);
-            renderTimetableEditor();
-        };
-        document.getElementById("addTimetableBtn").addEventListener("click", () => {
-            cmsData.timetable.items = cmsData.timetable.items || [];
-            cmsData.timetable.items.push({
-                grade: "Grade 10",
-                day: "සෙනසුරාදා",
-                time: "10.30 AM - 12.30 PM",
-                institute: "Online",
-                linkUrl: "",
-                note: ""
-            });
-            renderTimetableEditor();
-        });
-
-        // Student Portal Editor
-        function renderStudentsEditor() {
-            const list = document.getElementById("studentsEditorList");
-            list.innerHTML = (cmsData.studentPortal.items || [])
-                .map(
-                    (st, idx) => `
-                <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-primary">Student / Grade Item #${idx + 1}</span>
-                        <button type="button" onclick="removeStudentItem(${idx})" class="text-xs text-red-400 hover:underline font-bold">Delete</button>
+                        <span class="text-xs font-extrabold text-primary">Review #${idx + 1}</span>
+                        <button type="button" onclick="removeReview(${idx})" class="text-xs text-red-400 hover:underline font-bold">Delete</button>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div><label class="lbl">Grade (උදා: Grade 11)</label><input class="inp" value="${st.grade || ""}" onchange="cmsData.studentPortal.items[${idx}].grade=this.value" /></div>
-                        <div><label class="lbl">Title</label><input class="inp" value="${st.title || ""}" onchange="cmsData.studentPortal.items[${idx}].title=this.value" /></div>
-                        <div><label class="lbl">Button Text</label><input class="inp" value="${st.linkText || "Join Class"}" onchange="cmsData.studentPortal.items[${idx}].linkText=this.value" /></div>
-                        <div><label class="lbl">Link URL (Zoom / Paper / Recording)</label><input class="inp" value="${st.linkUrl || ""}" onchange="cmsData.studentPortal.items[${idx}].linkUrl=this.value" /></div>
-                        <div class="md:col-span-2"><label class="lbl">Notice / Details</label><textarea rows="2" class="inp" onchange="cmsData.studentPortal.items[${idx}].notice=this.value">${st.notice || ""}</textarea></div>
+                        <div>
+                            <label class="lbl">Image Link (URL / Filename)</label>
+                            <input class="inp" placeholder="https://..." value="${rv.image || ""}" onchange="cmsData.reviews.items[${idx}].image=this.value" />
+                        </div>
+                        <div>
+                            <label class="lbl">Caption (Optional)</label>
+                            <input class="inp" placeholder="උදා: 2025 O/L Student" value="${rv.caption || ""}" onchange="cmsData.reviews.items[${idx}].caption=this.value" />
+                        </div>
                     </div>
                 </div>`
                 )
                 .join("");
         }
 
-        window.removeStudentItem = (idx) => {
-            cmsData.studentPortal.items.splice(idx, 1);
-            renderStudentsEditor();
+        window.removeReview = (idx) => {
+            cmsData.reviews.items.splice(idx, 1);
+            renderReviewsEditor();
         };
-        document.getElementById("addStudentItemBtn").addEventListener("click", () => {
-            cmsData.studentPortal.items = cmsData.studentPortal.items || [];
-            cmsData.studentPortal.items.push({
-                grade: "Grade 09",
-                title: "නව ශිෂ්‍ය නිවේදනය",
-                notice: "නිවේදන විස්තරය මෙහි ලියන්න.",
-                linkText: "Open Link",
-                linkUrl: ""
-            });
-            renderStudentsEditor();
+        document.getElementById("addReviewBtn").addEventListener("click", () => {
+            cmsData.reviews.items = cmsData.reviews.items || [];
+            cmsData.reviews.items.push({ image: "", caption: "" });
+            renderReviewsEditor();
         });
 
         // Collect Top-Level Text Inputs before Saving
@@ -1258,13 +1277,9 @@
             cmsData.registerUrl = document.getElementById("cnt_registerUrl").value;
             cmsData.year = Number(document.getElementById("cnt_year").value) || 2026;
 
-            cmsData.timetable.badge = document.getElementById("tt_badge").value;
-            cmsData.timetable.heading = document.getElementById("tt_heading").value;
-            cmsData.timetable.subheading = document.getElementById("tt_subheading").value;
-
-            cmsData.studentPortal.badge = document.getElementById("st_badge").value;
-            cmsData.studentPortal.heading = document.getElementById("st_heading").value;
-            cmsData.studentPortal.globalNotice = document.getElementById("st_globalNotice").value;
+            cmsData.reviews.badge = document.getElementById("rev_badge").value;
+            cmsData.reviews.heading = document.getElementById("rev_heading").value;
+            cmsData.reviews.subheading = document.getElementById("rev_subheading").value;
         }
 
         function loadFromFirebase() {

@@ -883,6 +883,406 @@
         "paper": false,
         "theory": true
       }
+    },
+    "STU0022": {
+      "classId": "STU0022",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "W.M. Menitha Nuhan",
+      "passcode": "S0022",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0023": {
+      "classId": "STU0023",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "W.A.S. Senarathna",
+      "passcode": "S0023",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0024": {
+      "classId": "STU0024",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "E.G.J.S. Abeywardhana",
+      "passcode": "S0024",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0025": {
+      "classId": "STU0025",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "M.H.N.A. Jagathpriya",
+      "passcode": "S0025",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0026": {
+      "classId": "STU0026",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "W. Dilruksha Gunarathna",
+      "passcode": "S0026",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0027": {
+      "classId": "STU0027",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "P.M.N.Y. Athigala",
+      "passcode": "S0027",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0028": {
+      "classId": "STU0028",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "B.V. Sasindu Dinethra Wijesinghe",
+      "passcode": "S0028",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0029": {
+      "classId": "STU0029",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "B.W. Lasen Chanaka",
+      "passcode": "S0029",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0030": {
+      "classId": "STU0030",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "T.P. Aravinda Chanaka",
+      "passcode": "S0030",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0031": {
+      "classId": "STU0031",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "W.S.M. Chamalsha",
+      "passcode": "S0031",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0032": {
+      "classId": "STU0032",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "K.A.B. Sandunika",
+      "passcode": "S0032",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0033": {
+      "classId": "STU0033",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "H.V. Nesara Nimesh",
+      "passcode": "S0033",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0034": {
+      "classId": "STU0034",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "R.M. Sanuthi Sidangana",
+      "passcode": "S0034",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0035": {
+      "classId": "STU0035",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "R.D. Sasmi Samarasinghe",
+      "passcode": "S0035",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0036": {
+      "classId": "STU0036",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "R.P. Amodya Nethmini",
+      "passcode": "S0036",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0037": {
+      "classId": "STU0037",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "D.M. Deshani Sasminika",
+      "passcode": "S0037",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0038": {
+      "classId": "STU0038",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "M. Shayini Prabha",
+      "passcode": "S0038",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0039": {
+      "classId": "STU0039",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "M.W.D. Nisumi Atharsha",
+      "passcode": "S0039",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0040": {
+      "classId": "STU0040",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "J. Tharuili Tharusha",
+      "passcode": "S0040",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
+    },
+    "STU0041": {
+      "classId": "STU0041",
+      "grade": 8,
+      "institute": "The Tutor",
+      "name": "M.D. Chamira Mihiranga",
+      "passcode": "S0041",
+      "payments": {
+        "2026-12": {
+          "status": "unpaid",
+          "updatedBy": "admin"
+        }
+      },
+      "portal": "student.html",
+      "role": "student",
+      "status": "active",
+      "subCourses": {
+        "paper": false,
+        "theory": true
+      }
     }
   }
 }
