@@ -1,43 +1,33 @@
 {
   "papersStore": {
     "categories": {
-      "cat_g6": {
-        "id": "cat_g6",
-        "name": "6 ශ්‍රේණිය",
-        "parentId": null,
-        "order": 1
-      },
-      "cat_g7": {
-        "id": "cat_g7",
-        "name": "7 ශ්‍රේණිය",
-        "parentId": null,
-        "order": 2
-      },
-      "cat_g7_term1": {
-        "id": "cat_g7_term1",
-        "name": "පළමු වාරය",
-        "parentId": "cat_g7",
-        "order": 1
-      },
-      "cat_g7_term2": {
-        "id": "cat_g7_term2",
-        "name": "දෙවෙනි වාරය",
-        "parentId": "cat_g7",
-        "order": 2
-      },
-      "cat_g7_t1_nwp": {
-        "id": "cat_g7_t1_nwp",
-        "name": "වයඹ පළාත",
-        "parentId": "cat_g7_term1",
-        "order": 1
-      },
-      "cat_g7_t1_wp": {
-        "id": "cat_g7_t1_wp",
-        "name": "බස්නාහිර පළාත",
-        "parentId": "cat_g7_term1",
-        "order": 2
-      }
+      "cat_g6": { "id": "cat_g6", "name": "6 ශ්‍රේණිය", "parentId": null, "order": 1 },
+      "cat_g7": { "id": "cat_g7", "name": "7 ශ්‍රේණිය", "parentId": null, "order": 2 },
+      "cat_g7_term1": { "id": "cat_g7_term1", "name": "පළමු වාරය", "parentId": "cat_g7", "order": 1 },
+      "cat_g7_term2": { "id": "cat_g7_term2", "name": "දෙවෙනි වාරය", "parentId": "cat_g7", "order": 2 },
+      "cat_g7_t1_nwp": { "id": "cat_g7_t1_nwp", "name": "වයඹ පළාත", "parentId": "cat_g7_term1", "order": 1 },
+      "cat_g7_t1_wp": { "id": "cat_g7_t1_wp", "name": "බස්නාහිර පළාත", "parentId": "cat_g7_term1", "order": 2 }
     },
     "papers": {}
+  },
+  "paper_class": {
+    "students": {
+      "p2027-001": {
+        "name": "Kasun Perera",
+        "grade": "10",
+        "passcode": "12345",
+        "active": true
+      }
+    },
+    "videos": {
+      "10": {
+        "sample_vid_1": {
+          "part": "Paper 01",
+          "title": "Paper 01 - Full Discussion",
+          "url": "https://youtu.be/M7lc1UVf-VE",
+          "date": "2026-12-31"
+        }
+      }
+    }
   }
 }

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annual Paper Class Login | ආද❤️ණීය ගණිතය පන්තිය</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at top right, #1e1b4b, #070911 60%);
+      color: #f8fafc;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4" oncontextmenu="return false;">
+
+  <div class="w-full max-w-md bg-zinc-900/80 backdrop-blur-xl border border-indigo-500/25 rounded-2xl p-8 shadow-2xl">
+    <div class="text-center mb-8">
+      <h1 class="text-2xl font-bold tracking-tight text-white">ආද❤️ණීය ගණිතය පන්තිය</h1>
+      <p class="text-indigo-400 text-sm font-medium mt-1">Annual Paper Class Portal</p>
+    </div>
+
+    <form id="loginForm" class="space-y-5">
+      <div>
+        <label class="block text-sm text-zinc-400 mb-1.5">Username</label>
+        <input type="text" id="username" required autocomplete="username" placeholder="උදා: p2027-001"
+          class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-indigo-500 transition" />
+      </div>
+
+      <div>
+        <label class="block text-sm text-zinc-400 mb-1.5">Passcode</label>
+        <input type="password" id="passcode" required autocomplete="current-password" placeholder="••••••••"
+          class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-indigo-500 transition" />
+      </div>
+
+      <p id="errorMsg" class="text-red-400 text-sm hidden text-center"></p>
+
+      <button type="submit" id="loginBtn"
+        class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition shadow-lg shadow-indigo-600/20 disabled:opacity-60">
+        ලොග් වන්න (Login)
+      </button>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener("contextmenu", (e) => e.preventDefault());
+    document.addEventListener("keydown", (e) => {
+      const k = (e.key || "").toLowerCase();
+      if (
+        e.keyCode === 123 ||
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c", "k"].includes(k)) ||
+        (e.ctrlKey && ["u", "s"].includes(k)) ||
+        (e.metaKey && e.altKey && ["i", "j", "c"].includes(k))
+      ) {
+        e.preventDefault();
+        return false;
+      }
+    }, true);
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBpxpGiunj652RrmPdGen39hHkNHzZEVlQ",
+      authDomain: "malinda-maths-lms.firebaseapp.com",
+      databaseURL: "https://malinda-maths-lms-default-rtdb.asia-southeast1.firebasedatabase.app/",
+      projectId: "malinda-maths-lms",
+      storageBucket: "malinda-maths-lms.firebasestorage.app",
+      messagingSenderId: "915333880158",
+      appId: "1:915333880158:web:a377e6f5e6f0a04f89d7cf"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // දැනටමත් valid session එකක් තියෙනවා නම් කෙළින්ම dashboard එකට යවයි
+    try {
+      const existing = JSON.parse(sessionStorage.getItem("paperStudent") || "null");
+      const maxAge = 12 * 60 * 60 * 1000;
+      if (
+        existing &&
+        existing.token &&
+        existing.username &&
+        existing.grade &&
+        existing.loginAt &&
+        (Date.now() - Number(existing.loginAt)) <= maxAge
+      ) {
+        window.location.replace("paper-student.html");
+      }
+    } catch (_) {}
+
+    function createSessionToken() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const userKey = document.getElementById("username").value.trim().toLowerCase();
+      const pass = document.getElementById("passcode").value.trim();
+      const errEl = document.getElementById("errorMsg");
+      const btn = document.getElementById("loginBtn");
+
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "පරීක්ෂා කරමින් පවතී...";
+
+      try {
+        const snapshot = await get(ref(db, `paper_class/students/${userKey}`));
+        if (!snapshot.exists()) {
+          throw new Error("මෙම Username එක හමු නොවීය.");
+        }
+
+        const student = snapshot.val();
+        if (String(student.passcode) !== pass) {
+          throw new Error("Passcode එක වැරදියි. නැවත උත්සාහ කරන්න.");
+        }
+        if (student.active === false) {
+          throw new Error("ඔබගේ ගිණුම තාවකාලිකව අත්හිටුවා ඇත.");
+        }
+
+        const cleanName = String(student.name || userKey).trim();
+        const cleanGrade = String(student.grade || "").trim();
+        if (!cleanGrade) {
+          throw new Error("මෙම ගිණුමට Grade එකක් assign කර නොමැත.");
+        }
+
+        // paper-student.html strict auth guard සඳහා token + loginAt
+        sessionStorage.setItem("paperStudent", JSON.stringify({
+          token: createSessionToken(),
+          loginAt: Date.now(),
+          username: userKey,
+          name: cleanName,
+          grade: cleanGrade
+        }));
+
+        // watch.html watermark එකට අවශ්‍ය localStorage values
+        localStorage.setItem("studentName", cleanName);
+        localStorage.setItem("studentId", userKey.toUpperCase());
+
+        window.location.replace("paper-student.html");
+      } catch (err) {
+        errEl.textContent = err.message || "Login වීමේදී දෝෂයක් ඇති විය.";
+        errEl.classList.remove("hidden");
+        btn.disabled = false;
+        btn.textContent = "ලොග් වන්න (Login)";
+      }
+    });
+  </script>
+</body>
+</html>

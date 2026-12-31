@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper Class Admin Panel - ආද❤️ණීය ගණිතය</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    body { background-color: #f8f9fa; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .card { border-radius: 15px; border: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); }
+    .btn-primary { background: linear-gradient(45deg, #4f46e5, #2563eb); border: none; }
+    .btn-success { background: linear-gradient(45deg, #16a34a, #15803d); border: none; }
+    .text-gradient {
+      background: linear-gradient(45deg, #4f46e5, #06b6d4);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-pills .nav-link.active {
+      background: linear-gradient(45deg, #4f46e5, #2563eb);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4 py-md-5">
+    <div class="row justify-content-center">
+      <div class="col-xl-11">
+        <div class="card p-3 p-md-4 shadow">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div>
+              <h2 class="fw-bold mb-0 text-gradient">Annual Paper Class Admin Panel</h2>
+              <small class="text-muted">Database: malinda-maths-lms • Path: paper_class</small>
+            </div>
+            <span class="badge bg-dark rounded-pill px-3 py-2">ආද❤️ණීය ගණිතය පන්තිය</span>
+          </div>
+
+          <!-- Main Navigation Tabs -->
+          <ul class="nav nav-pills nav-fill bg-light p-2 rounded-4 mb-4 border gap-1" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active rounded-pill" id="tab-classes-btn" data-bs-toggle="pill" data-bs-target="#pane-classes" type="button" role="tab">
+                <i class="bi bi-collection-play-fill me-1"></i> Class Links & Recordings
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link rounded-pill" id="tab-students-btn" data-bs-toggle="pill" data-bs-target="#pane-students" type="button" role="tab">
+                <i class="bi bi-people-fill me-1"></i> Students (Edit / Block / Delete)
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link rounded-pill" id="tab-student-rec-btn" data-bs-toggle="pill" data-bs-target="#pane-student-rec" type="button" role="tab">
+                <i class="bi bi-person-check-fill me-1"></i> Student Recording Access
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content" id="adminTabContent">
+            <!-- TAB 1: CLASS LINKS & RECORDINGS -->
+            <div class="tab-pane fade show active" id="pane-classes" role="tabpanel">
+              <div class="mb-4 bg-white p-3 p-md-4 rounded-4 border">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <h4 class="fw-bold mb-0 text-secondary"><i class="bi bi-gear-fill"></i> Manage Paper Videos</h4>
+                  <button type="button" class="btn btn-success rounded-pill px-4 shadow-sm" id="addVideoBtn">
+                    <i class="bi bi-plus-lg"></i> Add New Video
+                  </button>
+                </div>
+
+                <label for="gradeSelect" class="fw-bold mb-2 small text-muted">ශ්‍රේණිය තෝරන්න (Select Grade):</label>
+                <select id="gradeSelect" class="form-select form-select-lg rounded-3 shadow-sm border-primary">
+                  <option value="06">Grade 06</option>
+                  <option value="07">Grade 07</option>
+                  <option value="08">Grade 08</option>
+                  <option value="09">Grade 09</option>
+                  <option value="10" selected>Grade 10</option>
+                  <option value="11">Grade 11</option>
+                </select>
+              </div>
+
+              <div id="adminVideosContainer" class="row">
+                <div class="text-center p-5">
+                  <div class="spinner-border text-primary" role="status"></div>
+                  <p class="mt-2">දත්ත ලෝඩ් වෙනවා...</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: STUDENTS CRUD (VIEW / ADD / EDIT / BLOCK / DELETE) -->
+            <div class="tab-pane fade" id="pane-students" role="tabpanel">
+              <div class="bg-white p-3 p-md-4 rounded-4 border mb-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <div>
+                    <h4 class="fw-bold mb-1 text-secondary"><i class="bi bi-person-plus-fill text-primary"></i> Registered Paper Class Students</h4>
+                    <p class="small text-muted mb-0">Username, Passcode, Grade බලන්න, Edit කරන්න, Block/Unblock කරන්න හෝ Delete කරන්න.</p>
+                  </div>
+                  <button type="button" class="btn btn-success rounded-pill px-4" id="openAddStudentBtn">
+                    <i class="bi bi-plus-lg"></i> Add Student
+                  </button>
+                </div>
+
+                <div class="row g-2 mb-3">
+                  <div class="col-md-6">
+                    <input type="text" id="studentSearchInput" class="form-control rounded-3" placeholder="Search Username, Name or Grade..." />
+                  </div>
+                  <div class="col-md-3">
+                    <select id="studentGradeFilter" class="form-select rounded-3">
+                      <option value="">All Grades</option>
+                      <option value="06">Grade 06</option>
+                      <option value="07">Grade 07</option>
+                      <option value="08">Grade 08</option>
+                      <option value="09">Grade 09</option>
+                      <option value="10">Grade 10</option>
+                      <option value="11">Grade 11</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <select id="studentStatusFilter" class="form-select rounded-3">
+                      <option value="">All Status</option>
+                      <option value="active">Active Only</option>
+                      <option value="blocked">Blocked Only</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Username</th>
+                        <th>Name</th>
+                        <th>Grade</th>
+                        <th>Passcode</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                      <tr><td colspan="6" class="text-center text-muted py-4">Loading students...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: STUDENT-SPECIFIC RECORDING ACTIVATION -->
+            <div class="tab-pane fade" id="pane-student-rec" role="tabpanel">
+              <div class="bg-white p-3 p-md-4 rounded-4 border mb-4">
+                <h4 class="fw-bold mb-1 text-secondary">
+                  <i class="bi bi-unlock-fill text-primary"></i> Activate Recording for Student
+                </h4>
+                <p class="small text-muted mb-3">
+                  තෝරාගත් ශිෂ්‍යයාට පමණක් පරණ recording බටනයක් Lifetime හෝ කාල සීමාවකට සක්‍රීය කරන්න.
+                </p>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="recStudentFilterInput" class="fw-bold mb-1 small text-muted">ශිෂ්‍යයා තෝරන්න (Username / Name / Grade)</label>
+                    <input type="text" id="recStudentFilterInput" class="form-control form-control-sm rounded-3 mb-2" placeholder="Search Username, Name or Grade..." autocomplete="off" />
+                    <select id="recStudentSelect" class="form-select form-select-lg rounded-3 border-primary">
+                      <option value="">Loading students...</option>
+                    </select>
+                    <div id="selectedStudentMeta" class="small text-muted mt-2"></div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="sourceGradeSelect" class="fw-bold mb-1 small text-muted">පරණ Recording ඇති ශ්‍රේණිය (Source Grade)</label>
+                    <select id="sourceGradeSelect" class="form-select form-select-lg rounded-3 mb-2">
+                      <option value="06">Grade 06</option>
+                      <option value="07">Grade 07</option>
+                      <option value="08">Grade 08</option>
+                      <option value="09">Grade 09</option>
+                      <option value="10" selected>Grade 10</option>
+                      <option value="11">Grade 11</option>
+                    </select>
+                    <label for="oldRecordingSelect" class="fw-bold mb-1 small text-muted">පරණ Recording එකක් තෝරන්න (Quick Fill)</label>
+                    <select id="oldRecordingSelect" class="form-select rounded-3">
+                      <option value="">-- Custom / Manual Link ඇතුළත් කරන්න --</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="stuRecTitle" class="small fw-bold text-muted">Button Title / Lesson Name</label>
+                    <input type="text" id="stuRecTitle" class="form-control rounded-3" placeholder="e.g. Paper 01 - Bonus Discussion" />
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="stuRecUrl" class="small fw-bold text-muted">Video Link (YouTube / Zoom / Cloud)</label>
+                    <input type="text" id="stuRecUrl" class="form-control rounded-3" placeholder="https://youtu.be/..." />
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="stuRecDurationType" class="small fw-bold text-muted">Access Duration (කාල සීමාව)</label>
+                    <select id="stuRecDurationType" class="form-select rounded-3">
+                      <option value="lifetime" selected>♾️ Lifetime (සදාකාලිකව)</option>
+                      <option value="days">⏱️ Days (දින ගණනකට)</option>
+                      <option value="until">📅 Specific Date & Time (නිශ්චිත දිනකට)</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6" id="durationDaysBox" style="display: none;">
+                    <label for="stuRecDays" class="small fw-bold text-muted">Number of Days (දින ගණන)</label>
+                    <input type="number" id="stuRecDays" class="form-control rounded-3" min="1" max="3650" value="7" />
+                  </div>
+
+                  <div class="col-md-6" id="durationUntilBox" style="display: none;">
+                    <label for="stuRecUntil" class="small fw-bold text-muted">Expire Date & Time</label>
+                    <input type="datetime-local" id="stuRecUntil" class="form-control rounded-3" />
+                  </div>
+
+                  <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="stuRecActive" checked />
+                      <label class="form-check-label fw-bold" for="stuRecActive">Active (ශිෂ්‍යයාට බටනය සක්‍රීයයි)</label>
+                    </div>
+                    <button type="button" class="btn btn-success rounded-pill px-5 py-2.5 fw-bold shadow" id="assignStudentRecBtn">
+                      <i class="bi bi-check-circle-fill me-1"></i> Activate for Student
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white p-3 p-md-4 rounded-4 border">
+                <h5 class="fw-bold mb-3 text-secondary">
+                  <i class="bi bi-list-check"></i> Activated Recordings for <span id="activeStudentHeading" class="text-primary">-</span>
+                </h5>
+                <div id="studentRecordingsList" class="row">
+                  <div class="text-center p-4 text-muted small">ශිෂ්‍යයෙකු තෝරන්න...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Add/Edit Modal -->
+  <div class="modal fade" id="videoModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 bg-light rounded-top-4">
+          <h5 class="modal-title fw-bold text-primary" id="videoModalTitle">Add New Paper Video</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <input type="hidden" id="editVideoKey" />
+          <div class="mb-3">
+            <label for="editVideoPart" class="small fw-bold text-muted">Paper / Part</label>
+            <input type="text" id="editVideoPart" class="form-control rounded-3" placeholder="e.g. Paper 01" />
+          </div>
+          <div class="mb-3">
+            <label for="editVideoTitle" class="small fw-bold text-muted">Title / Lesson Name</label>
+            <input type="text" id="editVideoTitle" class="form-control rounded-3" placeholder="e.g. Paper 01 - Full Discussion" />
+          </div>
+          <div class="mb-3">
+            <label for="editVideoUrl" class="small fw-bold text-muted">Video Link (YouTube / Zoom / Cloud)</label>
+            <input type="text" id="editVideoUrl" class="form-control rounded-3" placeholder="https://youtu.be/..." />
+          </div>
+          <div class="form-check form-switch mt-3">
+            <input class="form-check-input" type="checkbox" id="editVideoActive" checked />
+            <label class="form-check-label fw-bold" for="editVideoActive">Active (ශිෂ්‍යයන්ට පෙන්වන්න)</label>
+          </div>
+          <div class="form-check form-switch mt-2">
+            <input class="form-check-input" type="checkbox" id="editVideoIsLive" />
+            <label class="form-check-label fw-bold text-danger" for="editVideoIsLive">🔴 Is Live Stream</label>
+          </div>
+        </div>
+        <div class="modal-footer border-0 p-4 pt-0">
+          <button type="button" class="btn btn-primary w-100 rounded-pill py-3 fw-bold" id="saveVideoBtn">
+            <i class="bi bi-cloud-arrow-up-fill"></i> Save Video
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Add/Edit Modal -->
+  <div class="modal fade" id="studentModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 bg-light rounded-top-4">
+          <h5 class="modal-title fw-bold text-primary" id="studentModalTitle">Add Student</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <input type="hidden" id="editStudentOriginalKey" />
+          <div class="mb-3">
+            <label for="editStudentUsername" class="small fw-bold text-muted">Username</label>
+            <input type="text" id="editStudentUsername" class="form-control rounded-3" placeholder="e.g. p2027-001" />
+          </div>
+          <div class="mb-3">
+            <label for="editStudentName" class="small fw-bold text-muted">Student Name</label>
+            <input type="text" id="editStudentName" class="form-control rounded-3" placeholder="e.g. Kasun Perera" />
+          </div>
+          <div class="mb-3">
+            <label for="editStudentPasscode" class="small fw-bold text-muted">Passcode</label>
+            <input type="text" id="editStudentPasscode" class="form-control rounded-3" placeholder="e.g. 12345" />
+          </div>
+          <div class="mb-3">
+            <label for="editStudentGrade" class="small fw-bold text-muted">Grade</label>
+            <select id="editStudentGrade" class="form-select rounded-3">
+              <option value="06">Grade 06</option>
+              <option value="07">Grade 07</option>
+              <option value="08">Grade 08</option>
+              <option value="09">Grade 09</option>
+              <option value="10">Grade 10</option>
+              <option value="11">Grade 11</option>
+            </select>
+          </div>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="editStudentActive" checked />
+            <label class="form-check-label fw-bold" for="editStudentActive">Active (Unblocked)</label>
+          </div>
+        </div>
+        <div class="modal-footer border-0 p-4 pt-0">
+          <button type="button" class="btn btn-success w-100 rounded-pill py-3 fw-bold" id="saveStudentBtn">
+            <i class="bi bi-check-circle-fill"></i> Save Student
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getDatabase, ref, onValue, set, update, push, remove } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBpxpGiunj652RrmPdGen39hHkNHzZEVlQ",
+      authDomain: "malinda-maths-lms.firebaseapp.com",
+      databaseURL: "https://malinda-maths-lms-default-rtdb.asia-southeast1.firebasedatabase.app/",
+      projectId: "malinda-maths-lms",
+      storageBucket: "malinda-maths-lms.firebasestorage.app",
+      messagingSenderId: "915333880158",
+      appId: "1:915333880158:web:a377e6f5e6f0a04f89d7cf"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    let videoModal;
+    let studentModal;
+    let allStudentsMap = {};
+    let gradeVideosCache = {};
+    let unsubGradeVideos = null;
+    let unsubSourceVideos = null;
+    let unsubStudentRecs = null;
+
+    function normalizeGrade(raw) {
+      const num = parseInt(String(raw || "").replace(/\D+/g, ""), 10);
+      if (Number.isNaN(num)) return "10";
+      return String(num).padStart(2, "0");
+    }
+
+    function resolveWatchHref(rawUrl) {
+      const trimmed = String(rawUrl || "").trim();
+      if (!trimmed) return "#";
+      if (trimmed.includes("zoom.us")) return trimmed;
+      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|live)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+      const match = trimmed.match(regExp);
+      return match && match[1] ? `watch.html?v=${match[1]}` : trimmed;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      videoModal = new bootstrap.Modal(document.getElementById("videoModal"));
+      studentModal = new bootstrap.Modal(document.getElementById("studentModal"));
+
+      // Tab 1
+      document.getElementById("addVideoBtn").addEventListener("click", openAddVideoModal);
+      document.getElementById("saveVideoBtn").addEventListener("click", saveVideo);
+      document.getElementById("gradeSelect").addEventListener("change", (e) => loadGradeVideos(e.target.value));
+
+      // Tab 2
+      document.getElementById("openAddStudentBtn").addEventListener("click", openAddStudentModal);
+      document.getElementById("saveStudentBtn").addEventListener("click", saveStudent);
+      document.getElementById("studentSearchInput").addEventListener("input", renderStudentsTable);
+      document.getElementById("studentGradeFilter").addEventListener("change", renderStudentsTable);
+      document.getElementById("studentStatusFilter").addEventListener("change", renderStudentsTable);
+
+      // Tab 3
+      document.getElementById("recStudentFilterInput").addEventListener("input", populateRecStudentDropdown);
+      document.getElementById("recStudentSelect").addEventListener("change", handleRecStudentChange);
+      document.getElementById("sourceGradeSelect").addEventListener("change", (e) => loadSourceVideosForSelect(e.target.value));
+      document.getElementById("oldRecordingSelect").addEventListener("change", handleSourceVideoPick);
+      document.getElementById("stuRecDurationType").addEventListener("change", toggleDurationInputs);
+      document.getElementById("assignStudentRecBtn").addEventListener("click", assignRecordingToStudent);
+
+      // Initial loads
+      loadGradeVideos("10");
+      listenAllStudents();
+      loadSourceVideosForSelect("10");
+    });
+
+    // ================= TAB 1: PAPER VIDEOS =================
+    function loadGradeVideos(grade) {
+      const container = document.getElementById("adminVideosContainer");
+      if (typeof unsubGradeVideos === "function") unsubGradeVideos();
+
+      unsubGradeVideos = onValue(ref(db, `paper_class/videos/${grade}`), (snapshot) => {
+        const data = snapshot.val();
+        container.innerHTML = "";
+        if (!data) {
+          container.innerHTML = `<div class="col-12 text-center p-5 text-muted"><h5>Grade ${grade} සඳහා videos නොමැත.</h5></div>`;
+          return;
+        }
+
+        Object.entries(data).reverse().forEach(([key, item]) => {
+          if (!item) return;
+          const col = document.createElement("div");
+          col.className = "col-md-6 mb-3";
+          col.innerHTML = `
+            <div class="card p-4 h-100 border rounded-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-indigo text-bg-primary rounded-pill">${item.part || "Paper Class"}</span>
+                <div class="d-flex gap-1">
+                  <span class="badge ${item.active !== false ? "bg-success" : "bg-danger"} rounded-pill">${item.active !== false ? "Active" : "Inactive"}</span>
+                  ${item.isLive ? '<span class="badge bg-danger rounded-pill">🔴 LIVE</span>' : ""}
+                </div>
+              </div>
+              <h5 class="fw-bold mb-1">${item.title || ""}</h5>
+              <p class="text-muted small text-truncate mb-3">${item.url || ""}</p>
+              <div class="d-flex gap-2 mt-auto">
+                <button type="button" class="btn btn-primary btn-sm rounded-pill flex-grow-1 edit-video-btn" data-key="${key}">
+                  <i class="bi bi-pencil-square"></i> Edit
+                </button>
+                <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3 del-video-btn" data-key="${key}">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </div>`;
+          container.appendChild(col);
+        });
+
+        container.querySelectorAll(".edit-video-btn").forEach((btn) => {
+          btn.addEventListener("click", () => openEditVideoModal(btn.dataset.key, data[btn.dataset.key]));
+        });
+        container.querySelectorAll(".del-video-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (confirm("මෙම video එක මකා දැමීමට අවශ්‍යද?")) {
+              await remove(ref(db, `paper_class/videos/${grade}/${btn.dataset.key}`));
+            }
+          });
+        });
+      });
+    }
+
+    function openAddVideoModal() {
+      document.getElementById("videoModalTitle").textContent = "Add New Paper Video";
+      document.getElementById("editVideoKey").value = "NEW";
+      document.getElementById("editVideoPart").value = "";
+      document.getElementById("editVideoTitle").value = "";
+      document.getElementById("editVideoUrl").value = "";
+      document.getElementById("editVideoActive").checked = true;
+      document.getElementById("editVideoIsLive").checked = false;
+      videoModal.show();
+    }
+
+    function openEditVideoModal(key, item) {
+      document.getElementById("videoModalTitle").textContent = "Update Paper Video";
+      document.getElementById("editVideoKey").value = key;
+      document.getElementById("editVideoPart").value = item.part || "";
+      document.getElementById("editVideoTitle").value = item.title || "";
+      document.getElementById("editVideoUrl").value = item.url || "";
+      document.getElementById("editVideoActive").checked = item.active !== false;
+      document.getElementById("editVideoIsLive").checked = Boolean(item.isLive);
+      videoModal.show();
+    }
+
+    async function saveVideo() {
+      const grade = document.getElementById("gradeSelect").value;
+      const key = document.getElementById("editVideoKey").value;
+      const title = document.getElementById("editVideoTitle").value.trim();
+      const url = document.getElementById("editVideoUrl").value.trim();
+      const part = document.getElementById("editVideoPart").value.trim() || "Paper Class";
+      const active = document.getElementById("editVideoActive").checked;
+      const isLive = document.getElementById("editVideoIsLive").checked;
+
+      if (!title || !url) {
+        alert("කරුණාකර Title සහ Video Link ඇතුළත් කරන්න!");
+        return;
+      }
+
+      const payload = { part, title, url, active, isLive, date: new Date().toISOString().split("T")[0] };
+      if (key === "NEW") {
+        await push(ref(db, `paper_class/videos/${grade}`), payload);
+      } else {
+        await update(ref(db, `paper_class/videos/${grade}/${key}`), payload);
+      }
+      videoModal.hide();
+    }
+
+    // ================= TAB 2: STUDENTS CRUD =================
+    function listenAllStudents() {
+      onValue(ref(db, "paper_class/students"), (snapshot) => {
+        allStudentsMap = snapshot.val() || {};
+        renderStudentsTable();
+        populateRecStudentDropdown();
+      });
+    }
+
+    function renderStudentsTable() {
+      const tbody = document.getElementById("studentsTableBody");
+      const search = (document.getElementById("studentSearchInput").value || "").trim().toLowerCase();
+      const gradeFilter = document.getElementById("studentGradeFilter").value;
+      const statusFilter = document.getElementById("studentStatusFilter").value;
+
+      const entries = Object.entries(allStudentsMap).filter(([key, stu]) => {
+        const s = stu || {};
+        const g = normalizeGrade(s.grade);
+        const isActive = s.active !== false;
+        const matchSearch = !search || key.toLowerCase().includes(search) || String(s.name || "").toLowerCase().includes(search) || g.includes(search);
+        const matchGrade = !gradeFilter || g === gradeFilter;
+        const matchStatus = !statusFilter || (statusFilter === "active" ? isActive : !isActive);
+        return matchSearch && matchGrade && matchStatus;
+      });
+
+      if (!entries.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4">ශිෂ්‍යයින් හමු නොවීය.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = entries.map(([key, s]) => {
+        const isActive = s.active !== false;
+        return `
+          <tr>
+            <td class="fw-semibold">${key}</td>
+            <td>${s.name || "-"}</td>
+            <td><span class="badge bg-light text-dark border">Grade ${normalizeGrade(s.grade)}</span></td>
+            <td><code>${s.passcode || "-"}</code></td>
+            <td>
+              <span class="badge ${isActive ? "bg-success" : "bg-danger"} rounded-pill">
+                ${isActive ? "Active" : "Blocked"}
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="btn-group btn-group-sm">
+                <button class="btn btn-outline-primary edit-stu-btn" data-key="${key}" title="Edit"><i class="bi bi-pencil"></i></button>
+                <button class="btn ${isActive ? "btn-outline-warning" : "btn-outline-success"} toggle-block-btn" data-key="${key}" data-next="${!isActive}" title="${isActive ? "Block" : "Unblock"}">
+                  <i class="bi ${isActive ? "bi-slash-circle" : "bi-check-circle"}"></i>
+                </button>
+                <button class="btn btn-outline-danger del-stu-btn" data-key="${key}" title="Delete"><i class="bi bi-trash"></i></button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+
+      tbody.querySelectorAll(".edit-stu-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openEditStudentModal(btn.dataset.key, allStudentsMap[btn.dataset.key]));
+      });
+      tbody.querySelectorAll(".toggle-block-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const key = btn.dataset.key;
+          const nextActive = btn.dataset.next === "true";
+          await update(ref(db, `paper_class/students/${key}`), { active: nextActive });
+        });
+      });
+      tbody.querySelectorAll(".del-stu-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const key = btn.dataset.key;
+          if (confirm(`${key} ශිෂ්‍යයා සම්පූර්ණයෙන්ම delete කරන්නද?`)) {
+            await remove(ref(db, `paper_class/students/${key}`));
+          }
+        });
+      });
+    }
+
+    function openAddStudentModal() {
+      document.getElementById("studentModalTitle").textContent = "Add Paper Class Student";
+      document.getElementById("editStudentOriginalKey").value = "";
+      document.getElementById("editStudentUsername").value = "";
+      document.getElementById("editStudentUsername").disabled = false;
+      document.getElementById("editStudentName").value = "";
+      document.getElementById("editStudentPasscode").value = "";
+      document.getElementById("editStudentGrade").value = "10";
+      document.getElementById("editStudentActive").checked = true;
+      studentModal.show();
+    }
+
+    function openEditStudentModal(key, s) {
+      document.getElementById("studentModalTitle").textContent = `Edit Student (${key})`;
+      document.getElementById("editStudentOriginalKey").value = key;
+      document.getElementById("editStudentUsername").value = key;
+      document.getElementById("editStudentUsername").disabled = true;
+      document.getElementById("editStudentName").value = s.name || "";
+      document.getElementById("editStudentPasscode").value = s.passcode || "";
+      document.getElementById("editStudentGrade").value = normalizeGrade(s.grade);
+      document.getElementById("editStudentActive").checked = s.active !== false;
+      studentModal.show();
+    }
+
+    async function saveStudent() {
+      const origKey = document.getElementById("editStudentOriginalKey").value;
+      const username = (origKey || document.getElementById("editStudentUsername").value).trim().toLowerCase();
+      const name = document.getElementById("editStudentName").value.trim();
+      const passcode = document.getElementById("editStudentPasscode").value.trim();
+      const grade = document.getElementById("editStudentGrade").value;
+      const active = document.getElementById("editStudentActive").checked;
+
+      if (!username || !name || !passcode) {
+        alert("Username, Name සහ Passcode ඇතුළත් කරන්න!");
+        return;
+      }
+
+      await set(ref(db, `paper_class/students/${username}`), { name, passcode, grade, active });
+      studentModal.hide();
+    }
+
+    // ================= TAB 3: STUDENT RECORDING ACCESS =================
+    function populateRecStudentDropdown() {
+      const select = document.getElementById("recStudentSelect");
+      const filter = (document.getElementById("recStudentFilterInput").value || "").trim().toLowerCase();
+      const prev = select.value;
+
+      const keys = Object.keys(allStudentsMap).filter((key) => {
+        const s = allStudentsMap[key] || {};
+        const g = normalizeGrade(s.grade);
+        return !filter || key.toLowerCase().includes(filter) || String(s.name || "").toLowerCase().includes(filter) || `grade ${g}`.includes(filter);
+      });
+
+      if (!keys.length) {
+        select.innerHTML = `<option value="">-- ශිෂ්‍යයෙකු හමු නොවීය --</option>`;
+        handleRecStudentChange();
+        return;
+      }
+
+      select.innerHTML = keys.map((key) => {
+        const s = allStudentsMap[key] || {};
+        return `<option value="${key}">${key} - ${s.name || "Unnamed"} (Grade ${normalizeGrade(s.grade)})</option>`;
+      }).join("");
+
+      if (prev && keys.includes(prev)) select.value = prev;
+      handleRecStudentChange();
+    }
+
+    function handleRecStudentChange() {
+      const studentKey = document.getElementById("recStudentSelect").value;
+      const metaEl = document.getElementById("selectedStudentMeta");
+      const headingEl = document.getElementById("activeStudentHeading");
+
+      if (!studentKey || !allStudentsMap[studentKey]) {
+        metaEl.textContent = "";
+        headingEl.textContent = "-";
+        listenStudentRecordings("");
+        return;
+      }
+
+      const s = allStudentsMap[studentKey];
+      metaEl.innerHTML = `Grade: <strong>${normalizeGrade(s.grade)}</strong> • Status: <strong>${s.active !== false ? "Active" : "Blocked"}</strong>`;
+      headingEl.textContent = `${studentKey} (${s.name || ""})`;
+      listenStudentRecordings(studentKey);
+    }
+
+    function loadSourceVideosForSelect(grade) {
+      const select = document.getElementById("oldRecordingSelect");
+      if (typeof unsubSourceVideos === "function") unsubSourceVideos();
+
+      unsubSourceVideos = onValue(ref(db, `paper_class/videos/${grade}`), (snapshot) => {
+        const data = snapshot.val() || {};
+        gradeVideosCache[grade] = data;
+        const prev = select.value;
+        select.innerHTML = `<option value="">-- Custom / Manual Link ඇතුළත් කරන්න --</option>` +
+          Object.entries(data).map(([k, v]) => `<option value="${k}">${v.part || "Paper"} - ${v.title || k}</option>`).join("");
+        if (prev && data[prev]) select.value = prev;
+      });
+    }
+
+    function handleSourceVideoPick() {
+      const grade = document.getElementById("sourceGradeSelect").value;
+      const key = document.getElementById("oldRecordingSelect").value;
+      const picked = gradeVideosCache[grade]?.[key];
+      if (!picked) return;
+      document.getElementById("stuRecTitle").value = picked.title || "";
+      document.getElementById("stuRecUrl").value = picked.url || "";
+    }
+
+    function toggleDurationInputs() {
+      const mode = document.getElementById("stuRecDurationType").value;
+      document.getElementById("durationDaysBox").style.display = mode === "days" ? "block" : "none";
+      document.getElementById("durationUntilBox").style.display = mode === "until" ? "block" : "none";
+    }
+
+    function computeExpiry() {
+      const mode = document.getElementById("stuRecDurationType").value;
+      if (mode === "lifetime") return { isLifetime: true, expiresAt: null, durationLabel: "Lifetime" };
+      if (mode === "days") {
+        const days = parseInt(document.getElementById("stuRecDays").value, 10) || 1;
+        return { isLifetime: false, expiresAt: Date.now() + days * 86400000, durationLabel: `${days} Day(s)` };
+      }
+      const dt = document.getElementById("stuRecUntil").value;
+      const exp = dt ? new Date(dt).getTime() : NaN;
+      return Number.isNaN(exp) ? null : { isLifetime: false, expiresAt: exp, durationLabel: `Until ${new Date(exp).toLocaleString()}` };
+    }
+
+    async function assignRecordingToStudent() {
+      const studentKey = document.getElementById("recStudentSelect").value;
+      const title = document.getElementById("stuRecTitle").value.trim();
+      const url = document.getElementById("stuRecUrl").value.trim();
+      const active = document.getElementById("stuRecActive").checked;
+      const sourceGrade = document.getElementById("sourceGradeSelect").value;
+
+      if (!studentKey || !title || !url) {
+        alert("ශිෂ්‍යයා, Title සහ Video Link ඇතුළත් කරන්න!");
+        return;
+      }
+
+      const timing = computeExpiry();
+      if (!timing) {
+        alert("වලංගු Expire Date & Time එකක් තෝරන්න!");
+        return;
+      }
+
+      await push(ref(db, `paper_class/students/${studentKey}/unlockedRecordings`), {
+        title,
+        url,
+        sourceGrade,
+        active,
+        isLifetime: timing.isLifetime,
+        expiresAt: timing.expiresAt,
+        durationLabel: timing.durationLabel,
+        assignedAt: Date.now()
+      });
+
+      document.getElementById("stuRecTitle").value = "";
+      document.getElementById("stuRecUrl").value = "";
+      document.getElementById("oldRecordingSelect").value = "";
+      alert(`${studentKey} ශිෂ්‍යයාට recording එක activate කළා!`);
+    }
+
+    function listenStudentRecordings(studentKey) {
+      const list = document.getElementById("studentRecordingsList");
+      if (typeof unsubStudentRecs === "function") unsubStudentRecs();
+
+      if (!studentKey) {
+        list.innerHTML = `<div class="text-center p-4 text-muted small">ශිෂ්‍යයෙකු තෝරන්න...</div>`;
+        return;
+      }
+
+      unsubStudentRecs = onValue(ref(db, `paper_class/students/${studentKey}/unlockedRecordings`), (snapshot) => {
+        const recs = snapshot.val();
+        list.innerHTML = "";
+        if (!recs) {
+          list.innerHTML = `<div class="text-center p-4 text-muted small">මෙම ශිෂ්‍යයාට වෙනම recording activate කර නැත.</div>`;
+          return;
+        }
+
+        Object.entries(recs).forEach(([recKey, rec]) => {
+          const expired = !rec.isLifetime && rec.expiresAt && Date.now() > Number(rec.expiresAt);
+          const canOpen = Boolean(rec.active) && !expired;
+          const watchHref = resolveWatchHref(rec.url);
+          const isExternal = watchHref.startsWith("http");
+
+          const col = document.createElement("div");
+          col.className = "col-md-6 mb-3";
+          col.innerHTML = `
+            <div class="card p-3 h-100 border bg-light rounded-4">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h6 class="fw-bold mb-0">${rec.title || ""}</h6>
+                <span class="badge ${expired ? "bg-secondary" : rec.active ? "bg-success" : "bg-danger"} rounded-pill">
+                  ${expired ? "Expired" : rec.active ? "Active" : "Disabled"}
+                </span>
+              </div>
+              <p class="small text-muted text-truncate mb-1">${rec.url || ""}</p>
+              <p class="small ${expired ? "text-danger fw-semibold" : "text-primary"} mb-3">
+                ${rec.isLifetime ? "♾️ Lifetime Access" : `Expires: ${rec.expiresAt ? new Date(rec.expiresAt).toLocaleString() : "-"}`}
+              </p>
+              <div class="d-flex flex-wrap gap-2 mt-auto">
+                <a href="${watchHref}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ""} class="btn btn-outline-primary btn-sm rounded-pill ${!canOpen ? "disabled" : ""}">
+                  <i class="bi bi-play-circle-fill"></i> Open
+                </a>
+                <button type="button" class="btn btn-outline-success btn-sm rounded-pill life-btn" data-key="${recKey}">♾️ Lifetime</button>
+                <button type="button" class="btn btn-outline-warning btn-sm rounded-pill toggle-btn" data-key="${recKey}" data-next="${!rec.active}">
+                  ${rec.active ? "Disable" : "Enable"}
+                </button>
+                <button type="button" class="btn btn-outline-danger btn-sm rounded-pill del-btn" data-key="${recKey}">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </div>`;
+          list.appendChild(col);
+        });
+
+        list.querySelectorAll(".life-btn").forEach((btn) => {
+          btn.addEventListener("click", () => update(ref(db, `paper_class/students/${studentKey}/unlockedRecordings/${btn.dataset.key}`), {
+            active: true, isLifetime: true, expiresAt: null, durationLabel: "Lifetime"
+          }));
+        });
+        list.querySelectorAll(".toggle-btn").forEach((btn) => {
+          btn.addEventListener("click", () => update(ref(db, `paper_class/students/${studentKey}/unlockedRecordings/${btn.dataset.key}`), {
+            active: btn.dataset.next === "true"
+          }));
+        });
+        list.querySelectorAll(".del-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (confirm("මෙම recording access එක ඉවත් කරන්නද?")) {
+              await remove(ref(db, `paper_class/students/${studentKey}/unlockedRecordings/${btn.dataset.key}`));
+            }
+          });
+        });
+      });
+    }
+  </script>
+</body>
+</html>
